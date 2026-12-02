@@ -1,0 +1,4 @@
+{
+  "task_id": "smoke_004_merge",
+  "issue": "`merge_dicts` in dict_utils.py should merge two dictionaries recursively: nested dicts with the same key must be merged (not overwritten), and neither input dict may be mutated. Currently nested dicts are overwritten wholesale, and the first input dict gets mutated as a side effect. Fix both problems."
+}

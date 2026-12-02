@@ -1,0 +1,4 @@
+{
+  "task_id": "smoke_001_clamp",
+  "issue": "The `clamp` function in utils.py is supposed to constrain a value to the inclusive range [lo, hi]. Currently, values exactly equal to `lo` or `hi` are incorrectly clamped inward (e.g. clamp(0, 0, 10) returns 1 instead of 0, and clamp(10, 0, 10) returns 9 instead of 10). Fix it so boundary values are preserved."
+}

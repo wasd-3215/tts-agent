@@ -1,0 +1,4 @@
+{
+  "task_id": "smoke_003_reverse_words",
+  "issue": "`reverse_words` in text_utils.py should reverse the ORDER OF WORDS in a sentence while keeping each word's characters intact, e.g. 'hello world foo' -> 'foo world hello'. Currently it reverses the characters of the whole string instead ('hello world' -> 'dlrow olleh'). Multiple spaces between words should collapse to single spaces. Fix it."
+}

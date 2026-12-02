@@ -1,0 +1,4 @@
+{
+  "task_id": "smoke_005_fib",
+  "issue": "`fib` in math_utils.py should return the n-th Fibonacci number with fib(0)=0, fib(1)=1. Currently the base cases are wrong: fib(0) returns 1 and fib(1) also returns wrong values downstream, so fib(5) gives 8 instead of 5. It must also raise ValueError for negative n. Fix it."
+}

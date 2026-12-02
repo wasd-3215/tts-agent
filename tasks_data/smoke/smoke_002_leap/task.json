@@ -1,0 +1,4 @@
+{
+  "task_id": "smoke_002_leap",
+  "issue": "`is_leap_year` in calendar_utils.py returns wrong results for century years. A year is a leap year if it is divisible by 4, EXCEPT years divisible by 100 are NOT leap years UNLESS they are also divisible by 400. Currently is_leap_year(1900) returns True (should be False) and is_leap_year(2000) also misbehaves under the correct rule. Fix the logic."
+}

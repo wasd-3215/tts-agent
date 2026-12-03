@@ -1,0 +1,90 @@
+<frozen importlib._bootstrap>:228: RuntimeWarning: numpy.ndarray size changed, may indicate binary incompatibility. Expected 80 from C header, got 96 from PyObject
+Internet access disabled
+============================= test session starts ==============================
+platform linux -- Python 3.9.20, pytest-7.4.0, pluggy-1.3.0 -- /opt/miniconda3/envs/testbed/bin/python
+cachedir: .pytest_cache
+
+Running tests with Astropy version 5.1.dev623+gd16bfe05a.d20260815.
+Running tests in astropy/modeling/tests/test_separable.py.
+
+Date: 2026-11-22T07:27:33
+
+Platform: Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35
+
+Executable: /opt/miniconda3/envs/testbed/bin/python
+
+Full Python Version: 
+3.9.20 (main, Oct  3 2024, 07:27:41) 
+[GCC 11.2.0]
+
+encodings: sys: utf-8, locale: UTF-8, filesystem: utf-8
+byteorder: little
+float info: dig: 15, mant_dig: 15
+
+Package versions: 
+Numpy: 1.25.2
+Scipy: not available
+Matplotlib: not available
+h5py: not available
+Pandas: not available
+PyERFA: 2.0.0.3
+Cython: not available
+Scikit-image: not available
+asdf: not available
+pyarrow: not available
+
+Using Astropy options: remote_data: none.
+
+hypothesis profile 'ci' -> database=None, deadline=None, print_blob=True, derandomize=True
+ARCH_ON_CI: undefined
+IS_CRON: undefined
+
+rootdir: /testbed
+configfile: setup.cfg
+plugins: arraydiff-0.5.0, astropy-header-0.2.2, openfiles-0.5.0, mock-3.11.1, remotedata-0.4.0, astropy-0.10.0, hypothesis-6.82.6, cov-4.1.0, xdist-3.3.1, doctestplus-1.0.0, filter-subpackage-0.1.2
+collecting ... collected 15 items
+
+astropy/modeling/tests/test_separable.py::test_coord_matrix PASSED       [  6%]
+astropy/modeling/tests/test_separable.py::test_cdot PASSED               [ 13%]
+astropy/modeling/tests/test_separable.py::test_cstack PASSED             [ 20%]
+astropy/modeling/tests/test_separable.py::test_arith_oper PASSED         [ 26%]
+astropy/modeling/tests/test_separable.py::test_separable[compound_model0-result0] PASSED [ 33%]
+astropy/modeling/tests/test_separable.py::test_separable[compound_model1-result1] PASSED [ 40%]
+astropy/modeling/tests/test_separable.py::test_separable[compound_model2-result2] PASSED [ 46%]
+astropy/modeling/tests/test_separable.py::test_separable[compound_model3-result3] PASSED [ 53%]
+astropy/modeling/tests/test_separable.py::test_separable[compound_model4-result4] PASSED [ 60%]
+astropy/modeling/tests/test_separable.py::test_separable[compound_model5-result5] PASSED [ 66%]
+astropy/modeling/tests/test_separable.py::test_separable[compound_model6-result6] FAILED [ 73%]
+astropy/modeling/tests/test_separable.py::test_separable[compound_model7-result7] PASSED [ 80%]
+astropy/modeling/tests/test_separable.py::test_separable[compound_model8-result8] PASSED [ 86%]
+astropy/modeling/tests/test_separable.py::test_separable[compound_model9-result9] FAILED [ 93%]
+astropy/modeling/tests/test_separable.py::test_custom_model_separable PASSED [100%]
+
+=================================== FAILURES ===================================
+___________________ test_separable[compound_model6-result6] ____________________
+astropy/modeling/tests/test_separable.py:151: in test_separable
+    assert_allclose(is_separable(compound_model), result[0])
+/opt/miniconda3/envs/testbed/lib/python3.9/contextlib.py:79: in inner
+    return func(*args, **kwds)
+E   AssertionError: 
+E   Not equal to tolerance rtol=1e-07, atol=0
+E   
+E   Mismatched elements: 2 / 4 (50%)
+E    x: array([False, False, False, False])
+E    y: array([False, False,  True,  True])
+___________________ test_separable[compound_model9-result9] ____________________
+astropy/modeling/tests/test_separable.py:151: in test_separable
+    assert_allclose(is_separable(compound_model), result[0])
+/opt/miniconda3/envs/testbed/lib/python3.9/contextlib.py:79: in inner
+    return func(*args, **kwds)
+E   AssertionError: 
+E   Not equal to tolerance rtol=1e-07, atol=0
+E   
+E   Mismatched elements: 2 / 5 (40%)
+E    x: array([False, False,  True, False, False])
+E    y: array([False, False,  True,  True,  True])
+=========================== short test summary info ============================
+FAILED astropy/modeling/tests/test_separable.py::test_separable[compound_model6-result6]
+FAILED astropy/modeling/tests/test_separable.py::test_separable[compound_model9-result9]
+========================= 2 failed, 13 passed in 0.44s =========================
+RESULT {"status": "evaluated", "pytest_exit": 1, "node_aliases": {}, "ftp": {"astropy/modeling/tests/test_separable.py::test_separable[compound_model6-result6]": "failed", "astropy/modeling/tests/test_separable.py::test_separable[compound_model9-result9]": "failed"}, "ptp": {"astropy/modeling/tests/test_separable.py::test_coord_matrix": "passed", "astropy/modeling/tests/test_separable.py::test_cdot": "passed", "astropy/modeling/tests/test_separable.py::test_cstack": "passed", "astropy/modeling/tests/test_separable.py::test_arith_oper": "passed", "astropy/modeling/tests/test_separable.py::test_separable[compound_model0-result0]": "passed", "astropy/modeling/tests/test_separable.py::test_separable[compound_model1-result1]": "passed", "astropy/modeling/tests/test_separable.py::test_separable[compound_model2-result2]": "passed", "astropy/modeling/tests/test_separable.py::test_separable[compound_model3-result3]": "passed", "astropy/modeling/tests/test_separable.py::test_separable[compound_model4-result4]": "passed", "astropy/modeling/tests/test_separable.py::test_separable[compound_model5-result5]": "passed", "astropy/modeling/tests/test_separable.py::test_separable[compound_model7-result7]": "passed", "astropy/modeling/tests/test_separable.py::test_separable[compound_model8-result8]": "passed", "astropy/modeling/tests/test_separable.py::test_custom_model_separable": "passed"}, "resolved": false}

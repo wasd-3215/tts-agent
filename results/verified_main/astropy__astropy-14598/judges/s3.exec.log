@@ -1,0 +1,186 @@
+.....F.FFF.....FFFFFFFFF.F.FFF..........FFF                              [100%]
+=================================== FAILURES ===================================
+_____________ test_roundtrip_long_string_ending_in_null_string[65] _____________
+/tmp/tmp7yve_ug1/test_generated.py:15: in test_roundtrip_long_string_ending_in_null_string
+    assert restored.value == value
+E   assert "xxxxxxxxxxxx...xxxxxxxxxxxx'" == "xxxxxxxxxxxx...xxxxxxxxxxx''"
+E     Skipping 55 identical leading characters in diff, use -v to show
+E     - xxxxxxxxxx''
+E     ?            -
+E     + xxxxxxxxxx'
+_____________ test_roundtrip_long_string_ending_in_null_string[67] _____________
+/tmp/tmp7yve_ug1/test_generated.py:15: in test_roundtrip_long_string_ending_in_null_string
+    assert restored.value == value
+E   assert "xxxxxxxxxxxx...xxxxxxxxxxxx'" == "xxxxxxxxxxxx...xxxxxxxxxxx''"
+E     Skipping 57 identical leading characters in diff, use -v to show
+E     - xxxxxxxxxx''
+E     ?            -
+E     + xxxxxxxxxx'
+_____________ test_roundtrip_long_string_ending_in_null_string[68] _____________
+/tmp/tmp7yve_ug1/test_generated.py:15: in test_roundtrip_long_string_ending_in_null_string
+    assert restored.value == value
+E   assert "xxxxxxxxxxxx...xxxxxxxxxxxx'" == "xxxxxxxxxxxx...xxxxxxxxxxx''"
+E     Skipping 58 identical leading characters in diff, use -v to show
+E     - xxxxxxxxxx''
+E     ?            -
+E     + xxxxxxxxxx'
+_____________ test_roundtrip_long_string_ending_in_null_string[69] _____________
+/tmp/tmp7yve_ug1/test_generated.py:15: in test_roundtrip_long_string_ending_in_null_string
+    assert restored.value == value
+E   assert "xxxxxxxxxxxx...xxxxxxxxxxxx'" == "xxxxxxxxxxxx...xxxxxxxxxxx''"
+E     Skipping 59 identical leading characters in diff, use -v to show
+E     - xxxxxxxxxx''
+E     ?            -
+E     + xxxxxxxxxx'
+___________ test_roundtrip_long_string_with_embedded_null_string[55] ___________
+/tmp/tmp7yve_ug1/test_generated.py:25: in test_roundtrip_long_string_with_embedded_null_string
+    assert restored.value == value
+E   assert "xxxxxxxxxxxx...xx'xxxxxxxxxx" == "xxxxxxxxxxxx...x''xxxxxxxxxx"
+E     Skipping 46 identical leading characters in diff, use -v to show
+E     - xxxxxxxxx''xxxxxxxxxx
+E     ?          -
+E     + xxxxxxxxx'xxxxxxxxxx
+___________ test_roundtrip_long_string_with_embedded_null_string[56] ___________
+/tmp/tmp7yve_ug1/test_generated.py:25: in test_roundtrip_long_string_with_embedded_null_string
+    assert restored.value == value
+E   assert "xxxxxxxxxxxx...xx'xxxxxxxxxx" == "xxxxxxxxxxxx...x''xxxxxxxxxx"
+E     Skipping 47 identical leading characters in diff, use -v to show
+E     - xxxxxxxxx''xxxxxxxxxx
+E     ?          -
+E     + xxxxxxxxx'xxxxxxxxxx
+___________ test_roundtrip_long_string_with_embedded_null_string[57] ___________
+/tmp/tmp7yve_ug1/test_generated.py:25: in test_roundtrip_long_string_with_embedded_null_string
+    assert restored.value == value
+E   assert "xxxxxxxxxxxx...xx'xxxxxxxxxx" == "xxxxxxxxxxxx...x''xxxxxxxxxx"
+E     Skipping 48 identical leading characters in diff, use -v to show
+E     - xxxxxxxxx''xxxxxxxxxx
+E     ?          -
+E     + xxxxxxxxx'xxxxxxxxxx
+___________ test_roundtrip_long_string_with_embedded_null_string[58] ___________
+/tmp/tmp7yve_ug1/test_generated.py:25: in test_roundtrip_long_string_with_embedded_null_string
+    assert restored.value == value
+E   assert "xxxxxxxxxxxx...xx'xxxxxxxxxx" == "xxxxxxxxxxxx...x''xxxxxxxxxx"
+E     Skipping 49 identical leading characters in diff, use -v to show
+E     - xxxxxxxxx''xxxxxxxxxx
+E     ?          -
+E     + xxxxxxxxx'xxxxxxxxxx
+___________ test_roundtrip_long_string_with_embedded_null_string[59] ___________
+/tmp/tmp7yve_ug1/test_generated.py:25: in test_roundtrip_long_string_with_embedded_null_string
+    assert restored.value == value
+E   assert "xxxxxxxxxxxx...xx'xxxxxxxxxx" == "xxxxxxxxxxxx...x''xxxxxxxxxx"
+E     Skipping 50 identical leading characters in diff, use -v to show
+E     - xxxxxxxxx''xxxxxxxxxx
+E     ?          -
+E     + xxxxxxxxx'xxxxxxxxxx
+___________ test_roundtrip_long_string_with_embedded_null_string[60] ___________
+/tmp/tmp7yve_ug1/test_generated.py:25: in test_roundtrip_long_string_with_embedded_null_string
+    assert restored.value == value
+E   assert "xxxxxxxxxxxx...xx'xxxxxxxxxx" == "xxxxxxxxxxxx...x''xxxxxxxxxx"
+E     Skipping 51 identical leading characters in diff, use -v to show
+E     - xxxxxxxxx''xxxxxxxxxx
+E     ?          -
+E     + xxxxxxxxx'xxxxxxxxxx
+___________ test_roundtrip_long_string_with_embedded_null_string[61] ___________
+/tmp/tmp7yve_ug1/test_generated.py:25: in test_roundtrip_long_string_with_embedded_null_string
+    assert restored.value == value
+E   assert "xxxxxxxxxxxx...xx'xxxxxxxxxx" == "xxxxxxxxxxxx...x''xxxxxxxxxx"
+E     Skipping 52 identical leading characters in diff, use -v to show
+E     - xxxxxxxxx''xxxxxxxxxx
+E     ?          -
+E     + xxxxxxxxx'xxxxxxxxxx
+___________ test_roundtrip_long_string_with_embedded_null_string[62] ___________
+/tmp/tmp7yve_ug1/test_generated.py:25: in test_roundtrip_long_string_with_embedded_null_string
+    assert restored.value == value
+E   assert "xxxxxxxxxxxx...xx'xxxxxxxxxx" == "xxxxxxxxxxxx...x''xxxxxxxxxx"
+E     Skipping 53 identical leading characters in diff, use -v to show
+E     - xxxxxxxxx''xxxxxxxxxx
+E     ?          -
+E     + xxxxxxxxx'xxxxxxxxxx
+___________ test_roundtrip_long_string_with_embedded_null_string[63] ___________
+/tmp/tmp7yve_ug1/test_generated.py:25: in test_roundtrip_long_string_with_embedded_null_string
+    assert restored.value == value
+E   assert "xxxxxxxxxxxx...xx'xxxxxxxxxx" == "xxxxxxxxxxxx...x''xxxxxxxxxx"
+E     Skipping 54 identical leading characters in diff, use -v to show
+E     - xxxxxxxxx''xxxxxxxxxx
+E     ?          -
+E     + xxxxxxxxx'xxxxxxxxxx
+___________ test_roundtrip_long_string_with_embedded_null_string[65] ___________
+/tmp/tmp7yve_ug1/test_generated.py:25: in test_roundtrip_long_string_with_embedded_null_string
+    assert restored.value == value
+E   assert "xxxxxxxxxxxx...xx'xxxxxxxxxx" == "xxxxxxxxxxxx...x''xxxxxxxxxx"
+E     Skipping 56 identical leading characters in diff, use -v to show
+E     - xxxxxxxxx''xxxxxxxxxx
+E     ?          -
+E     + xxxxxxxxx'xxxxxxxxxx
+___________ test_roundtrip_long_string_with_embedded_null_string[67] ___________
+/tmp/tmp7yve_ug1/test_generated.py:25: in test_roundtrip_long_string_with_embedded_null_string
+    assert restored.value == value
+E   assert "xxxxxxxxxxxx...xx'xxxxxxxxxx" == "xxxxxxxxxxxx...x''xxxxxxxxxx"
+E     Skipping 58 identical leading characters in diff, use -v to show
+E     - xxxxxxxxx''xxxxxxxxxx
+E     ?          -
+E     + xxxxxxxxx'xxxxxxxxxx
+___________ test_roundtrip_long_string_with_embedded_null_string[68] ___________
+/tmp/tmp7yve_ug1/test_generated.py:25: in test_roundtrip_long_string_with_embedded_null_string
+    assert restored.value == value
+E   assert "xxxxxxxxxxxx...xx'xxxxxxxxxx" == "xxxxxxxxxxxx...x''xxxxxxxxxx"
+E     Skipping 59 identical leading characters in diff, use -v to show
+E     - xxxxxxxxx''xxxxxxxxxx
+E     ?          -
+E     + xxxxxxxxx'xxxxxxxxxx
+___________ test_roundtrip_long_string_with_embedded_null_string[69] ___________
+/tmp/tmp7yve_ug1/test_generated.py:25: in test_roundtrip_long_string_with_embedded_null_string
+    assert restored.value == value
+E   assert "xxxxxxxxxxxx...xx'xxxxxxxxxx" == "xxxxxxxxxxxx...x''xxxxxxxxxx"
+E     Skipping 60 identical leading characters in diff, use -v to show
+E     - xxxxxxxxx''xxxxxxxxxx
+E     ?          -
+E     + xxxxxxxxx'xxxxxxxxxx
+_ test_roundtrip_quote_edge_cases[xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx''] _
+/tmp/tmp7yve_ug1/test_generated.py:50: in test_roundtrip_quote_edge_cases
+    assert restored.value == value
+E   assert "xxxxxxxxxxxx...xxxxxxxxxxxx'" == "xxxxxxxxxxxx...xxxxxxxxxxx''"
+E     Skipping 55 identical leading characters in diff, use -v to show
+E     - xxxxxxxxxx''
+E     ?            -
+E     + xxxxxxxxxx'
+_ test_roundtrip_quote_edge_cases[xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'''] _
+/tmp/tmp7yve_ug1/test_generated.py:50: in test_roundtrip_quote_edge_cases
+    assert restored.value == value
+E   assert "xxxxxxxxxxxx...xxxxxxxxxxx''" == "xxxxxxxxxxxx...xxxxxxxxxx'''"
+E     Skipping 56 identical leading characters in diff, use -v to show
+E     - xxxxxxxxx'''
+E     ?            -
+E     + xxxxxxxxx''
+______________ test_roundtrip_preserves_quotes_value_and_comment _______________
+/tmp/tmp7yve_ug1/test_generated.py:59: in test_roundtrip_preserves_quotes_value_and_comment
+    assert restored.value == value
+E   assert "xxxxxxxxxxxx...yyyyyyyyyyy'z" == "xxxxxxxxxxxx...yyyyyyyyyyy'z"
+E     Skipping 46 identical leading characters in diff, use -v to show
+E     - xxxxxxxxx''yyyyyyyyyyyyyyyyyyyy'z
+E     ?          -
+E     + xxxxxxxxx'yyyyyyyyyyyyyyyyyyyy'z
+--------------- generated xml file: /tmp/tmp7yve_ug1/report.xml ----------------
+=========================== short test summary info ============================
+FAILED ../tmp/tmp7yve_ug1/test_generated.py::test_roundtrip_long_string_ending_in_null_string[65]
+FAILED ../tmp/tmp7yve_ug1/test_generated.py::test_roundtrip_long_string_ending_in_null_string[67]
+FAILED ../tmp/tmp7yve_ug1/test_generated.py::test_roundtrip_long_string_ending_in_null_string[68]
+FAILED ../tmp/tmp7yve_ug1/test_generated.py::test_roundtrip_long_string_ending_in_null_string[69]
+FAILED ../tmp/tmp7yve_ug1/test_generated.py::test_roundtrip_long_string_with_embedded_null_string[55]
+FAILED ../tmp/tmp7yve_ug1/test_generated.py::test_roundtrip_long_string_with_embedded_null_string[56]
+FAILED ../tmp/tmp7yve_ug1/test_generated.py::test_roundtrip_long_string_with_embedded_null_string[57]
+FAILED ../tmp/tmp7yve_ug1/test_generated.py::test_roundtrip_long_string_with_embedded_null_string[58]
+FAILED ../tmp/tmp7yve_ug1/test_generated.py::test_roundtrip_long_string_with_embedded_null_string[59]
+FAILED ../tmp/tmp7yve_ug1/test_generated.py::test_roundtrip_long_string_with_embedded_null_string[60]
+FAILED ../tmp/tmp7yve_ug1/test_generated.py::test_roundtrip_long_string_with_embedded_null_string[61]
+FAILED ../tmp/tmp7yve_ug1/test_generated.py::test_roundtrip_long_string_with_embedded_null_string[62]
+FAILED ../tmp/tmp7yve_ug1/test_generated.py::test_roundtrip_long_string_with_embedded_null_string[63]
+FAILED ../tmp/tmp7yve_ug1/test_generated.py::test_roundtrip_long_string_with_embedded_null_string[65]
+FAILED ../tmp/tmp7yve_ug1/test_generated.py::test_roundtrip_long_string_with_embedded_null_string[67]
+FAILED ../tmp/tmp7yve_ug1/test_generated.py::test_roundtrip_long_string_with_embedded_null_string[68]
+FAILED ../tmp/tmp7yve_ug1/test_generated.py::test_roundtrip_long_string_with_embedded_null_string[69]
+FAILED ../tmp/tmp7yve_ug1/test_generated.py::test_roundtrip_quote_edge_cases[xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'']
+FAILED ../tmp/tmp7yve_ug1/test_generated.py::test_roundtrip_quote_edge_cases[xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx''']
+FAILED ../tmp/tmp7yve_ug1/test_generated.py::test_roundtrip_preserves_quotes_value_and_comment
+20 failed, 23 passed in 0.25s
+VERDICT {"score": 0.5348837209302325, "passed": 23, "cases": 43, "exit": 1}

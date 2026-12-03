@@ -1,0 +1,7 @@
+{
+  "fingerprint": "6f9c88fc5fffe654033977c8fb6556ac1a969d317727eae85b31144a234c6098",
+  "model": "qwen3-coder-flash-2025-07-28",
+  "reply": "Based on the issue description and repository files, here are 5-8 concrete, independently verifiable requirements that a correct fix must satisfy:\n\n- Handles empty input gracefully without raising exceptions\n- Maintains consistent behavior between full WCS and sliced WCS for world_to_pixel operations\n- Preserves correct coordinate transformations when slicing WCS along spectral axis\n- Does not produce infinite or NaN values in pixel coordinate outputs\n- Ensures that pixel_to_world operations remain unaffected by the fix\n- Maintains backward compatibility with existing WCS slicing functionality\n- Correctly handles PCij matrix coupling between spatial and spectral dimensions\n- Produces identical results for equivalent world_to_pixel operations on full vs sliced WCS",
+  "input_tokens": 3078,
+  "output_tokens": 135
+}

@@ -1,0 +1,7 @@
+{
+  "fingerprint": "9dd3ab5053de41c7bb89dc62dd94e402df583eb080ae9c8c64b5960f538a4746",
+  "model": "kimi-k3.1-pro",
+  "reply": "```python\nimport pytest\nfrom astropy.io import fits\n\n\ndef roundtrip(value):\n    card = fits.Card(\"CONFIG\", value)\n    restored = fits.Card.fromstring(str(card))\n    assert restored.keyword == \"CONFIG\"\n    assert restored.value == value\n    return restored\n\n\n@pytest.mark.parametrize(\"length\", range(60, 70))\ndef test_long_string_ending_in_empty_quoted_string(length):\n    value = \"x\" * length + \"''\"\n    assert roundtrip(value).value == value\n\n\n@pytest.mark.parametrize(\"length\", range(50, 70))\ndef test_long_string_with_embedded_empty_quoted_string(length):\n    value = \"x\" * length + \"''\" + \"x\" * 10\n    assert roundtrip(value).value == value\n\n\n@pytest.mark.parametrize(\n    \"value\",\n    [\n        \"\",\n        \"'\",\n        \"''\",\n        \"''''\",\n        \"x''\",\n        \"''x\",\n        \"x''x\",\n        \"x'y\",\n        \"x'''y\",\n    ],\n)\ndef test_quote_and_empty_string_edge_cases(value):\n    roundtrip(value)\n\n\ndef test_long_string_with_multiple_quote_pairs_is_stable_across_roundtrips():\n    value = \"start''\" + \"x\" * 55 + \"''middle'quote\" + \"y\" * 20 + \"''\"\n    card = fits.Card(\"CONFIG\", value)\n\n    for _ in range(3):\n        card = fits.Card.fromstring(str(card))\n        assert card.value == value\n```",
+  "input_tokens": 896,
+  "output_tokens": 773
+}

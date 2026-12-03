@@ -1,0 +1,28 @@
+F..F.                                                                    [100%]
+=================================== FAILURES ===================================
+_________ test_quantity_with_equivalent_units_uses_duck_reflected_add __________
+/tmp/tmpp5_4qcqo/test_generated.py:31: in test_quantity_with_equivalent_units_uses_duck_reflected_add
+    result = (1 * u.m) + DuckArray(1 * u.mm)
+astropy/units/quantity.py:670: in __array_ufunc__
+    arrays.append(converter(input_) if converter else input_)
+astropy/units/core.py:1073: in <lambda>
+    return lambda val: scale * _condition_arg(val)
+astropy/units/core.py:2629: in _condition_arg
+    raise ValueError(
+E   ValueError: Value not scalar compatible or convertible to an int, float, or complex array
+________________ test_reflected_handling_works_for_other_ufuncs ________________
+/tmp/tmpp5_4qcqo/test_generated.py:56: in test_reflected_handling_works_for_other_ufuncs
+    result = np.subtract(1 * u.m, DuckArray(1 * u.mm))
+astropy/units/quantity.py:670: in __array_ufunc__
+    arrays.append(converter(input_) if converter else input_)
+astropy/units/core.py:1073: in <lambda>
+    return lambda val: scale * _condition_arg(val)
+astropy/units/core.py:2629: in _condition_arg
+    raise ValueError(
+E   ValueError: Value not scalar compatible or convertible to an int, float, or complex array
+--------------- generated xml file: /tmp/tmpp5_4qcqo/report.xml ----------------
+=========================== short test summary info ============================
+FAILED ../tmp/tmpp5_4qcqo/test_generated.py::test_quantity_with_equivalent_units_uses_duck_reflected_add
+FAILED ../tmp/tmpp5_4qcqo/test_generated.py::test_reflected_handling_works_for_other_ufuncs
+2 failed, 3 passed in 0.33s
+VERDICT {"score": 0.6, "passed": 3, "cases": 5, "exit": 1}

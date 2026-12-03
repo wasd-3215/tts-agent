@@ -1,0 +1,60 @@
+.FFFFFF.                                                                 [100%]
+=================================== FAILURES ===================================
+______ test_float_card_uses_shortest_round_trip_image[0.009125-0.009125] _______
+/tmp/tmphjw0kzwv/test_generated.py:39: in test_float_card_uses_shortest_round_trip_image
+    assert str(card) == pad(f"FLOAT   = {expected}")
+E   AssertionError: assert 'FLOAT   =   ...             ' == 'FLOAT   = 0....             '
+E     Skipping 41 identical trailing characters in diff, use -v to show
+E     - FLOAT   = 0.009125                     
+E     + FLOAT   =             0.009125
+_ test_float_card_uses_shortest_round_trip_image[1.0000000000000002-1.0000000000000002] _
+/tmp/tmphjw0kzwv/test_generated.py:39: in test_float_card_uses_shortest_round_trip_image
+    assert str(card) == pad(f"FLOAT   = {expected}")
+E   AssertionError: assert 'FLOAT   =   ...             ' == 'FLOAT   = 1....             '
+E     Skipping 41 identical trailing characters in diff, use -v to show
+E     - FLOAT   = 1.0000000000000002           
+E     ?                                      --
+E     + FLOAT   =   1.0000000000000002         
+E     ?          ++
+_ test_float_card_uses_shortest_round_trip_image[1.2345678901234567-1.2345678901234567] _
+/tmp/tmphjw0kzwv/test_generated.py:39: in test_float_card_uses_shortest_round_trip_image
+    assert str(card) == pad(f"FLOAT   = {expected}")
+E   AssertionError: assert 'FLOAT   =   ...             ' == 'FLOAT   = 1....             '
+E     Skipping 41 identical trailing characters in diff, use -v to show
+E     - FLOAT   = 1.2345678901234567           
+E     ?                                      --
+E     + FLOAT   =   1.2345678901234567         
+E     ?          ++
+________ test_float_card_uses_shortest_round_trip_image[1e-05-1.0E-05] _________
+/tmp/tmphjw0kzwv/test_generated.py:39: in test_float_card_uses_shortest_round_trip_image
+    assert str(card) == pad(f"FLOAT   = {expected}")
+E   AssertionError: assert 'FLOAT   =   ...             ' == 'FLOAT   = 1....             '
+E     Skipping 41 identical trailing characters in diff, use -v to show
+E     - FLOAT   = 1.0E-05                      
+E     + FLOAT   =                1E-05
+________ test_float_card_uses_shortest_round_trip_image[1e+20-1.0E+20] _________
+/tmp/tmphjw0kzwv/test_generated.py:39: in test_float_card_uses_shortest_round_trip_image
+    assert str(card) == pad(f"FLOAT   = {expected}")
+E   AssertionError: assert 'FLOAT   =   ...             ' == 'FLOAT   = 1....             '
+E     Skipping 41 identical trailing characters in diff, use -v to show
+E     - FLOAT   = 1.0E+20                      
+E     + FLOAT   =                1E+20
+_________ test_long_float_representation_still_uses_precision_fallback _________
+/tmp/tmphjw0kzwv/test_generated.py:49: in test_long_float_representation_still_uses_precision_fallback
+    assert str(card) == pad("LONGFLT = 1.234567890123457E+100")
+E   AssertionError: assert 'LONGFLT = 1....             ' == 'LONGFLT = 1....             '
+E     Skipping 39 identical trailing characters in diff, use -v to show
+E     - LONGFLT = 1.234567890123457E+100         
+E     ?                          --
+E     + LONGFLT = 1.2345678901234E+100           
+E     ?                                        ++
+--------------- generated xml file: /tmp/tmphjw0kzwv/report.xml ----------------
+=========================== short test summary info ============================
+FAILED ../tmp/tmphjw0kzwv/test_generated.py::test_float_card_uses_shortest_round_trip_image[0.009125-0.009125]
+FAILED ../tmp/tmphjw0kzwv/test_generated.py::test_float_card_uses_shortest_round_trip_image[1.0000000000000002-1.0000000000000002]
+FAILED ../tmp/tmphjw0kzwv/test_generated.py::test_float_card_uses_shortest_round_trip_image[1.2345678901234567-1.2345678901234567]
+FAILED ../tmp/tmphjw0kzwv/test_generated.py::test_float_card_uses_shortest_round_trip_image[1e-05-1.0E-05]
+FAILED ../tmp/tmphjw0kzwv/test_generated.py::test_float_card_uses_shortest_round_trip_image[1e+20-1.0E+20]
+FAILED ../tmp/tmphjw0kzwv/test_generated.py::test_long_float_representation_still_uses_precision_fallback
+6 failed, 2 passed in 0.17s
+VERDICT {"score": 0.25, "passed": 2, "cases": 8, "exit": 1}

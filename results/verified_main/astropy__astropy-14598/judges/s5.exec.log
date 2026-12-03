@@ -1,0 +1,153 @@
+.....F.FFF.....FFFFFFFFF.F.FFF......F                                    [100%]
+=================================== FAILURES ===================================
+___________ test_card_roundtrip_long_value_ending_in_null_string[65] ___________
+/tmp/tmp0ah8_wyz/test_generated.py:12: in test_card_roundtrip_long_value_ending_in_null_string
+    assert restored.value == value
+E   assert "xxxxxxxxxxxx...xxxxxxxxxxxx'" == "xxxxxxxxxxxx...xxxxxxxxxxx''"
+E     Skipping 55 identical leading characters in diff, use -v to show
+E     - xxxxxxxxxx''
+E     ?            -
+E     + xxxxxxxxxx'
+___________ test_card_roundtrip_long_value_ending_in_null_string[67] ___________
+/tmp/tmp0ah8_wyz/test_generated.py:12: in test_card_roundtrip_long_value_ending_in_null_string
+    assert restored.value == value
+E   assert "xxxxxxxxxxxx...xxxxxxxxxxxx'" == "xxxxxxxxxxxx...xxxxxxxxxxx''"
+E     Skipping 57 identical leading characters in diff, use -v to show
+E     - xxxxxxxxxx''
+E     ?            -
+E     + xxxxxxxxxx'
+___________ test_card_roundtrip_long_value_ending_in_null_string[68] ___________
+/tmp/tmp0ah8_wyz/test_generated.py:12: in test_card_roundtrip_long_value_ending_in_null_string
+    assert restored.value == value
+E   assert "xxxxxxxxxxxx...xxxxxxxxxxxx'" == "xxxxxxxxxxxx...xxxxxxxxxxx''"
+E     Skipping 58 identical leading characters in diff, use -v to show
+E     - xxxxxxxxxx''
+E     ?            -
+E     + xxxxxxxxxx'
+___________ test_card_roundtrip_long_value_ending_in_null_string[69] ___________
+/tmp/tmp0ah8_wyz/test_generated.py:12: in test_card_roundtrip_long_value_ending_in_null_string
+    assert restored.value == value
+E   assert "xxxxxxxxxxxx...xxxxxxxxxxxx'" == "xxxxxxxxxxxx...xxxxxxxxxxx''"
+E     Skipping 59 identical leading characters in diff, use -v to show
+E     - xxxxxxxxxx''
+E     ?            -
+E     + xxxxxxxxxx'
+_________ test_card_roundtrip_long_value_with_embedded_null_string[55] _________
+/tmp/tmp0ah8_wyz/test_generated.py:23: in test_card_roundtrip_long_value_with_embedded_null_string
+    assert len(restored.value) == len(value)
+E   assert 66 == 67
+E    +  where 66 = len("xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'xxxxxxxxxx")
+E    +    where "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'xxxxxxxxxx" = ('CONFIG', "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'xxxxxxxxxx", '').value
+E    +  and   67 = len("xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx''xxxxxxxxxx")
+_________ test_card_roundtrip_long_value_with_embedded_null_string[56] _________
+/tmp/tmp0ah8_wyz/test_generated.py:23: in test_card_roundtrip_long_value_with_embedded_null_string
+    assert len(restored.value) == len(value)
+E   assert 67 == 68
+E    +  where 67 = len("xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'xxxxxxxxxx")
+E    +    where "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'xxxxxxxxxx" = ('CONFIG', "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'xxxxxxxxxx", '').value
+E    +  and   68 = len("xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx''xxxxxxxxxx")
+_________ test_card_roundtrip_long_value_with_embedded_null_string[57] _________
+/tmp/tmp0ah8_wyz/test_generated.py:23: in test_card_roundtrip_long_value_with_embedded_null_string
+    assert len(restored.value) == len(value)
+E   assert 68 == 69
+E    +  where 68 = len("xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'xxxxxxxxxx")
+E    +    where "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'xxxxxxxxxx" = ('CONFIG', "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'xxxxxxxxxx", '').value
+E    +  and   69 = len("xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx''xxxxxxxxxx")
+_________ test_card_roundtrip_long_value_with_embedded_null_string[58] _________
+/tmp/tmp0ah8_wyz/test_generated.py:23: in test_card_roundtrip_long_value_with_embedded_null_string
+    assert len(restored.value) == len(value)
+E   assert 69 == 70
+E    +  where 69 = len("xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'xxxxxxxxxx")
+E    +    where "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'xxxxxxxxxx" = ('CONFIG', "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'xxxxxxxxxx", '').value
+E    +  and   70 = len("xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx''xxxxxxxxxx")
+_________ test_card_roundtrip_long_value_with_embedded_null_string[59] _________
+/tmp/tmp0ah8_wyz/test_generated.py:23: in test_card_roundtrip_long_value_with_embedded_null_string
+    assert len(restored.value) == len(value)
+E   assert 70 == 71
+E    +  where 70 = len("xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'xxxxxxxxxx")
+E    +    where "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'xxxxxxxxxx" = ('CONFIG', "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'xxxxxxxxxx", '').value
+E    +  and   71 = len("xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx''xxxxxxxxxx")
+_________ test_card_roundtrip_long_value_with_embedded_null_string[60] _________
+/tmp/tmp0ah8_wyz/test_generated.py:23: in test_card_roundtrip_long_value_with_embedded_null_string
+    assert len(restored.value) == len(value)
+E   assert 71 == 72
+E    +  where 71 = len("xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'xxxxxxxxxx")
+E    +    where "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'xxxxxxxxxx" = ('CONFIG', "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'xxxxxxxxxx", '').value
+E    +  and   72 = len("xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx''xxxxxxxxxx")
+_________ test_card_roundtrip_long_value_with_embedded_null_string[61] _________
+/tmp/tmp0ah8_wyz/test_generated.py:23: in test_card_roundtrip_long_value_with_embedded_null_string
+    assert len(restored.value) == len(value)
+E   assert 72 == 73
+E    +  where 72 = len("xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'xxxxxxxxxx")
+E    +    where "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'xxxxxxxxxx" = ('CONFIG', "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'xxxxxxxxxx", '').value
+E    +  and   73 = len("xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx''xxxxxxxxxx")
+_________ test_card_roundtrip_long_value_with_embedded_null_string[62] _________
+/tmp/tmp0ah8_wyz/test_generated.py:23: in test_card_roundtrip_long_value_with_embedded_null_string
+    assert len(restored.value) == len(value)
+E   assert 73 == 74
+E    +  where 73 = len("xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'xxxxxxxxxx")
+E    +    where "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'xxxxxxxxxx" = ('CONFIG', "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'xxxxxxxxxx", '').value
+E    +  and   74 = len("xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx''xxxxxxxxxx")
+_________ test_card_roundtrip_long_value_with_embedded_null_string[63] _________
+/tmp/tmp0ah8_wyz/test_generated.py:23: in test_card_roundtrip_long_value_with_embedded_null_string
+    assert len(restored.value) == len(value)
+E   assert 74 == 75
+E    +  where 74 = len("xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'xxxxxxxxxx")
+E    +    where "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'xxxxxxxxxx" = ('CONFIG', "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'xxxxxxxxxx", '').value
+E    +  and   75 = len("xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx''xxxxxxxxxx")
+_________ test_card_roundtrip_long_value_with_embedded_null_string[65] _________
+/tmp/tmp0ah8_wyz/test_generated.py:23: in test_card_roundtrip_long_value_with_embedded_null_string
+    assert len(restored.value) == len(value)
+E   assert 76 == 77
+E    +  where 76 = len("xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'xxxxxxxxxx")
+E    +    where "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'xxxxxxxxxx" = ('CONFIG', "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'xxxxxxxxxx", '').value
+E    +  and   77 = len("xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx''xxxxxxxxxx")
+_________ test_card_roundtrip_long_value_with_embedded_null_string[67] _________
+/tmp/tmp0ah8_wyz/test_generated.py:23: in test_card_roundtrip_long_value_with_embedded_null_string
+    assert len(restored.value) == len(value)
+E   assert 78 == 79
+E    +  where 78 = len("xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'xxxxxxxxxx")
+E    +    where "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'xxxxxxxxxx" = ('CONFIG', "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'xxxxxxxxxx", '').value
+E    +  and   79 = len("xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx''xxxxxxxxxx")
+_________ test_card_roundtrip_long_value_with_embedded_null_string[68] _________
+/tmp/tmp0ah8_wyz/test_generated.py:23: in test_card_roundtrip_long_value_with_embedded_null_string
+    assert len(restored.value) == len(value)
+E   assert 79 == 80
+E    +  where 79 = len("xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'xxxxxxxxxx")
+E    +    where "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'xxxxxxxxxx" = ('CONFIG', "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'xxxxxxxxxx", '').value
+E    +  and   80 = len("xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx''xxxxxxxxxx")
+_________ test_card_roundtrip_long_value_with_embedded_null_string[69] _________
+/tmp/tmp0ah8_wyz/test_generated.py:23: in test_card_roundtrip_long_value_with_embedded_null_string
+    assert len(restored.value) == len(value)
+E   assert 80 == 81
+E    +  where 80 = len("xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'xxxxxxxxxx")
+E    +    where "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'xxxxxxxxxx" = ('CONFIG', "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'xxxxxxxxxx", '').value
+E    +  and   81 = len("xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx''xxxxxxxxxx")
+______________ test_header_roundtrip_multicard_string_with_quotes ______________
+/tmp/tmp0ah8_wyz/test_generated.py:53: in test_header_roundtrip_multicard_string_with_quotes
+    assert restored["CONFIG"] == value
+E   assert "ab'cd'efab'c...d'efab'cd'ef'" == "ab''cd'efab'...efab''cd'ef''"
+E     - ab''cd'efab''cd'efab''cd'efab''cd'efab''cd'efab''cd'efab''cd'efab''cd'efab''cd'efab''cd'efab''cd'efab''cd'efab''cd'efab''cd'efab''cd'efab''cd'efab''cd'efab''cd'efab''cd'efab''cd'ef''
+E     + ab'cd'efab'cd'efab'cd'efab'cd'efab'cd'efab'cd'efab'cd'efab'cd'efab'cd'efab'cd'efab'cd'efab'cd'efab'cd'efab'cd'efab'cd'efab'cd'efab'cd'efab'cd'efab'cd'efab'cd'ef'
+--------------- generated xml file: /tmp/tmp0ah8_wyz/report.xml ----------------
+=========================== short test summary info ============================
+FAILED ../tmp/tmp0ah8_wyz/test_generated.py::test_card_roundtrip_long_value_ending_in_null_string[65]
+FAILED ../tmp/tmp0ah8_wyz/test_generated.py::test_card_roundtrip_long_value_ending_in_null_string[67]
+FAILED ../tmp/tmp0ah8_wyz/test_generated.py::test_card_roundtrip_long_value_ending_in_null_string[68]
+FAILED ../tmp/tmp0ah8_wyz/test_generated.py::test_card_roundtrip_long_value_ending_in_null_string[69]
+FAILED ../tmp/tmp0ah8_wyz/test_generated.py::test_card_roundtrip_long_value_with_embedded_null_string[55]
+FAILED ../tmp/tmp0ah8_wyz/test_generated.py::test_card_roundtrip_long_value_with_embedded_null_string[56]
+FAILED ../tmp/tmp0ah8_wyz/test_generated.py::test_card_roundtrip_long_value_with_embedded_null_string[57]
+FAILED ../tmp/tmp0ah8_wyz/test_generated.py::test_card_roundtrip_long_value_with_embedded_null_string[58]
+FAILED ../tmp/tmp0ah8_wyz/test_generated.py::test_card_roundtrip_long_value_with_embedded_null_string[59]
+FAILED ../tmp/tmp0ah8_wyz/test_generated.py::test_card_roundtrip_long_value_with_embedded_null_string[60]
+FAILED ../tmp/tmp0ah8_wyz/test_generated.py::test_card_roundtrip_long_value_with_embedded_null_string[61]
+FAILED ../tmp/tmp0ah8_wyz/test_generated.py::test_card_roundtrip_long_value_with_embedded_null_string[62]
+FAILED ../tmp/tmp0ah8_wyz/test_generated.py::test_card_roundtrip_long_value_with_embedded_null_string[63]
+FAILED ../tmp/tmp0ah8_wyz/test_generated.py::test_card_roundtrip_long_value_with_embedded_null_string[65]
+FAILED ../tmp/tmp0ah8_wyz/test_generated.py::test_card_roundtrip_long_value_with_embedded_null_string[67]
+FAILED ../tmp/tmp0ah8_wyz/test_generated.py::test_card_roundtrip_long_value_with_embedded_null_string[68]
+FAILED ../tmp/tmp0ah8_wyz/test_generated.py::test_card_roundtrip_long_value_with_embedded_null_string[69]
+FAILED ../tmp/tmp0ah8_wyz/test_generated.py::test_header_roundtrip_multicard_string_with_quotes
+18 failed, 19 passed in 0.24s
+VERDICT {"score": 0.5135135135135135, "passed": 19, "cases": 37, "exit": 1}

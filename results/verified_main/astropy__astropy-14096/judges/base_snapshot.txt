@@ -1,0 +1,219 @@
+# astropy/coordinates/sky_coordinate.py
+import copy
+import operator
+import re
+import warnings
+
+import erfa
+import numpy as np
+
+from astropy import units as u
+from astropy.constants import c as speed_of_light
+from astropy.table import QTable
+from astropy.time import Time
+from astropy.utils import ShapedLikeNDArray
+from astropy.utils.data_info import MixinInfo
+from astropy.utils.exceptions import AstropyUserWarning
+
+from .angles import Angle
+from .baseframe import BaseCoordinateFrame, GenericFrame, frame_transform_graph
+from .distances import Distance
+from .representation import (
+    RadialDifferential,
+    SphericalDifferential,
+    SphericalRepresentation,
+    UnitSphericalCosLatDifferential,
+    UnitSphericalDifferential,
+    UnitSphericalRepresentation,
+)
+from .sky_coordinate_parsers import (
+    _get_frame_class,
+    _get_frame_without_data,
+    _parse_coordinate_data,
+)
+
+__all__ = ["SkyCoord", "SkyCoordInfo"]
+
+
+class SkyCoordInfo(MixinInfo):
+    """
+    Container for meta information like name, description, format.  This is
+    required when the object is used as a mixin column within a table, but can
+    be used as a general way to store meta information.
+    """
+
+    attrs_from_parent = {"unit"}  # Unit is read-only
+    _supports_indexing = False
+
+    @staticmethod
+    def default_format(val):
+        repr_data = val.info._repr_data
+        formats = ["{0." + compname + ".value:}" for compname in repr_data.components]
+        return ",".join(formats).format(repr_data)
+
+    @property
+    def unit(self):
+        repr_data = self._repr_data
+        unit = ",".join(
+            str(getattr(repr_data, comp).unit) or "None"
+            for comp in repr_data.components
+        )
+        return unit
+
+    @property
+    def _repr_data(self):
+        if self._parent is None:
+            return None
+
+        sc = self._parent
+        if issubclass(sc.representation_type, SphericalRepresentation) and isinstance(
+
+# astropy/coordinates/sky_coordinate_parsers.py
+# Licensed under a 3-clause BSD style license - see LICENSE.rst
+
+import inspect
+import re
+from collections.abc import Sequence
+
+import numpy as np
+
+from astropy import units as u
+from astropy.units import IrreducibleUnit, Unit
+
+from .baseframe import (
+    BaseCoordinateFrame,
+    _get_diff_cls,
+    _get_repr_cls,
+    frame_transform_graph,
+)
+from .representation import (
+    BaseRepresentation,
+    SphericalRepresentation,
+    UnitSphericalRepresentation,
+)
+
+"""
+This module contains utility functions to make the SkyCoord initializer more modular
+and maintainable. No functionality here should be in the public API, but rather used as
+part of creating SkyCoord objects.
+"""
+
+PLUS_MINUS_RE = re.compile(r"(\+|\-)")
+J_PREFIXED_RA_DEC_RE = re.compile(
+    r"""J                              # J prefix
+    ([0-9]{6,7}\.?[0-9]{0,2})          # RA as HHMMSS.ss or DDDMMSS.ss, optional decimal digits
+    ([\+\-][0-9]{6}\.?[0-9]{0,2})\s*$  # Dec as DDMMSS.ss, optional decimal digits
+    """,
+    re.VERBOSE,
+)
+
+
+def _get_frame_class(frame):
+    """
+    Get a frame class from the input `frame`, which could be a frame name
+    string, or frame class.
+    """
+
+    if isinstance(frame, str):
+        frame_names = frame_transform_graph.get_names()
+        if frame not in frame_names:
+            raise ValueError(
+                f'Coordinate frame name "{frame}" is not a known '
+                f"coordinate frame ({sorted(frame_names)})"
+            )
+        frame_cls = frame_transform_graph.lookup_name(frame)
+
+    elif inspect.isclass(frame) and issubclass(frame, BaseCoordinateFrame):
+        frame_cls = frame
+
+    else:
+        raise ValueError(
+            "Coordinate frame must be a frame name or frame class, not a"
+            f" '{frame.__class__.__name__}'"
+        )
+
+    return frame_cls
+
+
+_conflict_err_msg = (
+    "Coordinate attribute '{0}'={1!r} conflicts with keyword argumen
+# astropy/coordinates/builtin_frames/icrs.py
+# Licensed under a 3-clause BSD style license - see LICENSE.rst
+
+from astropy.coordinates.baseframe import base_doc
+from astropy.utils.decorators import format_doc
+
+from .baseradec import BaseRADecFrame, doc_components
+
+__all__ = ["ICRS"]
+
+
+@format_doc(base_doc, components=doc_components, footer="")
+class ICRS(BaseRADecFrame):
+    """
+    A coordinate or frame in the ICRS system.
+
+    If you're looking for "J2000" coordinates, and aren't sure if you want to
+    use this or `~astropy.coordinates.FK5`, you probably want to use ICRS. It's
+    more well-defined as a catalog coordinate and is an inertial system, and is
+    very close (within tens of milliarcseconds) to J2000 equatorial.
+
+    For more background on the ICRS and related coordinate transformations, see
+    the references provided in the  :ref:`astropy:astropy-coordinates-seealso`
+    section of the documentation.
+    """
+
+# astropy/coordinates/builtin_frames/icrs_cirs_transforms.py
+# Licensed under a 3-clause BSD style license - see LICENSE.rst
+"""
+Contains the transformation functions for getting from ICRS/HCRS to CIRS and
+anything in between (currently that means GCRS)
+"""
+
+import numpy as np
+
+from astropy import units as u
+from astropy.coordinates.baseframe import frame_transform_graph
+from astropy.coordinates.erfa_astrom import erfa_astrom
+from astropy.coordinates.representation import (
+    CartesianRepresentation,
+    SphericalRepresentation,
+    UnitSphericalRepresentation,
+)
+from astropy.coordinates.transformations import (
+    AffineTransform,
+    FunctionTransformWithFiniteDifference,
+)
+
+from .cirs import CIRS
+from .gcrs import GCRS
+from .hcrs import HCRS
+from .icrs import ICRS
+from .utils import atciqz, aticq, get_offset_sun_from_barycenter
+
+
+# First the ICRS/CIRS related transforms
+@frame_transform_graph.transform(FunctionTransformWithFiniteDifference, ICRS, CIRS)
+def icrs_to_cirs(icrs_coo, cirs_frame):
+    # first set up the astrometry context for ICRS<->CIRS
+    astrom = erfa_astrom.get().apco(cirs_frame)
+
+    if (
+        icrs_coo.data.get_name() == "unitspherical"
+        or icrs_coo.data.to_cartesian().x.unit == u.one
+    ):
+        # if no distance, just do the infinite-distance/no parallax calculation
+        srepr = icrs_coo.spherical
+        cirs_ra, cirs_dec = atciqz(srepr.without_differentials(), astrom)
+
+        newrep = UnitSphericalRepresentation(
+            lat=u.Quantity(cirs_dec, u.radian, copy=False),
+            lon=u.Quantity(cirs_ra, u.radian, copy=False),
+            copy=False,
+        )
+    else:
+        # When there is a distance,  we first offset for parallax to get the
+        # astrometric coordinate direction and *then* run the ERFA transform for
+        # no parallax/PM. This ensures reversibility and is more sensible for
+        # inside solar system objects
+        astrom_eb = CartesianRepresentation(

@@ -1,0 +1,7 @@
+{
+  "fingerprint": "2159f6150e8982d014137f81b893c1b448d0ba809e13de4fe944ef4cc4fef59a",
+  "model": "kimi-k3.1-pro",
+  "reply": "```python\nfrom astropy.io.fits import HDUList, PrimaryHDU\nfrom astropy.io.registry import identify_format\nfrom astropy.io.votable.tree import VOTableFile\nfrom astropy.table import Table\n\n\ndef test_identify_format_write_without_positional_args():\n    # Regression test: identifiers must handle an empty args tuple.\n    assert identify_format(\"write\", Table, \"bububu.ecsv\", None, [], {}) == []\n    assert identify_format(\"write\", Table, None, None, [], {}) == []\n\n\ndef test_identify_format_write_fits_extension_without_args():\n    assert identify_format(\"write\", Table, \"example.fits\", None, [], {}) == [\n        \"fits\"\n    ]\n\n\ndef test_identify_format_write_fits_object_without_path():\n    hdulist = HDUList([PrimaryHDU()])\n    assert identify_format(\"write\", Table, None, None, [hdulist], {}) == [\n        \"fits\"\n    ]\n\n\ndef test_identify_format_write_votable_object_without_path():\n    votable = VOTableFile()\n    assert identify_format(\"write\", Table, None, None, [votable], {}) == [\n        \"votable\"\n    ]\n\n\ndef test_identify_format_write_unrelated_positional_object():\n    assert identify_format(\"write\", Table, None, None, [object()], {}) == []\n```",
+  "input_tokens": 1755,
+  "output_tokens": 911
+}

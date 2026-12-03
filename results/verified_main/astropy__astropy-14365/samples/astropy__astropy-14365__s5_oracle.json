@@ -1,0 +1,9 @@
+{
+  "status": "tests_apply_failed",
+  "instance_id": "astropy__astropy-14365",
+  "control": "astropy__astropy-14365__s5_oracle",
+  "base_commit": "7269fa3e33e8d02485a647da91a5a2a60a06af61",
+  "image": "swebench/sweb.eval.x86_64.astropy_1776_astropy-14365:latest",
+  "container_exit": 0,
+  "image_id": "sha256:70da5c0d4fcbbc2cbc46bbccf8d9ac2dfd4453cf7a19f9fa150b30bb7346f2f4"
+}

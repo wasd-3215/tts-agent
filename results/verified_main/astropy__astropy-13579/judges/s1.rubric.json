@@ -1,0 +1,7 @@
+{
+  "fingerprint": "0c66f5abfaf84a6ef24e8334db228728ec88ed8a570ac1b7b915bf8d7180a6ef",
+  "model": "kimi-k3.1-pro",
+  "reply": "- [NO] `world_to_pixel` on the issue’s wavelength-sliced WCS returns finite pixel coordinates approximately `(49.5, 12.0)`, matching the spatial components from the full 3D WCS.\n- [NO] When world and pixel axes are coupled by a non-trivial PC/CD matrix, dropped world coordinates are determined consistently with the fixed sliced pixel position rather than replaced with zero.\n- [NO] `pixel_to_world` behavior for sliced WCS objects remains unchanged, and `world_to_pixel(pixel_to_world(x, y))` recovers the original spatial pixel coordinates within numerical tolerance.\n- [NO] Scalar and array world inputs, including broadcast-compatible arrays, continue to work and produce correctly shaped pixel outputs.\n- [NO] Kept pixel components are returned in their original order for integer slices on any axis, and slicing WCS objects without coupled dropped axes retains its existing results.\n- [NO] The fix works through `HighLevelWCSWrapper.world_to_pixel` with high-level objects such as `SkyCoord` and unit-aware spectral coordinates, without changing the full unsliced WCS result.\n- [NO] Regression tests cover the reported coupled spatial/spectral example and verify both forward and inverse sliced transformations.",
+  "input_tokens": 1943,
+  "output_tokens": 290
+}

@@ -1,0 +1,39 @@
+FFFF.                                                                    [100%]
+=================================== FAILURES ===================================
+____________________ test_subclass_attribute_error_message _____________________
+/tmp/tmps_l30z73/test_generated.py:20: in test_subclass_attribute_error_message
+    assert 'random_attr' in str(excinfo.value)
+E   assert 'random_attr' in "'CustomCoord' object has no attribute 'prop'"
+E    +  where "'CustomCoord' object has no attribute 'prop'" = str(AttributeError("'CustomCoord' object has no attribute 'prop'"))
+E    +    where AttributeError("'CustomCoord' object has no attribute 'prop'") = <ExceptionInfo AttributeError("'CustomCoord' object has no attribute 'prop'") tblen=2>.value
+________________ test_subclass_property_with_existing_attribute ________________
+/tmp/tmps_l30z73/test_generated.py:34: in test_subclass_property_with_existing_attribute
+    result = c.ra
+/tmp/tmps_l30z73/test_generated.py:29: in ra
+    return self.ra  # This should work fine
+/tmp/tmps_l30z73/test_generated.py:29: in ra
+    return self.ra  # This should work fine
+E   RecursionError: maximum recursion depth exceeded
+!!! Recursion detected (same locals & position)
+_____________________ test_subclass_nested_attribute_error _____________________
+/tmp/tmps_l30z73/test_generated.py:51: in test_subclass_nested_attribute_error
+    assert 'some_other_attr' in str(excinfo.value) or 'nested_attr' in str(excinfo.value)
+E   assert ('some_other_attr' in "'CustomCoord' object has no attribute 'prop'" or 'nested_attr' in "'CustomCoord' object has no attribute 'prop'")
+E    +  where "'CustomCoord' object has no attribute 'prop'" = str(AttributeError("'CustomCoord' object has no attribute 'prop'"))
+E    +    where AttributeError("'CustomCoord' object has no attribute 'prop'") = <ExceptionInfo AttributeError("'CustomCoord' object has no attribute 'prop'") tblen=2>.value
+E    +  and   "'CustomCoord' object has no attribute 'prop'" = str(AttributeError("'CustomCoord' object has no attribute 'prop'"))
+E    +    where AttributeError("'CustomCoord' object has no attribute 'prop'") = <ExceptionInfo AttributeError("'CustomCoord' object has no attribute 'prop'") tblen=2>.value
+______________________ test_subclass_multiple_properties _______________________
+/tmp/tmps_l30z73/test_generated.py:74: in test_subclass_multiple_properties
+    assert 'attr1' in str(excinfo1.value)
+E   assert 'attr1' in "'CustomCoord' object has no attribute 'prop1'"
+E    +  where "'CustomCoord' object has no attribute 'prop1'" = str(AttributeError("'CustomCoord' object has no attribute 'prop1'"))
+E    +    where AttributeError("'CustomCoord' object has no attribute 'prop1'") = <ExceptionInfo AttributeError("'CustomCoord' object has no attribute 'prop1'") tblen=2>.value
+--------------- generated xml file: /tmp/tmps_l30z73/report.xml ----------------
+=========================== short test summary info ============================
+FAILED ../tmp/tmps_l30z73/test_generated.py::test_subclass_attribute_error_message
+FAILED ../tmp/tmps_l30z73/test_generated.py::test_subclass_property_with_existing_attribute
+FAILED ../tmp/tmps_l30z73/test_generated.py::test_subclass_nested_attribute_error
+FAILED ../tmp/tmps_l30z73/test_generated.py::test_subclass_multiple_properties
+4 failed, 1 passed in 0.84s
+VERDICT {"score": 0.2, "passed": 1, "cases": 5, "exit": 1}

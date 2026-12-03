@@ -1,0 +1,217 @@
+# astropy/io/misc/asdf/tags/unit/quantity.py
+# Licensed under a 3-clause BSD style license - see LICENSE.rst
+# -*- coding: utf-8 -*-
+
+from numpy import isscalar
+from astropy.units import Quantity
+
+from asdf.yamlutil import custom_tree_to_tagged_tree
+from asdf.tags.core import NDArrayType
+
+from ...types import AstropyAsdfType
+from .unit import UnitType
+
+
+class QuantityType(AstropyAsdfType):
+    name = 'unit/quantity'
+    types = ['astropy.units.Quantity']
+    requires = ['astropy']
+    version = '1.1.0'
+
+    @classmethod
+    def to_tree(cls, quantity, ctx):
+        node = {}
+        if isinstance(quantity, Quantity):
+            node['value'] = custom_tree_to_tagged_tree(quantity.value, ctx)
+            node['unit'] = custom_tree_to_tagged_tree(quantity.unit, ctx)
+            return node
+        raise TypeError("'{0}' is not a valid Quantity".format(quantity))
+
+    @classmethod
+    def from_tree(cls, node, ctx):
+        if isinstance(node, Quantity):
+            return node
+
+        unit = UnitType.from_tree(node['unit'], ctx)
+        value = node['value']
+        if isinstance(value, NDArrayType):
+            value = value._make_array()
+        return Quantity(value, unit=unit)
+
+# astropy/io/misc/asdf/tags/unit/unit.py
+# Licensed under a 3-clause BSD style license - see LICENSE.rst
+# -*- coding: utf-8 -*-
+
+import six
+
+from astropy.units import Unit, UnitBase
+from ...types import AstropyAsdfType
+
+
+class UnitType(AstropyAsdfType):
+    name = 'unit/unit'
+    types = ['astropy.units.UnitBase']
+    requires = ['astropy']
+
+    @classmethod
+    def to_tree(cls, node, ctx):
+        if isinstance(node, six.string_types):
+            node = Unit(node, format='vounit', parse_strict='warn')
+        if isinstance(node, UnitBase):
+            return node.to_string(format='vounit')
+        raise TypeError("'{0}' is not a valid unit".format(node))
+
+    @classmethod
+    def from_tree(cls, node, ctx):
+        return Unit(node, format='vounit', parse_strict='silent')
+
+# astropy/units/core.py
+# -*- coding: utf-8 -*-
+# Licensed under a 3-clause BSD style license - see LICENSE.rst
+
+"""
+Core units classes and functions
+"""
+
+
+import inspect
+import operator
+import textwrap
+import warnings
+
+import numpy as np
+
+from ..utils.decorators import lazyproperty
+from ..utils.exceptions import AstropyWarning
+from ..utils.misc import isiterable, InheritDocstrings
+from .utils import (is_effectively_unity, sanitize_scale, validate_power,
+                    resolve_fractions)
+from . import format as unit_format
+
+
+__all__ = [
+    'UnitsError', 'UnitsWarning', 'UnitConversionError', 'UnitTypeError',
+    'UnitBase', 'NamedUnit', 'IrreducibleUnit', 'Unit', 'CompositeUnit',
+    'PrefixUnit', 'UnrecognizedUnit', 'def_unit', 'get_current_unit_registry',
+    'set_enabled_units', 'add_enabled_units',
+    'set_enabled_equivalencies', 'add_enabled_equivalencies',
+    'dimensionless_unscaled', 'one']
+
+UNITY = 1.0
+
+
+def _flatten_units_collection(items):
+    """
+    Given a list of sequences, modules or dictionaries of units, or
+    single units, return a flat set of all the units found.
+    """
+    if not isinstance(items, list):
+        items = [items]
+
+    result = set()
+    for item in items:
+        if isinstance(item, UnitBase):
+            result.add(item)
+        else:
+            if isinstance(item, dict):
+                units = item.values()
+            elif inspect.ismodule(item):
+                units = vars(item).values()
+            elif isiterable(item):
+                units = item
+            else:
+                continue
+
+            for unit in units:
+                if isinstance(unit, UnitBase):
+                    result.add(unit)
+
+    return result
+
+
+def _normalize_equivalencies(equivalencies):
+    """
+    Normalizes equivalencies, ensuring each is a 4-tuple of the form::
+
+    (from_unit, to_unit, forward_func, backward_func)
+
+    Parameters
+    ----------
+    equ
+# astropy/units/format/base.py
+# Licensed under a 3-clause BSD style license - see LICENSE.rst
+
+import os
+
+from ...utils.misc import InheritDocstrings
+
+
+class _FormatterMeta(InheritDocstrings):
+    registry = {}
+
+    def __new__(mcls, name, bases, members):
+        if 'name' in members:
+            formatter_name = members['name'].lower()
+        else:
+            formatter_name = members['name'] = name.lower()
+
+        cls = super().__new__(mcls, name, bases, members)
+
+        mcls.registry[formatter_name] = cls
+
+        return cls
+
+
+TAB_HEADER = """# -*- coding: utf-8 -*-
+# Licensed under a 3-clause BSD style license - see LICENSE.rst
+
+# This file was automatically generated from ply. To re-generate this file,
+# remove it from this folder, then build astropy and run the tests in-place:
+#
+#   python setup.py build_ext --inplace
+#   pytest astropy/units
+#
+# You can then commit the changes to this file.
+
+"""
+
+
+class Base(metaclass=_FormatterMeta):
+    """
+    The abstract base class of all unit formats.
+    """
+
+    def __new__(cls, *args, **kwargs):
+        # This __new__ is to make it clear that there is no reason to
+        # instantiate a Formatter--if you try to you'll just get back the
+        # class
+        return cls
+
+    @classmethod
+    def parse(cls, s):
+        """
+        Convert a string to a unit object.
+        """
+
+        raise NotImplementedError(
+            "Can not parse {0}".format(cls.__name__))
+
+    @classmethod
+    def to_string(cls, u):
+        """
+        Convert a unit object to a string.
+        """
+
+        raise NotImplementedError(
+            "Can not output in {0} format".format(cls.__name__))
+
+    @classmethod
+    def _add_tab_header(cls, name):
+
+        lextab_file = os.path.join(os.path.dirname(__file__), name + '.py')
+
+        with open(lextab_file, 'r') as f:
+            contents = f.read()
+
+        with open(lextab_file, 'w') as f:
+            f.write(TAB_HE

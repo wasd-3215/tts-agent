@@ -40,8 +40,11 @@ def get_reply(client, model, prompt, path):
         if cached["fingerprint"] != fingerprint:
             raise ValueError(f"Prompt or model changed for {path}")
         return cached
+    # Low reasoning effort keeps the judge ~3x faster; applied uniformly to all
+    # verifier calls so the comparison across methods stays fair.
     r = client.chat.completions.create(model=model, temperature=0,
-                                       messages=[{"role": "user", "content": prompt}])
+                                       messages=[{"role": "user", "content": prompt}],
+                                       extra_body={"reasoning_effort": "low"})
     if r.usage is None:
         raise ValueError("Provider omitted token usage")
     record = dict(fingerprint=fingerprint, model=model, reply=r.choices[0].message.content or "",

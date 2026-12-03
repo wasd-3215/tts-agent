@@ -1,0 +1,26 @@
+FFFF                                                                     [100%]
+=================================== FAILURES ===================================
+___________________ test_html_write_applies_callable_formats ___________________
+/tmp/tmpcdxfsb6g/test_generated.py:20: in test_html_write_applies_callable_formats
+    assert "<td>1.24e-24</td>" in html
+E   assert '<td>1.24e-24</td>' in '<html>\n <head>\n  <meta charset="utf-8"/>\n  <meta content="text/html;charset=UTF-8" http-equiv="Content-type"/>\n <...>2</td>\n   </tr>\n   <tr>\n    <td>3.2348748432e-15</td>\n    <td>4</td>\n   </tr>\n  </table>\n </body>\n</html>\n\n'
+__________ test_html_write_applies_format_strings_to_multiple_columns __________
+/tmp/tmpcdxfsb6g/test_generated.py:34: in test_html_write_applies_format_strings_to_multiple_columns
+    assert "<td>1.23</td>" in html
+E   assert '<td>1.23</td>' in '<html>\n <head>\n  <meta charset="utf-8"/>\n  <meta content="text/html;charset=UTF-8" http-equiv="Content-type"/>\n <...>\n    <td>7</td>\n   </tr>\n   <tr>\n    <td>2.345</td>\n    <td>42</td>\n   </tr>\n  </table>\n </body>\n</html>\n\n'
+___________________ test_html_write_escapes_formatted_values ___________________
+/tmp/tmpcdxfsb6g/test_generated.py:47: in test_html_write_escapes_formatted_values
+    assert "<td>&lt;1.2&gt;&amp;</td>" in html
+E   assert '<td>&lt;1.2&gt;&amp;</td>' in '<html>\n <head>\n  <meta charset="utf-8"/>\n  <meta content="text/html;charset=UTF-8" http-equiv="Content-type"/>\n <...>\n    </tr>\n   </thead>\n   <tr>\n    <td>1.2345</td>\n    <td>2.0</td>\n   </tr>\n  </table>\n </body>\n</html>\n\n'
+_________________ test_html_write_formats_do_not_mutate_table __________________
+/tmp/tmpcdxfsb6g/test_generated.py:58: in test_html_write_formats_do_not_mutate_table
+    assert "<td>1.24e-24</td>" in formatted
+E   assert '<td>1.24e-24</td>' in '<html>\n <head>\n  <meta charset="utf-8"/>\n  <meta content="text/html;charset=UTF-8" http-equiv="Content-type"/>\n <...h>a</th>\n    </tr>\n   </thead>\n   <tr>\n    <td>1.23875234858e-24</td>\n   </tr>\n  </table>\n </body>\n</html>\n\n'
+--------------- generated xml file: /tmp/tmpcdxfsb6g/report.xml ----------------
+=========================== short test summary info ============================
+FAILED ../tmp/tmpcdxfsb6g/test_generated.py::test_html_write_applies_callable_formats
+FAILED ../tmp/tmpcdxfsb6g/test_generated.py::test_html_write_applies_format_strings_to_multiple_columns
+FAILED ../tmp/tmpcdxfsb6g/test_generated.py::test_html_write_escapes_formatted_values
+FAILED ../tmp/tmpcdxfsb6g/test_generated.py::test_html_write_formats_do_not_mutate_table
+4 failed in 0.58s
+VERDICT {"score": 0.0, "passed": 0, "cases": 4, "exit": 1}

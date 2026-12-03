@@ -1,0 +1,48 @@
+diff --git a/CHANGES.rst b/CHANGES.rst
+index aea009f09..3132c24fb 100644
+--- a/CHANGES.rst
++++ b/CHANGES.rst
+@@ -238,6 +238,9 @@ astropy.time
+ astropy.units
+ ^^^^^^^^^^^^^
+ 
++- Fix ``quantity_input`` decorator to allow a return type annotation of ``None``.
++  [#7364]
++
+ astropy.utils
+ ^^^^^^^^^^^^^
+ 
+diff --git a/astropy/units/decorators.py b/astropy/units/decorators.py
+index 8bece5a85..265a4264e 100644
+--- a/astropy/units/decorators.py
++++ b/astropy/units/decorators.py
+@@ -220,7 +220,8 @@ class QuantityInput:
+             # Call the original function with any equivalencies in force.
+             with add_enabled_equivalencies(self.equivalencies):
+                 return_ = wrapped_function(*func_args, **func_kwargs)
+-            if wrapped_signature.return_annotation is not inspect.Signature.empty:
++            if wrapped_signature.return_annotation not in (inspect.Signature.empty,
++                                                           None):
+                 return return_.to(wrapped_signature.return_annotation)
+             else:
+                 return return_
+diff --git a/astropy/units/tests/py3_test_quantity_annotations.py b/astropy/units/tests/py3_test_quantity_annotations.py
+index 4956b0ec1..7c42e51d3 100644
+--- a/astropy/units/tests/py3_test_quantity_annotations.py
++++ b/astropy/units/tests/py3_test_quantity_annotations.py
+@@ -285,3 +285,15 @@ def test_return_annotation():
+     assert solarx.unit is u.deg
+     """
+     return src
++
++
++@py3only
++def test_return_annotation_none():
++    src = """
++    @u.quantity_input
++    def myfunc_args(solarx: u.arcsec) -> None:
++        pass
++
++    assert myfunc_args(1*u.arcsec) is None
++    """
++    return src

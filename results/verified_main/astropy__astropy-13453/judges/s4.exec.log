@@ -1,0 +1,38 @@
+FFFF                                                                     [100%]
+=================================== FAILURES ===================================
+__________________ test_html_write_respects_callable_formats ___________________
+/tmp/tmpmcs83sen/test_generated.py:26: in test_html_write_respects_callable_formats
+    assert html_cells(html) == ["1.24e-24", "2", "3.23e-15", "4"]
+E   AssertionError: assert ['1.238752348...432e-15', '4'] == ['1.24e-24', ....23e-15', '4']
+E     At index 0 diff: '1.23875234858e-24' != '1.24e-24'
+E     Use -v to get more diff
+_________ test_html_write_respects_format_strings_and_multiple_columns _________
+/tmp/tmpmcs83sen/test_generated.py:34: in test_html_write_respects_format_strings_and_multiple_columns
+    assert html_cells(html) == ["1.23", "002", "7.89", "004"]
+E   AssertionError: assert ['1.23456', '... '2.0', '4.0'] == ['1.23', '002', '7.89', '004']
+E     At index 0 diff: '1.23456' != '1.23'
+E     Use -v to get more diff
+________________ test_html_write_formats_only_requested_column _________________
+/tmp/tmpmcs83sen/test_generated.py:38: in test_html_write_formats_only_requested_column
+    table = Table([(1.23456, 2.34567)], names=("a", "b"))
+astropy/table/table.py:832: in __init__
+    self._check_names_dtype(names, dtype, n_cols)
+astropy/table/table.py:1095: in _check_names_dtype
+    raise ValueError(
+E   ValueError: Arguments "names" and "dtype" must match number of columns
+___________________ test_html_write_escapes_formatted_values ___________________
+/tmp/tmpmcs83sen/test_generated.py:46: in test_html_write_escapes_formatted_values
+    table = Table([(1, 2)], names=("a", "b"))
+astropy/table/table.py:832: in __init__
+    self._check_names_dtype(names, dtype, n_cols)
+astropy/table/table.py:1095: in _check_names_dtype
+    raise ValueError(
+E   ValueError: Arguments "names" and "dtype" must match number of columns
+--------------- generated xml file: /tmp/tmpmcs83sen/report.xml ----------------
+=========================== short test summary info ============================
+FAILED ../tmp/tmpmcs83sen/test_generated.py::test_html_write_respects_callable_formats
+FAILED ../tmp/tmpmcs83sen/test_generated.py::test_html_write_respects_format_strings_and_multiple_columns
+FAILED ../tmp/tmpmcs83sen/test_generated.py::test_html_write_formats_only_requested_column
+FAILED ../tmp/tmpmcs83sen/test_generated.py::test_html_write_escapes_formatted_values
+4 failed in 0.73s
+VERDICT {"score": 0.0, "passed": 0, "cases": 4, "exit": 1}

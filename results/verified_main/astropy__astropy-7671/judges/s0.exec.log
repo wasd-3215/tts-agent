@@ -1,0 +1,50 @@
+FFFF..FF                                                                 [100%]
+--------------- generated xml file: /tmp/tmpsouqljzv/report.xml ----------------
+=================================== FAILURES ===================================
+_____ test_minversion_development_release_comparisons[1.14.3-1.14dev-True] _____
+/tmp/tmpsouqljzv/test_generated.py:27: in test_minversion_development_release_comparisons
+    assert minversion(module, required) is expected
+astropy/utils/introspection.py:143: in minversion
+    return LooseVersion(have_version) >= LooseVersion(version)
+/opt/miniconda3/envs/testbed/lib/python3.6/distutils/version.py:70: in __ge__
+    c = self._cmp(other)
+/opt/miniconda3/envs/testbed/lib/python3.6/distutils/version.py:337: in _cmp
+    if self.version < other.version:
+E   TypeError: '<' not supported between instances of 'int' and 'str'
+______ test_minversion_development_release_comparisons[1.14-1.14dev-True] ______
+/tmp/tmpsouqljzv/test_generated.py:27: in test_minversion_development_release_comparisons
+    assert minversion(module, required) is expected
+E   AssertionError: assert False is True
+E    +  where False = minversion(<module 'fake_package'>, '1.14dev')
+____ test_minversion_development_release_comparisons[1.14dev-1.14.3-False] _____
+/tmp/tmpsouqljzv/test_generated.py:27: in test_minversion_development_release_comparisons
+    assert minversion(module, required) is expected
+astropy/utils/introspection.py:143: in minversion
+    return LooseVersion(have_version) >= LooseVersion(version)
+/opt/miniconda3/envs/testbed/lib/python3.6/distutils/version.py:70: in __ge__
+    c = self._cmp(other)
+/opt/miniconda3/envs/testbed/lib/python3.6/distutils/version.py:337: in _cmp
+    if self.version < other.version:
+E   TypeError: '<' not supported between instances of 'str' and 'int'
+_____ test_minversion_development_release_comparisons[1.14dev-1.14-False] ______
+/tmp/tmpsouqljzv/test_generated.py:27: in test_minversion_development_release_comparisons
+    assert minversion(module, required) is expected
+E   AssertionError: assert True is False
+E    +  where True = minversion(<module 'fake_package'>, '1.14')
+_______________ test_minversion_equivalent_development_versions ________________
+/tmp/tmpsouqljzv/test_generated.py:39: in test_minversion_equivalent_development_versions
+    assert minversion(module, "1.14.dev0", inclusive=True)
+E   AssertionError: assert False
+E    +  where False = minversion(<module 'fake_package'>, '1.14.dev0', inclusive=True)
+_____________________ test_minversion_accepts_module_name ______________________
+/tmp/tmpsouqljzv/test_generated.py:46: in test_minversion_accepts_module_name
+    assert minversion(module.__name__, "1.14dev")
+astropy/utils/introspection.py:143: in minversion
+    return LooseVersion(have_version) >= LooseVersion(version)
+/opt/miniconda3/envs/testbed/lib/python3.6/distutils/version.py:70: in __ge__
+    c = self._cmp(other)
+/opt/miniconda3/envs/testbed/lib/python3.6/distutils/version.py:337: in _cmp
+    if self.version < other.version:
+E   TypeError: '<' not supported between instances of 'int' and 'str'
+6 failed, 2 passed in 0.06 seconds
+VERDICT {"score": 0.25, "passed": 2, "cases": 8, "exit": 1}

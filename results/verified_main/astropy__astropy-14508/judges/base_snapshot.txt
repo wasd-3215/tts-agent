@@ -1,0 +1,248 @@
+# astropy/io/fits/card.py
+# Licensed under a 3-clause BSD style license - see PYFITS.rst
+
+import re
+import warnings
+
+import numpy as np
+
+from astropy.utils.exceptions import AstropyUserWarning
+
+from . import conf
+from .util import _is_int, _str_to_num, _words_group, translate
+from .verify import VerifyError, VerifyWarning, _ErrList, _Verify
+
+__all__ = ["Card", "Undefined"]
+
+
+FIX_FP_TABLE = str.maketrans("de", "DE")
+FIX_FP_TABLE2 = str.maketrans("dD", "eE")
+
+
+CARD_LENGTH = 80
+BLANK_CARD = " " * CARD_LENGTH
+KEYWORD_LENGTH = 8  # The max length for FITS-standard keywords
+
+VALUE_INDICATOR = "= "  # The standard FITS value indicator
+VALUE_INDICATOR_LEN = len(VALUE_INDICATOR)
+HIERARCH_VALUE_INDICATOR = "="  # HIERARCH cards may use a shortened indicator
+
+
+class Undefined:
+    """Undefined value."""
+
+    def __init__(self):
+        # This __init__ is required to be here for Sphinx documentation
+        pass
+
+
+UNDEFINED = Undefined()
+
+
+class Card(_Verify):
+    length = CARD_LENGTH
+    """The length of a Card image; should always be 80 for valid FITS files."""
+
+    # String for a FITS standard compliant (FSC) keyword.
+    _keywd_FSC_RE = re.compile(r"^[A-Z0-9_-]{0,%d}$" % KEYWORD_LENGTH)
+    # This will match any printable ASCII character excluding '='
+    _keywd_hierarch_RE = re.compile(r"^(?:HIERARCH +)?(?:^[ -<>-~]+ ?)+$", re.I)
+
+    # A number sub-string, either an integer or a float in fixed or
+    # scientific notation.  One for FSC and one for non-FSC (NFSC) format:
+    # NFSC allows lower case of DE for exponent, allows space between sign,
+    # digits, exponent sign, and exponents
+    _digits_FSC = r"(\.\d+|\d+(\.\d*)?)([DE][+-]?\d+)?"
+    _digits_NFSC = r"(\.\d+|\d+(\.\d*)?) *([deDE] *[+-]? *\d+)?"
+    _numr_FSC = r"[+-]?" + _digits_FSC
+    _numr_NFSC = r"[+-]? *" + _digits_NFSC
+
+    # This regex helps delete leading zeros from numbers, otherwise
+    # Python might evaluate them as octal valu
+# astropy/io/fits/file.py
+# Licensed under a 3-clause BSD style license - see PYFITS.rst
+
+import errno
+import gzip
+import http.client
+import io
+import mmap
+import operator
+import os
+import re
+import sys
+import tempfile
+import warnings
+import zipfile
+from functools import reduce
+
+import numpy as np
+
+# NOTE: Python can be built without bz2.
+from astropy.utils.compat.optional_deps import HAS_BZ2
+from astropy.utils.data import (
+    _is_url,
+    _requires_fsspec,
+    download_file,
+    get_readable_fileobj,
+)
+from astropy.utils.decorators import classproperty
+from astropy.utils.exceptions import AstropyUserWarning
+from astropy.utils.misc import NOT_OVERWRITING_MSG
+
+from .util import (
+    _array_from_file,
+    _array_to_file,
+    _write_string,
+    fileobj_closed,
+    fileobj_mode,
+    fileobj_name,
+    isfile,
+    isreadable,
+    iswritable,
+    path_like,
+)
+
+if HAS_BZ2:
+    import bz2
+
+
+# Maps astropy.io.fits-specific file mode names to the appropriate file
+# modes to use for the underlying raw files.
+IO_FITS_MODES = {
+    "readonly": "rb",
+    "copyonwrite": "rb",
+    "update": "rb+",
+    "append": "ab+",
+    "ostream": "wb",
+    "denywrite": "rb",
+}
+
+# Maps OS-level file modes to the appropriate astropy.io.fits specific mode
+# to use when given file objects but no mode specified; obviously in
+# IO_FITS_MODES there are overlaps; for example 'readonly' and 'denywrite'
+# both require the file to be opened in 'rb' mode.  But 'readonly' is the
+# default behavior for such files if not otherwise specified.
+# Note: 'ab' is only supported for 'ostream' which is output-only.
+FILE_MODES = {
+    "rb": "readonly",
+    "rb+": "update",
+    "wb": "ostream",
+    "wb+": "update",
+    "ab": "ostream",
+    "ab+": "append",
+}
+
+# A match indicates the file was opened in text mode, which is not allowed
+TEXT_RE = re.compile(r"^[rwa]((t?\+?)|(\+?t?))$")
+
+
+# readonly actually uses copyonwrite for mmap so that readonly
+# astropy/io/fits/header.py
+# Licensed under a 3-clause BSD style license - see PYFITS.rst
+
+import collections
+import copy
+import itertools
+import numbers
+import os
+import re
+import warnings
+
+from astropy.utils import isiterable
+from astropy.utils.exceptions import AstropyUserWarning
+
+from ._utils import parse_header
+from .card import KEYWORD_LENGTH, UNDEFINED, Card, _pad
+from .file import _File
+from .util import (
+    decode_ascii,
+    encode_ascii,
+    fileobj_closed,
+    fileobj_is_binary,
+    path_like,
+)
+
+BLOCK_SIZE = 2880  # the FITS block size
+
+# This regular expression can match a *valid* END card which just consists of
+# the string 'END' followed by all spaces, or an *invalid* end card which
+# consists of END, followed by any character that is *not* a valid character
+# for a valid FITS keyword (that is, this is not a keyword like 'ENDER' which
+# starts with 'END' but is not 'END'), followed by any arbitrary bytes.  An
+# invalid end card may also consist of just 'END' with no trailing bytes.
+HEADER_END_RE = re.compile(
+    encode_ascii(r"(?:(?P<valid>END {77}) *)|(?P<invalid>END$|END {0,76}[^A-Z0-9_-])")
+)
+
+
+# According to the FITS standard the only characters that may appear in a
+# header record are the restricted ASCII chars from 0x20 through 0x7E.
+VALID_HEADER_CHARS = set(map(chr, range(0x20, 0x7F)))
+END_CARD = "END" + " " * 77
+
+_commentary_keywords = Card._commentary_keywords
+
+__doctest_skip__ = [
+    "Header",
+    "Header.comments",
+    "Header.fromtextfile",
+    "Header.totextfile",
+    "Header.set",
+    "Header.update",
+]
+
+
+class Header:
+    """
+    FITS header class.  This class exposes both a dict-like interface and a
+    list-like interface to FITS headers.
+
+    The header may be indexed by keyword and, like a dict, the associated value
+    will be returned.  When the header contains cards with duplicate keywords,
+    only the value of the first card with the given keyword will
+# astropy/io/misc/asdf/tags/coordinates/representation.py
+import astropy.coordinates.representation
+import astropy.units as u
+from astropy.coordinates.representation import BaseRepresentationOrDifferential
+from astropy.io.misc.asdf.types import AstropyType
+
+
+class RepresentationType(AstropyType):
+    name = "coordinates/representation"
+    types = [BaseRepresentationOrDifferential]
+    version = "1.0.0"
+
+    _representation_module = astropy.coordinates.representation
+
+    @classmethod
+    def to_tree(cls, representation, ctx):
+        comps = representation.components
+        components = {}
+        for c in comps:
+            value = getattr(representation, "_" + c, None)
+            if value is not None:
+                components[c] = value
+
+        t = type(representation)
+
+        node = {}
+        node["type"] = t.__name__
+        node["components"] = components
+
+        return node
+
+    @classmethod
+    def from_tree(cls, node, ctx):
+        rep_type = getattr(cls._representation_module, node["type"])
+        return rep_type(**node["components"])
+
+    @classmethod
+    def assert_equal(cls, old, new):
+        assert isinstance(new, type(old))
+        assert new.components == old.components
+        for comp in new.components:
+            nc = getattr(new, comp)
+            oc = getattr(old, comp)
+            assert u.allclose(nc, oc)
+

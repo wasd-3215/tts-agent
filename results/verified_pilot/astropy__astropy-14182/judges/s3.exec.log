@@ -1,0 +1,91 @@
+FFFFF                                                                    [100%]
+=================================== FAILURES ===================================
+__________________________ test_rst_header_rows_basic __________________________
+/tmp/tmpm52hjicd/test_generated.py:17: in test_rst_header_rows_basic
+    tbl.write(sys.stdout, format="ascii.rst", header_rows=["name", "unit"])
+astropy/table/connect.py:130: in __call__
+    self.registry.write(instance, *args, **kwargs)
+astropy/io/registry/core.py:385: in write
+    return writer(data, *args, **kwargs)
+astropy/io/ascii/connect.py:28: in io_write
+    return write(table, filename, **kwargs)
+astropy/io/ascii/ui.py:975: in write
+    writer = get_writer(Writer=Writer, fast_writer=fast_writer, **kwargs)
+astropy/io/ascii/ui.py:901: in get_writer
+    writer = core._get_writer(Writer, fast_writer, **kwargs)
+astropy/io/ascii/core.py:1815: in _get_writer
+    writer = Writer(**writer_kwargs)
+E   TypeError: __init__() got an unexpected keyword argument 'header_rows'
+________________________ test_rst_header_rows_with_data ________________________
+/tmp/tmpm52hjicd/test_generated.py:38: in test_rst_header_rows_with_data
+    tbl.write(sys.stdout, format="ascii.rst", header_rows=["name", "unit"])
+astropy/table/connect.py:130: in __call__
+    self.registry.write(instance, *args, **kwargs)
+astropy/io/registry/core.py:385: in write
+    return writer(data, *args, **kwargs)
+astropy/io/ascii/connect.py:28: in io_write
+    return write(table, filename, **kwargs)
+astropy/io/ascii/ui.py:975: in write
+    writer = get_writer(Writer=Writer, fast_writer=fast_writer, **kwargs)
+astropy/io/ascii/ui.py:901: in get_writer
+    writer = core._get_writer(Writer, fast_writer, **kwargs)
+astropy/io/ascii/core.py:1815: in _get_writer
+    writer = Writer(**writer_kwargs)
+E   TypeError: __init__() got an unexpected keyword argument 'header_rows'
+________________________ test_rst_header_rows_no_units _________________________
+/tmp/tmpm52hjicd/test_generated.py:62: in test_rst_header_rows_no_units
+    tbl.write(sys.stdout, format="ascii.rst", header_rows=["name", "unit"])
+astropy/table/connect.py:130: in __call__
+    self.registry.write(instance, *args, **kwargs)
+astropy/io/registry/core.py:385: in write
+    return writer(data, *args, **kwargs)
+astropy/io/ascii/connect.py:28: in io_write
+    return write(table, filename, **kwargs)
+astropy/io/ascii/ui.py:975: in write
+    writer = get_writer(Writer=Writer, fast_writer=fast_writer, **kwargs)
+astropy/io/ascii/ui.py:901: in get_writer
+    writer = core._get_writer(Writer, fast_writer, **kwargs)
+astropy/io/ascii/core.py:1815: in _get_writer
+    writer = Writer(**writer_kwargs)
+E   TypeError: __init__() got an unexpected keyword argument 'header_rows'
+_______________________ test_rst_header_rows_empty_table _______________________
+/tmp/tmpm52hjicd/test_generated.py:81: in test_rst_header_rows_empty_table
+    tbl.write(sys.stdout, format="ascii.rst", header_rows=["name", "unit"])
+astropy/table/connect.py:130: in __call__
+    self.registry.write(instance, *args, **kwargs)
+astropy/io/registry/core.py:385: in write
+    return writer(data, *args, **kwargs)
+astropy/io/ascii/connect.py:28: in io_write
+    return write(table, filename, **kwargs)
+astropy/io/ascii/ui.py:975: in write
+    writer = get_writer(Writer=Writer, fast_writer=fast_writer, **kwargs)
+astropy/io/ascii/ui.py:901: in get_writer
+    writer = core._get_writer(Writer, fast_writer, **kwargs)
+astropy/io/ascii/core.py:1815: in _get_writer
+    writer = Writer(**writer_kwargs)
+E   TypeError: __init__() got an unexpected keyword argument 'header_rows'
+____________________ test_rst_header_rows_different_formats ____________________
+/tmp/tmpm52hjicd/test_generated.py:110: in test_rst_header_rows_different_formats
+    tbl.write(sys.stdout, format="ascii.rst", header_rows=["name", "unit"])
+astropy/table/connect.py:130: in __call__
+    self.registry.write(instance, *args, **kwargs)
+astropy/io/registry/core.py:385: in write
+    return writer(data, *args, **kwargs)
+astropy/io/ascii/connect.py:28: in io_write
+    return write(table, filename, **kwargs)
+astropy/io/ascii/ui.py:975: in write
+    writer = get_writer(Writer=Writer, fast_writer=fast_writer, **kwargs)
+astropy/io/ascii/ui.py:901: in get_writer
+    writer = core._get_writer(Writer, fast_writer, **kwargs)
+astropy/io/ascii/core.py:1815: in _get_writer
+    writer = Writer(**writer_kwargs)
+E   TypeError: __init__() got an unexpected keyword argument 'header_rows'
+--------------- generated xml file: /tmp/tmpm52hjicd/report.xml ----------------
+=========================== short test summary info ============================
+FAILED ../tmp/tmpm52hjicd/test_generated.py::test_rst_header_rows_basic - Typ...
+FAILED ../tmp/tmpm52hjicd/test_generated.py::test_rst_header_rows_with_data
+FAILED ../tmp/tmpm52hjicd/test_generated.py::test_rst_header_rows_no_units - ...
+FAILED ../tmp/tmpm52hjicd/test_generated.py::test_rst_header_rows_empty_table
+FAILED ../tmp/tmpm52hjicd/test_generated.py::test_rst_header_rows_different_formats
+5 failed in 0.73s
+VERDICT {"score": 0.0, "passed": 0, "cases": 5, "exit": 1}

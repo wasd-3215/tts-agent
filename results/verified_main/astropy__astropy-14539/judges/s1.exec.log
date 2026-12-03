@@ -1,0 +1,93 @@
+FFF.                                                                     [100%]
+=================================== FAILURES ===================================
+________________ test_fitsdiff_vla_file_is_identical_to_itself _________________
+/tmp/tmp1ggya3o8/test_generated.py:18: in test_fitsdiff_vla_file_is_identical_to_itself
+    diff = fits.FITSDiff(str(path), str(path))
+astropy/io/fits/diff.py:331: in __init__
+    super().__init__(a, b)
+astropy/io/fits/diff.py:87: in __init__
+    self._diff()
+astropy/io/fits/diff.py:369: in _diff
+    hdu_diff = HDUDiff.fromdiff(self, self.a[idx], self.b[idx])
+astropy/io/fits/diff.py:120: in fromdiff
+    return cls(a, b, **kwargs)
+astropy/io/fits/diff.py:570: in __init__
+    super().__init__(a, b)
+astropy/io/fits/diff.py:87: in __init__
+    self._diff()
+astropy/io/fits/diff.py:603: in _diff
+    self.diff_data = TableDataDiff.fromdiff(self, self.a.data, self.b.data)
+astropy/io/fits/diff.py:120: in fromdiff
+    return cls(a, b, **kwargs)
+astropy/io/fits/diff.py:1342: in __init__
+    super().__init__(a, b)
+astropy/io/fits/diff.py:87: in __init__
+    self._diff()
+astropy/io/fits/diff.py:1463: in _diff
+    diffs = np.where(arra != arrb)
+E   ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()
+___________ test_fitsdiff_identical_vla_files_including_empty_arrays ___________
+/tmp/tmp1ggya3o8/test_generated.py:31: in test_fitsdiff_identical_vla_files_including_empty_arrays
+    diff = fits.FITSDiff(str(path_a), str(path_b))
+astropy/io/fits/diff.py:331: in __init__
+    super().__init__(a, b)
+astropy/io/fits/diff.py:87: in __init__
+    self._diff()
+astropy/io/fits/diff.py:369: in _diff
+    hdu_diff = HDUDiff.fromdiff(self, self.a[idx], self.b[idx])
+astropy/io/fits/diff.py:120: in fromdiff
+    return cls(a, b, **kwargs)
+astropy/io/fits/diff.py:570: in __init__
+    super().__init__(a, b)
+astropy/io/fits/diff.py:87: in __init__
+    self._diff()
+astropy/io/fits/diff.py:603: in _diff
+    self.diff_data = TableDataDiff.fromdiff(self, self.a.data, self.b.data)
+astropy/io/fits/diff.py:120: in fromdiff
+    return cls(a, b, **kwargs)
+astropy/io/fits/diff.py:1342: in __init__
+    super().__init__(a, b)
+astropy/io/fits/diff.py:87: in __init__
+    self._diff()
+astropy/io/fits/diff.py:1463: in _diff
+    diffs = np.where(arra != arrb)
+E   ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()
+__________________ test_fitsdiff_detects_different_vla_values __________________
+/tmp/tmp1ggya3o8/test_generated.py:43: in test_fitsdiff_detects_different_vla_values
+    diff = fits.FITSDiff(str(path_a), str(path_b))
+astropy/io/fits/diff.py:331: in __init__
+    super().__init__(a, b)
+astropy/io/fits/diff.py:87: in __init__
+    self._diff()
+astropy/io/fits/diff.py:369: in _diff
+    hdu_diff = HDUDiff.fromdiff(self, self.a[idx], self.b[idx])
+astropy/io/fits/diff.py:120: in fromdiff
+    return cls(a, b, **kwargs)
+astropy/io/fits/diff.py:570: in __init__
+    super().__init__(a, b)
+astropy/io/fits/diff.py:87: in __init__
+    self._diff()
+astropy/io/fits/diff.py:603: in _diff
+    self.diff_data = TableDataDiff.fromdiff(self, self.a.data, self.b.data)
+astropy/io/fits/diff.py:120: in fromdiff
+    return cls(a, b, **kwargs)
+astropy/io/fits/diff.py:1342: in __init__
+    super().__init__(a, b)
+astropy/io/fits/diff.py:87: in __init__
+    self._diff()
+astropy/io/fits/diff.py:1463: in _diff
+    diffs = np.where(arra != arrb)
+E   ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()
+=============================== warnings summary ===============================
+test_generated.py::test_fitsdiff_identical_vla_files_including_empty_arrays
+  /testbed/astropy/io/fits/diff.py:1463: DeprecationWarning: The truth value of an empty array is ambiguous. Returning False, but in future this will result in an error. Use `array.size > 0` to check that an array is not empty.
+    diffs = np.where(arra != arrb)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+--------------- generated xml file: /tmp/tmp1ggya3o8/report.xml ----------------
+=========================== short test summary info ============================
+FAILED ../tmp/tmp1ggya3o8/test_generated.py::test_fitsdiff_vla_file_is_identical_to_itself
+FAILED ../tmp/tmp1ggya3o8/test_generated.py::test_fitsdiff_identical_vla_files_including_empty_arrays
+FAILED ../tmp/tmp1ggya3o8/test_generated.py::test_fitsdiff_detects_different_vla_values
+3 failed, 1 passed, 1 warning in 1.02s
+VERDICT {"score": 0.25, "passed": 1, "cases": 4, "exit": 1}

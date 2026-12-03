@@ -1,0 +1,56 @@
+diff --git a/astropy/io/fits/card.py b/astropy/io/fits/card.py
+index 118bfced8..1447366ff 100644
+--- a/astropy/io/fits/card.py
++++ b/astropy/io/fits/card.py
+@@ -1299,7 +1299,12 @@ def _format_value(value):
+ 
+ def _format_float(value):
+     """Format a floating number to make sure it gets the decimal point."""
+-    value_str = f"{value:.16G}"
++    # Python's string representation is the shortest one that round-trips.
++    # Use it when possible to leave as much room as possible for comments.
++    value_str = str(value).upper()
++    if len(value_str) > 20:
++        value_str = f"{value:.16G}"
++
+     if "." not in value_str and "E" not in value_str:
+         value_str += ".0"
+     elif "E" in value_str:
+diff --git a/astropy/io/fits/tests/test_header.py b/astropy/io/fits/tests/test_header.py
+index a8f4e1160..b7d80c46f 100644
+--- a/astropy/io/fits/tests/test_header.py
++++ b/astropy/io/fits/tests/test_header.py
+@@ -137,6 +137,33 @@ class TestHeaderFunctions(FitsTestCase):
+         ):
+             assert str(c) == _pad("FLOATNUM= -4.6737463674763E+32")
+ 
++    def test_short_float_representation(self):
++        """Regression test for using the shortest representation of a float."""
++        c = fits.Card(
++            "HIERARCH ESO IFM CL RADIUS",
++            0.009125,
++            "[m] radius arround actuator to avoid",
++        )
++        assert str(c) == _pad(
++            "HIERARCH ESO IFM CL RADIUS = 0.009125 "
++            "/ [m] radius arround actuator to avoid"
++        )
++
++    @pytest.mark.parametrize(
++        "value",
++        [
++            0.009125,
++            1.2345678901234567,
++            1e-20,
++            1.2e-20,
++            1e20,
++            -0.0,
++        ],
++    )
++    def test_float_value_round_trip(self, value):
++        c = fits.Card("FLOAT", value)
++        assert fits.Card.fromstring(str(c)).value == value
++
+     def test_complex_value_card(self):
+         """Test Card constructor with complex value"""
+ 

@@ -1,0 +1,40 @@
+FFFFF                                                                    [100%]
+=================================== FAILURES ===================================
+_______________________ test_html_formatting_with_lambda _______________________
+/tmp/tmpzoaxorav/test_generated.py:17: in test_html_formatting_with_lambda
+    assert "1.24e-24" in html_output
+E   assert '1.24e-24' in '<html>\n <head>\n  <meta charset="utf-8"/>\n  <meta content="text/html;charset=UTF-8" http-equiv="Content-type"/>\n <...>2</td>\n   </tr>\n   <tr>\n    <td>3.2348748432e-15</td>\n    <td>4</td>\n   </tr>\n  </table>\n </body>\n</html>\n\n'
+___________________ test_html_formatting_with_format_string ____________________
+/tmp/tmpzoaxorav/test_generated.py:36: in test_html_formatting_with_format_string
+    assert "2.3" not in html_output  # Should not have 2.34567890
+E   AssertionError: assert '2.3' not in '<html>\n <h...n</html>\n\n'
+E     '2.3' is contained here:
+E       >
+E           <td>2.3456789</td>
+E     ?         +++
+E           <td>20</td>
+E          </tr>
+E         </table>...
+E     
+E     ...Full output truncated (3 lines hidden), use '-vv' to show
+____________________ test_html_formatting_multiple_columns _____________________
+/tmp/tmpzoaxorav/test_generated.py:52: in test_html_formatting_multiple_columns
+    assert "3.457" in html_output  # Should be rounded to 3 decimal places
+E   assert '3.457' in '<html>\n <head>\n  <meta charset="utf-8"/>\n  <meta content="text/html;charset=UTF-8" http-equiv="Content-type"/>\n <...</td>\n   </tr>\n   <tr>\n    <td>2.3456789</td>\n    <td>4.56789012</td>\n   </tr>\n  </table>\n </body>\n</html>\n\n'
+_______________________ test_html_formatting_no_formats ________________________
+/tmp/tmpzoaxorav/test_generated.py:68: in test_html_formatting_no_formats
+    assert "2.34567890" in html_output
+E   assert '2.34567890' in '<html>\n <head>\n  <meta charset="utf-8"/>\n  <meta content="text/html;charset=UTF-8" http-equiv="Content-type"/>\n <...  <td>10</td>\n   </tr>\n   <tr>\n    <td>2.3456789</td>\n    <td>20</td>\n   </tr>\n  </table>\n </body>\n</html>\n\n'
+_________________ test_html_formatting_edge_case_empty_formats _________________
+/tmp/tmpzoaxorav/test_generated.py:85: in test_html_formatting_edge_case_empty_formats
+    assert "2.34567890" in html_output
+E   assert '2.34567890' in '<html>\n <head>\n  <meta charset="utf-8"/>\n  <meta content="text/html;charset=UTF-8" http-equiv="Content-type"/>\n <...  <td>10</td>\n   </tr>\n   <tr>\n    <td>2.3456789</td>\n    <td>20</td>\n   </tr>\n  </table>\n </body>\n</html>\n\n'
+--------------- generated xml file: /tmp/tmpzoaxorav/report.xml ----------------
+=========================== short test summary info ============================
+FAILED ../tmp/tmpzoaxorav/test_generated.py::test_html_formatting_with_lambda
+FAILED ../tmp/tmpzoaxorav/test_generated.py::test_html_formatting_with_format_string
+FAILED ../tmp/tmpzoaxorav/test_generated.py::test_html_formatting_multiple_columns
+FAILED ../tmp/tmpzoaxorav/test_generated.py::test_html_formatting_no_formats
+FAILED ../tmp/tmpzoaxorav/test_generated.py::test_html_formatting_edge_case_empty_formats
+5 failed in 0.98s
+VERDICT {"score": 0.0, "passed": 0, "cases": 5, "exit": 1}

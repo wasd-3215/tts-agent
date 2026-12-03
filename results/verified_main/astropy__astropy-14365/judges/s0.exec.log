@@ -1,0 +1,52 @@
+...FF..                                                                  [100%]
+=================================== FAILURES ===================================
+___________ test_qdp_terr_command_is_case_insensitive[read terr 1 2] ___________
+/tmp/tmpdkjca3w6/test_generated.py:29: in test_qdp_terr_command_is_case_insensitive
+    table = read_qdp(tmp_path, command)
+/tmp/tmpdkjca3w6/test_generated.py:10: in read_qdp
+    return Table.read(qdp_file, format="ascii.qdp", table_id=0)
+astropy/table/connect.py:62: in __call__
+    out = self.registry.read(cls, *args, **kwargs)
+astropy/io/registry/core.py:218: in read
+    data = reader(*args, **kwargs)
+astropy/io/ascii/connect.py:19: in io_read
+    return read(filename, **kwargs)
+astropy/io/ascii/ui.py:426: in read
+    dat = reader.read(table)
+astropy/io/ascii/qdp.py:632: in read
+    return _read_table_qdp(
+astropy/io/ascii/qdp.py:418: in _read_table_qdp
+    tables = _get_tables_from_qdp_file(
+astropy/io/ascii/qdp.py:302: in _get_tables_from_qdp_file
+    colnames = _interpret_err_lines(err_specs, ncol, names=input_colnames)
+astropy/io/ascii/qdp.py:227: in _interpret_err_lines
+    colnames[i + 1] = f"{colname_root}_perr"
+E   IndexError: list assignment index out of range
+___________ test_qdp_terr_command_is_case_insensitive[rEaD tErR 1 2] ___________
+/tmp/tmpdkjca3w6/test_generated.py:29: in test_qdp_terr_command_is_case_insensitive
+    table = read_qdp(tmp_path, command)
+/tmp/tmpdkjca3w6/test_generated.py:10: in read_qdp
+    return Table.read(qdp_file, format="ascii.qdp", table_id=0)
+astropy/table/connect.py:62: in __call__
+    out = self.registry.read(cls, *args, **kwargs)
+astropy/io/registry/core.py:218: in read
+    data = reader(*args, **kwargs)
+astropy/io/ascii/connect.py:19: in io_read
+    return read(filename, **kwargs)
+astropy/io/ascii/ui.py:426: in read
+    dat = reader.read(table)
+astropy/io/ascii/qdp.py:632: in read
+    return _read_table_qdp(
+astropy/io/ascii/qdp.py:418: in _read_table_qdp
+    tables = _get_tables_from_qdp_file(
+astropy/io/ascii/qdp.py:302: in _get_tables_from_qdp_file
+    colnames = _interpret_err_lines(err_specs, ncol, names=input_colnames)
+astropy/io/ascii/qdp.py:227: in _interpret_err_lines
+    colnames[i + 1] = f"{colname_root}_perr"
+E   IndexError: list assignment index out of range
+--------------- generated xml file: /tmp/tmpdkjca3w6/report.xml ----------------
+=========================== short test summary info ============================
+FAILED ../tmp/tmpdkjca3w6/test_generated.py::test_qdp_terr_command_is_case_insensitive[read terr 1 2]
+FAILED ../tmp/tmpdkjca3w6/test_generated.py::test_qdp_terr_command_is_case_insensitive[rEaD tErR 1 2]
+2 failed, 5 passed in 0.75s
+VERDICT {"score": 0.7142857142857143, "passed": 5, "cases": 7, "exit": 1}

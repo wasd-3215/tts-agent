@@ -1,0 +1,25 @@
+FFF..                                                                    [100%]
+=================================== FAILURES ===================================
+____________________ test_subclass_attribute_error_message _____________________
+/tmp/tmpysnvd1o0/test_generated.py:20: in test_subclass_attribute_error_message
+    assert 'random_attr' in str(exc_info.value)
+E   assert 'random_attr' in "'CustomCoord' object has no attribute 'prop'"
+E    +  where "'CustomCoord' object has no attribute 'prop'" = str(AttributeError("'CustomCoord' object has no attribute 'prop'"))
+E    +    where AttributeError("'CustomCoord' object has no attribute 'prop'") = <ExceptionInfo AttributeError("'CustomCoord' object has no attribute 'prop'") tblen=2>.value
+_____________________ test_subclass_property_access_works ______________________
+/tmp/tmpysnvd1o0/test_generated.py:36: in test_subclass_property_access_works
+    assert result == 10.5
+E   assert 10.624999999999998 == 10.5
+___________________ test_subclass_multiple_nested_attributes ___________________
+/tmp/tmpysnvd1o0/test_generated.py:53: in test_subclass_multiple_nested_attributes
+    assert 'nonexistent' in str(exc_info.value)
+E   assert 'nonexistent' in "'CustomCoord' object has no attribute 'complex_prop'"
+E    +  where "'CustomCoord' object has no attribute 'complex_prop'" = str(AttributeError("'CustomCoord' object has no attribute 'complex_prop'"))
+E    +    where AttributeError("'CustomCoord' object has no attribute 'complex_prop'") = <ExceptionInfo AttributeError("'CustomCoord' object has no attribute 'complex_prop'") tblen=2>.value
+--------------- generated xml file: /tmp/tmpysnvd1o0/report.xml ----------------
+=========================== short test summary info ============================
+FAILED ../tmp/tmpysnvd1o0/test_generated.py::test_subclass_attribute_error_message
+FAILED ../tmp/tmpysnvd1o0/test_generated.py::test_subclass_property_access_works
+FAILED ../tmp/tmpysnvd1o0/test_generated.py::test_subclass_multiple_nested_attributes
+3 failed, 2 passed in 0.74s
+VERDICT {"score": 0.4, "passed": 2, "cases": 5, "exit": 1}

@@ -1,0 +1,211 @@
+astropy__astropy-13236__s0 evaluated
+astropy__astropy-13033__s0 evaluated
+astropy__astropy-13453__s0 evaluated
+astropy__astropy-13398__s0 evaluated
+astropy__astropy-13579__s0 evaluated
+astropy__astropy-13977__s0 evaluated
+astropy__astropy-14096__s0 evaluated
+astropy__astropy-14182__s0 evaluated
+astropy__astropy-14309__s0 tests_apply_failed
+astropy__astropy-14365__s0 evaluated
+astropy__astropy-14508__s0 evaluated
+astropy__astropy-14369__s0 evaluated
+astropy__astropy-14539__s0 evaluated
+astropy__astropy-14598__s0 evaluated
+astropy__astropy-7166__s0 tests_apply_failed
+astropy__astropy-14995__s0 evaluated
+astropy__astropy-7336__s0 tests_apply_failed
+astropy__astropy-7606__s0 evaluated
+astropy__astropy-12907__s1 evaluated
+astropy__astropy-7671__s0 evaluated
+astropy__astropy-13033__s1 evaluated
+astropy__astropy-13398__s1 evaluated
+astropy__astropy-13236__s1 evaluated
+astropy__astropy-13453__s1 evaluated
+astropy__astropy-13579__s1 evaluated
+astropy__astropy-13977__s1 evaluated
+astropy__astropy-14182__s1 evaluated
+astropy__astropy-14096__s1 evaluated
+astropy__astropy-14365__s1 evaluated
+astropy__astropy-14309__s1 evaluated
+astropy__astropy-14369__s1 evaluated
+astropy__astropy-14508__s1 tests_apply_failed
+astropy__astropy-14539__s1 evaluated
+astropy__astropy-14598__s1 evaluated
+astropy__astropy-14995__s1 evaluated
+astropy__astropy-7166__s1 tests_apply_failed
+astropy__astropy-7336__s1 tests_apply_failed
+astropy__astropy-7606__s1 tests_apply_failed
+astropy__astropy-12907__s2 evaluated
+astropy__astropy-7671__s1 tests_apply_failed
+astropy__astropy-13033__s2 evaluated
+astropy__astropy-13236__s2 evaluated
+astropy__astropy-13398__s2 evaluated
+astropy__astropy-13453__s2 evaluated
+astropy__astropy-13579__s2 evaluated
+astropy__astropy-13977__s2 evaluated
+astropy__astropy-14096__s2 evaluated
+astropy__astropy-14182__s2 evaluated
+astropy__astropy-14309__s2 evaluated
+astropy__astropy-14365__s2 evaluated
+astropy__astropy-14369__s2 evaluated
+astropy__astropy-14508__s2 tests_apply_failed
+Traceback (most recent call last):
+  File "D:\english\school\RIS\DASE7506\final project\7506 final lab\tts-agent\experiments\sample_verified.py", line 162, in <module>
+    main()
+  File "D:\english\school\RIS\DASE7506\final project\7506 final lab\tts-agent\experiments\sample_verified.py", line 154, in main
+    job.result()
+  File "D:\anaconda\Lib\concurrent\futures\_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "D:\anaconda\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+  File "D:\anaconda\Lib\concurrent\futures\thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\english\school\RIS\DASE7506\final project\7506 final lab\tts-agent\experiments\sample_verified.py", line 119, in sample_one
+    agent.run(task, i, directory)
+  File "D:\english\school\RIS\DASE7506\final project\7506 final lab\tts-agent\src\harness\agent.py", line 84, in run
+    resp = self.client.chat.completions.create(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\english\school\RIS\DASE7506\final project\7506 final lab\tts-agent\experiments\sample_verified.py", line 45, in create
+    r = self.completions.create(**kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\english\school\RIS\DASE7506\final project\7506 final lab\tts-agent\.venv\Lib\site-packages\openai\_utils\_utils.py", line 298, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\english\school\RIS\DASE7506\final project\7506 final lab\tts-agent\.venv\Lib\site-packages\openai\resources\chat\completions\completions.py", line 1611, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "D:\english\school\RIS\DASE7506\final project\7506 final lab\tts-agent\.venv\Lib\site-packages\openai\_base_client.py", line 1474, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\english\school\RIS\DASE7506\final project\7506 final lab\tts-agent\.venv\Lib\site-packages\openai\_base_client.py", line 1248, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.BadRequestError: Error code: 400 - Access denied, please make sure your account is in good standing. For details, see: https://help.aliyun.com/zh/model-studio/error-code#overdue-payment
+astropy__astropy-7166__s0 tests_apply_failed
+astropy__astropy-14309__s0 tests_apply_failed
+astropy__astropy-7336__s0 tests_apply_failed
+astropy__astropy-14508__s1 tests_apply_failed
+astropy__astropy-7166__s1 tests_apply_failed
+astropy__astropy-7336__s1 tests_apply_failed
+astropy__astropy-7606__s1 tests_apply_failed
+astropy__astropy-7671__s1 tests_apply_failed
+astropy__astropy-14508__s2 tests_apply_failed
+astropy__astropy-14598__s2 evaluated
+astropy__astropy-14539__s2 evaluated
+astropy__astropy-7166__s2 tests_apply_failed
+astropy__astropy-14995__s2 evaluated
+astropy__astropy-7336__s2 tests_apply_failed
+astropy__astropy-7606__s2 tests_apply_failed
+astropy__astropy-7671__s2 evaluated
+astropy__astropy-12907__s3 evaluated
+astropy__astropy-13033__s3 evaluated
+astropy__astropy-13236__s3 evaluated
+astropy__astropy-13398__s3 evaluated
+astropy__astropy-13453__s3 evaluated
+astropy__astropy-13977__s3 evaluated
+astropy__astropy-13579__s3 evaluated
+astropy__astropy-14182__s3 evaluated
+astropy__astropy-14096__s3 evaluated
+astropy__astropy-14309__s3 evaluated
+astropy__astropy-14365__s3 evaluated
+astropy__astropy-14369__s3 evaluated
+astropy__astropy-14508__s3 evaluated
+astropy__astropy-14539__s3 evaluated
+astropy__astropy-14598__s3 evaluated
+astropy__astropy-7166__s3 tests_apply_failed
+astropy__astropy-14995__s3 evaluated
+astropy__astropy-7336__s3 tests_apply_failed
+astropy__astropy-7606__s3 evaluated
+astropy__astropy-7671__s3 evaluated
+astropy__astropy-12907__s4 evaluated
+astropy__astropy-13033__s4 evaluated
+astropy__astropy-13236__s4 evaluated
+astropy__astropy-13453__s4 evaluated
+astropy__astropy-13398__s4 evaluated
+astropy__astropy-13579__s4 evaluated
+astropy__astropy-13977__s4 evaluated
+astropy__astropy-14182__s4 evaluated
+astropy__astropy-14096__s4 evaluated
+astropy__astropy-14309__s4 evaluated
+astropy__astropy-14365__s4 evaluated
+astropy__astropy-14369__s4 evaluated
+astropy__astropy-14508__s4 tests_apply_failed
+astropy__astropy-14539__s4 evaluated
+astropy__astropy-14598__s4 evaluated
+astropy__astropy-14995__s4 evaluated
+astropy__astropy-7166__s4 tests_apply_failed
+astropy__astropy-7336__s4 tests_apply_failed
+astropy__astropy-7606__s4 evaluated
+astropy__astropy-12907__s5 evaluated
+astropy__astropy-7671__s4 evaluated
+astropy__astropy-13033__s5 evaluated
+Traceback (most recent call last):
+  File "D:\english\school\RIS\DASE7506\final project\7506 final lab\tts-agent\experiments\sample_verified.py", line 162, in <module>
+    main()
+  File "D:\english\school\RIS\DASE7506\final project\7506 final lab\tts-agent\experiments\sample_verified.py", line 154, in main
+    job.result()
+  File "D:\anaconda\Lib\concurrent\futures\_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "D:\anaconda\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+  File "D:\anaconda\Lib\concurrent\futures\thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\english\school\RIS\DASE7506\final project\7506 final lab\tts-agent\experiments\sample_verified.py", line 119, in sample_one
+    agent.run(task, i, directory)
+  File "D:\english\school\RIS\DASE7506\final project\7506 final lab\tts-agent\src\harness\agent.py", line 84, in run
+    resp = self.client.chat.completions.create(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\english\school\RIS\DASE7506\final project\7506 final lab\tts-agent\experiments\sample_verified.py", line 45, in create
+    r = self.completions.create(**kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\english\school\RIS\DASE7506\final project\7506 final lab\tts-agent\.venv\Lib\site-packages\openai\_utils\_utils.py", line 298, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\english\school\RIS\DASE7506\final project\7506 final lab\tts-agent\.venv\Lib\site-packages\openai\resources\chat\completions\completions.py", line 1611, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "D:\english\school\RIS\DASE7506\final project\7506 final lab\tts-agent\.venv\Lib\site-packages\openai\_base_client.py", line 1474, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\english\school\RIS\DASE7506\final project\7506 final lab\tts-agent\.venv\Lib\site-packages\openai\_base_client.py", line 1248, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.BadRequestError: Error code: 400 - Access denied, please make sure your account is in good standing. For details, see: https://help.aliyun.com/zh/model-studio/error-code#overdue-payment
+astropy__astropy-7166__s0 tests_apply_failed
+astropy__astropy-14309__s0 tests_apply_failed
+astropy__astropy-7336__s0 tests_apply_failed
+astropy__astropy-14508__s1 tests_apply_failed
+astropy__astropy-7166__s1 tests_apply_failed
+astropy__astropy-7336__s1 tests_apply_failed
+astropy__astropy-7606__s1 tests_apply_failed
+astropy__astropy-7671__s1 tests_apply_failed
+astropy__astropy-7166__s2 tests_apply_failed
+astropy__astropy-14508__s2 tests_apply_failed
+astropy__astropy-7606__s2 tests_apply_failed
+astropy__astropy-7336__s2 tests_apply_failed
+astropy__astropy-7336__s3 tests_apply_failed
+astropy__astropy-7166__s3 tests_apply_failed
+astropy__astropy-7166__s4 tests_apply_failed
+astropy__astropy-14508__s4 tests_apply_failed
+astropy__astropy-7336__s4 tests_apply_failed
+astropy__astropy-13398__s5 evaluated
+astropy__astropy-13236__s5 evaluated
+astropy__astropy-13453__s5 evaluated
+astropy__astropy-13579__s5 evaluated
+astropy__astropy-13977__s5 evaluated
+astropy__astropy-14182__s5 evaluated
+astropy__astropy-14096__s5 evaluated
+astropy__astropy-14365__s5 tests_apply_failed
+astropy__astropy-14309__s5 evaluated
+astropy__astropy-14508__s5 evaluated
+astropy__astropy-14539__s5 evaluated
+astropy__astropy-14598__s5 evaluated
+astropy__astropy-14995__s5 evaluated
+astropy__astropy-14369__s5 evaluated
+astropy__astropy-7166__s5 tests_apply_failed
+astropy__astropy-7336__s5 tests_apply_failed
+astropy__astropy-7606__s5 evaluated
+astropy__astropy-7671__s5 evaluated

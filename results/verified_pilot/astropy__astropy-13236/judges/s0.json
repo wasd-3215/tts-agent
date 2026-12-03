@@ -1,0 +1,16 @@
+{
+  "model": "qwen3-coder-flash-2025-07-28",
+  "patch_sha256": "b89939cfe8404500c110d6d98cc48c6e7e64f84695f413efe84d68172c1e1c3b",
+  "execution": {
+    "score": 0.0,
+    "passed": 0,
+    "cases": 1,
+    "exit": 2
+  },
+  "scores": {
+    "exec": 0.0,
+    "free": 0.2,
+    "rubric": 0.0,
+    "hybrid": 0.0
+  }
+}

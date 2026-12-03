@@ -1,0 +1,58 @@
+Internet access disabled
+============================= test session starts ==============================
+platform linux -- Python 3.6.13, pytest-3.3.1, py-1.11.0, pluggy-0.6.0 -- /opt/miniconda3/envs/testbed/bin/python
+cachedir: .
+
+Running tests with Astropy version 3.1.dev21446.
+Running tests in astropy/utils/tests/test_misc.py.
+
+Date: 2026-12-02T08:29:47
+
+Platform: Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-debian-bookworm-sid
+
+Executable: /opt/miniconda3/envs/testbed/bin/python
+
+Full Python Version: 
+3.6.13 |Anaconda, Inc.| (default, Jun  4 2021, 14:25:59) 
+[GCC 7.5.0]
+
+encodings: sys: utf-8, locale: ANSI_X3.4-1968, filesystem: ascii
+byteorder: little
+float info: dig: 15, mant_dig: 15
+
+Numpy: 1.16.0
+Scipy: not available
+Matplotlib: not available
+h5py: not available
+Pandas: not available
+Cython: 0.27.3
+Using Astropy options: remote_data: none.
+
+rootdir: /testbed, inifile: setup.cfg
+plugins: xdist-1.20.1, remotedata-0.2.0, openfiles-0.2.0, mock-1.6.3, forked-0.2, filter-subpackage-0.1, doctestplus-0.1.2, cov-2.5.1, astropy-header-0.1, arraydiff-0.1, hypothesis-3.44.2
+collecting ... collected 9 items
+
+astropy/utils/tests/test_misc.py::test_isiterable PASSED                 [ 11%]
+astropy/utils/tests/test_misc.py::test_signal_number_to_name_no_failure PASSED [ 22%]
+astropy/utils/tests/test_misc.py::test_api_lookup SKIPPED                [ 33%]
+astropy/utils/tests/test_misc.py::test_skip_hidden PASSED                [ 44%]
+astropy/utils/tests/test_misc.py::test_JsonCustomEncoder PASSED          [ 55%]
+astropy/utils/tests/test_misc.py::test_inherit_docstrings FAILED         [ 66%]
+astropy/utils/tests/test_misc.py::test_set_locale PASSED                 [ 77%]
+astropy/utils/tests/test_misc.py::test_check_broadcast PASSED            [ 88%]
+astropy/utils/tests/test_misc.py::test_dtype_bytes_or_chars PASSED       [100%]
+
+=================================== FAILURES ===================================
+___________________________ test_inherit_docstrings ____________________________
+astropy/utils/tests/test_misc.py:101: in test_inherit_docstrings
+    assert Subclass.bar.__doc__ == "BAR"
+E   AssertionError: assert None == 'BAR'
+E    +  where None = <property object at 0x74883cf69638>.__doc__
+E    +    where <property object at 0x74883cf69638> = <class 'astropy.utils.tests.test_misc.test_inherit_docstrings.<locals>.Subclass'>.bar
+=============================== warnings summary ===============================
+None
+  Module already imported so cannot be rewritten: astropy.tests.plugins.display
+
+-- Docs: http://doc.pytest.org/en/latest/warnings.html
+========== 1 failed, 7 passed, 1 skipped, 1 warnings in 0.25 seconds ===========
+RESULT {"status": "evaluated", "pytest_exit": 1, "node_aliases": {}, "ftp": {"astropy/utils/tests/test_misc.py::test_inherit_docstrings": "failed"}, "ptp": {"astropy/utils/tests/test_misc.py::test_isiterable": "passed", "astropy/utils/tests/test_misc.py::test_signal_number_to_name_no_failure": "passed", "astropy/utils/tests/test_misc.py::test_skip_hidden": "passed", "astropy/utils/tests/test_misc.py::test_JsonCustomEncoder": "passed", "astropy/utils/tests/test_misc.py::test_check_broadcast": "passed", "astropy/utils/tests/test_misc.py::test_dtype_bytes_or_chars": "passed"}, "resolved": false}

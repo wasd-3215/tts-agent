@@ -1,0 +1,122 @@
+<frozen importlib._bootstrap>:228: RuntimeWarning: numpy.ndarray size changed, may indicate binary incompatibility. Expected 80 from C header, got 96 from PyObject
+Internet access disabled
+============================= test session starts ==============================
+platform linux -- Python 3.9.20, pytest-7.4.0, pluggy-1.3.0 -- /opt/miniconda3/envs/testbed/bin/python
+cachedir: .pytest_cache
+
+Running tests with Astropy version 5.3.dev756+gc0a24c1dc.d20260813.
+Running tests in astropy/io/fits/tests/test_diff.py.
+
+Date: 2026-12-02T09:12:00
+
+Platform: Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35
+
+Executable: /opt/miniconda3/envs/testbed/bin/python
+
+Full Python Version: 
+3.9.20 (main, Oct  3 2024, 07:27:41) 
+[GCC 11.2.0]
+
+encodings: sys: utf-8, locale: UTF-8, filesystem: utf-8
+byteorder: little
+float info: dig: 15, mant_dig: 15
+
+Package versions: 
+Numpy: 1.25.2
+Scipy: not available
+Matplotlib: not available
+h5py: not available
+Pandas: not available
+PyERFA: 2.0.0.3
+Cython: not available
+Scikit-image: not available
+asdf: not available
+pyarrow: not available
+
+Using Astropy options: remote_data: none.
+
+hypothesis profile 'ci' -> database=None, deadline=None, print_blob=True, derandomize=True
+CI: undefined
+ARCH_ON_CI: undefined
+IS_CRON: undefined
+
+rootdir: /testbed
+configfile: setup.cfg
+plugins: arraydiff-0.5.0, astropy-header-0.2.2, openfiles-0.5.0, mock-3.11.1, remotedata-0.4.0, astropy-0.10.0, hypothesis-6.82.6, cov-4.1.0, xdist-3.3.1, doctestplus-1.0.0, filter-subpackage-0.1.2
+collecting ... collected 48 items
+
+astropy/io/fits/tests/test_diff.py::TestDiff::test_identical_headers PASSED [  2%]
+astropy/io/fits/tests/test_diff.py::TestDiff::test_slightly_different_headers PASSED [  4%]
+astropy/io/fits/tests/test_diff.py::TestDiff::test_common_keywords PASSED [  6%]
+astropy/io/fits/tests/test_diff.py::TestDiff::test_different_keyword_count PASSED [  8%]
+astropy/io/fits/tests/test_diff.py::TestDiff::test_different_keywords PASSED [ 10%]
+astropy/io/fits/tests/test_diff.py::TestDiff::test_different_keyword_values PASSED [ 12%]
+astropy/io/fits/tests/test_diff.py::TestDiff::test_different_keyword_comments PASSED [ 14%]
+astropy/io/fits/tests/test_diff.py::TestDiff::test_different_keyword_values_with_duplicate PASSED [ 16%]
+astropy/io/fits/tests/test_diff.py::TestDiff::test_asymmetric_duplicate_keywords PASSED [ 18%]
+astropy/io/fits/tests/test_diff.py::TestDiff::test_floating_point_rtol PASSED [ 20%]
+astropy/io/fits/tests/test_diff.py::TestDiff::test_floating_point_atol PASSED [ 22%]
+astropy/io/fits/tests/test_diff.py::TestDiff::test_ignore_blanks PASSED  [ 25%]
+astropy/io/fits/tests/test_diff.py::TestDiff::test_ignore_blank_cards[HeaderDiff] PASSED [ 27%]
+astropy/io/fits/tests/test_diff.py::TestDiff::test_ignore_blank_cards[HDUDiff] PASSED [ 29%]
+astropy/io/fits/tests/test_diff.py::TestDiff::test_ignore_blank_cards[FITSDiff] PASSED [ 31%]
+astropy/io/fits/tests/test_diff.py::TestDiff::test_ignore_hdus PASSED    [ 33%]
+astropy/io/fits/tests/test_diff.py::TestDiff::test_ignore_keyword_values PASSED [ 35%]
+astropy/io/fits/tests/test_diff.py::TestDiff::test_ignore_keyword_comments PASSED [ 37%]
+astropy/io/fits/tests/test_diff.py::TestDiff::test_trivial_identical_images PASSED [ 39%]
+astropy/io/fits/tests/test_diff.py::TestDiff::test_identical_within_relative_tolerance PASSED [ 41%]
+astropy/io/fits/tests/test_diff.py::TestDiff::test_identical_within_absolute_tolerance PASSED [ 43%]
+astropy/io/fits/tests/test_diff.py::TestDiff::test_identical_within_rtol_and_atol PASSED [ 45%]
+astropy/io/fits/tests/test_diff.py::TestDiff::test_not_identical_within_rtol_and_atol PASSED [ 47%]
+astropy/io/fits/tests/test_diff.py::TestDiff::test_identical_comp_image_hdus PASSED [ 50%]
+astropy/io/fits/tests/test_diff.py::TestDiff::test_different_dimensions PASSED [ 52%]
+astropy/io/fits/tests/test_diff.py::TestDiff::test_different_pixels PASSED [ 54%]
+astropy/io/fits/tests/test_diff.py::TestDiff::test_identical_tables FAILED [ 56%]
+astropy/io/fits/tests/test_diff.py::TestDiff::test_diff_empty_tables PASSED [ 58%]
+astropy/io/fits/tests/test_diff.py::TestDiff::test_ignore_table_fields PASSED [ 60%]
+astropy/io/fits/tests/test_diff.py::TestDiff::test_different_table_field_names PASSED [ 62%]
+astropy/io/fits/tests/test_diff.py::TestDiff::test_different_table_field_counts PASSED [ 64%]
+astropy/io/fits/tests/test_diff.py::TestDiff::test_different_table_rows PASSED [ 66%]
+astropy/io/fits/tests/test_diff.py::TestDiff::test_different_table_data FAILED [ 68%]
+astropy/io/fits/tests/test_diff.py::TestDiff::test_identical_files_basic PASSED [ 70%]
+astropy/io/fits/tests/test_diff.py::TestDiff::test_partially_identical_files1 PASSED [ 72%]
+astropy/io/fits/tests/test_diff.py::TestDiff::test_partially_identical_files2 PASSED [ 75%]
+astropy/io/fits/tests/test_diff.py::TestDiff::test_partially_identical_files3 PASSED [ 77%]
+astropy/io/fits/tests/test_diff.py::TestDiff::test_diff_nans PASSED      [ 79%]
+astropy/io/fits/tests/test_diff.py::TestDiff::test_file_output_from_path_string PASSED [ 81%]
+astropy/io/fits/tests/test_diff.py::TestDiff::test_file_output_overwrite_safety PASSED [ 83%]
+astropy/io/fits/tests/test_diff.py::TestDiff::test_file_output_overwrite_success PASSED [ 85%]
+astropy/io/fits/tests/test_diff.py::TestDiff::test_rawdatadiff_nodiff PASSED [ 87%]
+astropy/io/fits/tests/test_diff.py::TestDiff::test_rawdatadiff_dimsdiff PASSED [ 89%]
+astropy/io/fits/tests/test_diff.py::TestDiff::test_rawdatadiff_bytesdiff PASSED [ 91%]
+astropy/io/fits/tests/test_diff.py::test_fitsdiff_hdu_name PASSED        [ 93%]
+astropy/io/fits/tests/test_diff.py::test_fitsdiff_no_hdu_name PASSED     [ 95%]
+astropy/io/fits/tests/test_diff.py::test_fitsdiff_with_names PASSED      [ 97%]
+astropy/io/fits/tests/test_diff.py::test_rawdatadiff_diff_with_rtol PASSED [100%]
+
+=================================== FAILURES ===================================
+________________________ TestDiff.test_identical_tables ________________________
+astropy/io/fits/tests/test_diff.py:416: in test_identical_tables
+    diff = TableDataDiff(ta.data, tb.data)
+astropy/io/fits/diff.py:1342: in __init__
+    super().__init__(a, b)
+astropy/io/fits/diff.py:87: in __init__
+    self._diff()
+astropy/io/fits/diff.py:1463: in _diff
+    diffs = np.where(arra != arrb)
+E   ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()
+______________________ TestDiff.test_different_table_data ______________________
+astropy/io/fits/tests/test_diff.py:574: in test_different_table_data
+    diff = TableDataDiff(ta.data, tb.data, numdiffs=20)
+astropy/io/fits/diff.py:1342: in __init__
+    super().__init__(a, b)
+astropy/io/fits/diff.py:87: in __init__
+    self._diff()
+astropy/io/fits/diff.py:1463: in _diff
+    diffs = np.where(arra != arrb)
+E   ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()
+=========================== short test summary info ============================
+FAILED astropy/io/fits/tests/test_diff.py::TestDiff::test_identical_tables - ...
+FAILED astropy/io/fits/tests/test_diff.py::TestDiff::test_different_table_data
+========================= 2 failed, 46 passed in 0.60s =========================
+RESULT {"status": "evaluated", "pytest_exit": 1, "node_aliases": {}, "ftp": {"astropy/io/fits/tests/test_diff.py::TestDiff::test_identical_tables": "failed", "astropy/io/fits/tests/test_diff.py::TestDiff::test_different_table_data": "failed"}, "ptp": {"astropy/io/fits/tests/test_diff.py::TestDiff::test_identical_headers": "passed", "astropy/io/fits/tests/test_diff.py::TestDiff::test_slightly_different_headers": "passed", "astropy/io/fits/tests/test_diff.py::TestDiff::test_common_keywords": "passed", "astropy/io/fits/tests/test_diff.py::TestDiff::test_different_keyword_count": "passed", "astropy/io/fits/tests/test_diff.py::TestDiff::test_different_keywords": "passed", "astropy/io/fits/tests/test_diff.py::TestDiff::test_different_keyword_values": "passed", "astropy/io/fits/tests/test_diff.py::TestDiff::test_different_keyword_comments": "passed", "astropy/io/fits/tests/test_diff.py::TestDiff::test_different_keyword_values_with_duplicate": "passed", "astropy/io/fits/tests/test_diff.py::TestDiff::test_asymmetric_duplicate_keywords": "passed", "astropy/io/fits/tests/test_diff.py::TestDiff::test_floating_point_rtol": "passed", "astropy/io/fits/tests/test_diff.py::TestDiff::test_floating_point_atol": "passed", "astropy/io/fits/tests/test_diff.py::TestDiff::test_ignore_blanks": "passed", "astropy/io/fits/tests/test_diff.py::TestDiff::test_ignore_blank_cards[HeaderDiff]": "passed", "astropy/io/fits/tests/test_diff.py::TestDiff::test_ignore_blank_cards[HDUDiff]": "passed", "astropy/io/fits/tests/test_diff.py::TestDiff::test_ignore_blank_cards[FITSDiff]": "passed", "astropy/io/fits/tests/test_diff.py::TestDiff::test_ignore_hdus": "passed", "astropy/io/fits/tests/test_diff.py::TestDiff::test_ignore_keyword_values": "passed", "astropy/io/fits/tests/test_diff.py::TestDiff::test_ignore_keyword_comments": "passed", "astropy/io/fits/tests/test_diff.py::TestDiff::test_trivial_identical_images": "passed", "astropy/io/fits/tests/test_diff.py::TestDiff::test_identical_within_relative_tolerance": "passed", "astropy/io/fits/tests/test_diff.py::TestDiff::test_identical_within_absolute_tolerance": "passed", "astropy/io/fits/tests/test_diff.py::TestDiff::test_identical_within_rtol_and_atol": "passed", "astropy/io/fits/tests/test_diff.py::TestDiff::test_not_identical_within_rtol_and_atol": "passed", "astropy/io/fits/tests/test_diff.py::TestDiff::test_identical_comp_image_hdus": "passed", "astropy/io/fits/tests/test_diff.py::TestDiff::test_different_dimensions": "passed", "astropy/io/fits/tests/test_diff.py::TestDiff::test_different_pixels": "passed", "astropy/io/fits/tests/test_diff.py::TestDiff::test_diff_empty_tables": "passed", "astropy/io/fits/tests/test_diff.py::TestDiff::test_ignore_table_fields": "passed", "astropy/io/fits/tests/test_diff.py::TestDiff::test_different_table_field_names": "passed", "astropy/io/fits/tests/test_diff.py::TestDiff::test_different_table_field_counts": "passed", "astropy/io/fits/tests/test_diff.py::TestDiff::test_different_table_rows": "passed", "astropy/io/fits/tests/test_diff.py::TestDiff::test_identical_files_basic": "passed", "astropy/io/fits/tests/test_diff.py::TestDiff::test_partially_identical_files1": "passed", "astropy/io/fits/tests/test_diff.py::TestDiff::test_partially_identical_files2": "passed", "astropy/io/fits/tests/test_diff.py::TestDiff::test_partially_identical_files3": "passed", "astropy/io/fits/tests/test_diff.py::TestDiff::test_diff_nans": "passed", "astropy/io/fits/tests/test_diff.py::TestDiff::test_file_output_from_path_string": "passed", "astropy/io/fits/tests/test_diff.py::TestDiff::test_file_output_overwrite_safety": "passed", "astropy/io/fits/tests/test_diff.py::TestDiff::test_file_output_overwrite_success": "passed", "astropy/io/fits/tests/test_diff.py::TestDiff::test_rawdatadiff_nodiff": "passed", "astropy/io/fits/tests/test_diff.py::TestDiff::test_rawdatadiff_dimsdiff": "passed", "astropy/io/fits/tests/test_diff.py::TestDiff::test_rawdatadiff_bytesdiff": "passed", "astropy/io/fits/tests/test_diff.py::test_fitsdiff_hdu_name": "passed", "astropy/io/fits/tests/test_diff.py::test_fitsdiff_no_hdu_name": "passed", "astropy/io/fits/tests/test_diff.py::test_fitsdiff_with_names": "passed", "astropy/io/fits/tests/test_diff.py::test_rawdatadiff_diff_with_rtol": "passed"}, "resolved": false}

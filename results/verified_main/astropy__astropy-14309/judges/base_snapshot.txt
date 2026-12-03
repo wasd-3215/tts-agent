@@ -1,0 +1,318 @@
+# astropy/io/fits/connect.py
+# Licensed under a 3-clause BSD style license - see LICENSE.rst
+
+
+import os
+import re
+import warnings
+from copy import deepcopy
+
+import numpy as np
+
+from astropy import units as u
+from astropy.io import registry as io_registry
+from astropy.table import Column, MaskedColumn, Table, meta, serialize
+from astropy.time import Time
+from astropy.utils.data_info import serialize_context_as
+from astropy.utils.exceptions import AstropyDeprecationWarning, AstropyUserWarning
+from astropy.utils.misc import NOT_OVERWRITING_MSG
+
+from . import BinTableHDU, GroupsHDU, HDUList, TableHDU
+from . import append as fits_append
+from .column import KEYWORD_NAMES, _fortran_to_python_format
+from .convenience import table_to_hdu
+from .hdu.hdulist import FITS_SIGNATURE
+from .hdu.hdulist import fitsopen as fits_open
+from .util import first
+
+# Keywords to remove for all tables that are read in
+REMOVE_KEYWORDS = [
+    "XTENSION",
+    "BITPIX",
+    "NAXIS",
+    "NAXIS1",
+    "NAXIS2",
+    "PCOUNT",
+    "GCOUNT",
+    "TFIELDS",
+    "THEAP",
+]
+
+# Column-specific keywords regex
+COLUMN_KEYWORD_REGEXP = "(" + "|".join(KEYWORD_NAMES) + ")[0-9]+"
+
+
+def is_column_keyword(keyword):
+    return re.match(COLUMN_KEYWORD_REGEXP, keyword) is not None
+
+
+def is_fits(origin, filepath, fileobj, *args, **kwargs):
+    """
+    Determine whether `origin` is a FITS file.
+
+    Parameters
+    ----------
+    origin : str or readable file-like
+        Path or file object containing a potential FITS file.
+
+    Returns
+    -------
+    is_fits : bool
+        Returns `True` if the given file is a FITS file.
+    """
+    if fileobj is not None:
+        pos = fileobj.tell()
+        sig = fileobj.read(30)
+        fileobj.seek(pos)
+        return sig == FITS_SIGNATURE
+    elif filepath is not None:
+        if filepath.lower().endswith(
+            (".fits", ".fits.gz", ".fit", ".fit.gz", ".fts", ".fts.gz")
+        ):
+            return 
+# astropy/io/fits/file.py
+# Licensed under a 3-clause BSD style license - see PYFITS.rst
+
+import errno
+import gzip
+import http.client
+import io
+import mmap
+import operator
+import os
+import re
+import sys
+import tempfile
+import warnings
+import zipfile
+from functools import reduce
+
+import numpy as np
+
+# NOTE: Python can be built without bz2.
+from astropy.utils.compat.optional_deps import HAS_BZ2
+from astropy.utils.data import (
+    _is_url,
+    _requires_fsspec,
+    download_file,
+    get_readable_fileobj,
+)
+from astropy.utils.decorators import classproperty
+from astropy.utils.exceptions import AstropyUserWarning
+from astropy.utils.misc import NOT_OVERWRITING_MSG
+
+from .util import (
+    _array_from_file,
+    _array_to_file,
+    _write_string,
+    fileobj_closed,
+    fileobj_mode,
+    fileobj_name,
+    isfile,
+    isreadable,
+    iswritable,
+    path_like,
+)
+
+if HAS_BZ2:
+    import bz2
+
+
+# Maps astropy.io.fits-specific file mode names to the appropriate file
+# modes to use for the underlying raw files.
+IO_FITS_MODES = {
+    "readonly": "rb",
+    "copyonwrite": "rb",
+    "update": "rb+",
+    "append": "ab+",
+    "ostream": "wb",
+    "denywrite": "rb",
+}
+
+# Maps OS-level file modes to the appropriate astropy.io.fits specific mode
+# to use when given file objects but no mode specified; obviously in
+# IO_FITS_MODES there are overlaps; for example 'readonly' and 'denywrite'
+# both require the file to be opened in 'rb' mode.  But 'readonly' is the
+# default behavior for such files if not otherwise specified.
+# Note: 'ab' is only supported for 'ostream' which is output-only.
+FILE_MODES = {
+    "rb": "readonly",
+    "rb+": "update",
+    "wb": "ostream",
+    "wb+": "update",
+    "ab": "ostream",
+    "ab+": "append",
+}
+
+# A match indicates the file was opened in text mode, which is not allowed
+TEXT_RE = re.compile(r"^[rwa]((t?\+?)|(\+?t?))$")
+
+
+# readonly actually uses copyonwrite for mmap so that readonly
+# astropy/io/fits/hdu/base.py
+# Licensed under a 3-clause BSD style license - see PYFITS.rst
+
+
+import datetime
+import os
+import sys
+import warnings
+from contextlib import suppress
+from inspect import Parameter, signature
+
+import numpy as np
+
+from astropy.io.fits import conf
+from astropy.io.fits.file import _File
+from astropy.io.fits.header import Header, _BasicHeader, _DelayedHeader, _pad_length
+from astropy.io.fits.util import (
+    _extract_number,
+    _free_space_check,
+    _get_array_mmap,
+    _is_int,
+    _is_pseudo_integer,
+    _pseudo_zero,
+    decode_ascii,
+    first,
+    itersubclasses,
+)
+from astropy.io.fits.verify import _ErrList, _Verify
+from astropy.utils import lazyproperty
+from astropy.utils.exceptions import AstropyUserWarning
+
+__all__ = [
+    "DELAYED",
+    # classes
+    "InvalidHDUException",
+    "ExtensionHDU",
+    "NonstandardExtHDU",
+]
+
+
+class _Delayed:
+    pass
+
+
+DELAYED = _Delayed()
+
+
+BITPIX2DTYPE = {
+    8: "uint8",
+    16: "int16",
+    32: "int32",
+    64: "int64",
+    -32: "float32",
+    -64: "float64",
+}
+"""Maps FITS BITPIX values to Numpy dtype names."""
+
+DTYPE2BITPIX = {
+    "int8": 8,
+    "uint8": 8,
+    "int16": 16,
+    "uint16": 16,
+    "int32": 32,
+    "uint32": 32,
+    "int64": 64,
+    "uint64": 64,
+    "float32": -32,
+    "float64": -64,
+}
+"""
+Maps Numpy dtype names to FITS BITPIX values (this includes unsigned
+integers, with the assumption that the pseudo-unsigned integer convention
+will be used in this case.
+"""
+
+
+class InvalidHDUException(Exception):
+    """
+    A custom exception class used mainly to signal to _BaseHDU.__new__ that
+    an HDU cannot possibly be considered valid, and must be assumed to be
+    corrupted.
+    """
+
+
+def _hdu_class_from_header(cls, header):
+    """
+    Iterates through the subclasses of _BaseHDU and uses that class's
+    match_header() method to determine which subclass to instantiate.
+
+    It's important to be aware that the clas
+# astropy/io/fits/hdu/hdulist.py
+# Licensed under a 3-clause BSD style license - see PYFITS.rst
+
+import gzip
+import itertools
+import os
+import re
+import shutil
+import sys
+import warnings
+
+import numpy as np
+
+from astropy.io.fits.file import FILE_MODES, _File
+from astropy.io.fits.header import _pad_length
+from astropy.io.fits.util import (
+    _free_space_check,
+    _get_array_mmap,
+    _is_int,
+    _tmp_name,
+    fileobj_closed,
+    fileobj_mode,
+    ignore_sigint,
+    isfile,
+)
+from astropy.io.fits.verify import VerifyError, VerifyWarning, _ErrList, _Verify
+from astropy.utils import indent
+
+# NOTE: Python can be built without bz2.
+from astropy.utils.compat.optional_deps import HAS_BZ2
+from astropy.utils.exceptions import AstropyUserWarning
+
+from . import compressed
+from .base import ExtensionHDU, _BaseHDU, _NonstandardHDU, _ValidHDU
+from .groups import GroupsHDU
+from .image import ImageHDU, PrimaryHDU
+
+if HAS_BZ2:
+    import bz2
+
+__all__ = ["HDUList", "fitsopen"]
+
+# FITS file signature as per RFC 4047
+FITS_SIGNATURE = b"SIMPLE  =                    T"
+
+
+def fitsopen(
+    name,
+    mode="readonly",
+    memmap=None,
+    save_backup=False,
+    cache=True,
+    lazy_load_hdus=None,
+    ignore_missing_simple=False,
+    *,
+    use_fsspec=None,
+    fsspec_kwargs=None,
+    **kwargs,
+):
+    """Factory function to open a FITS file and return an `HDUList` object.
+
+    Parameters
+    ----------
+    name : str, file-like or `pathlib.Path`
+        File to be opened.
+
+    mode : str, optional
+        Open mode, 'readonly', 'update', 'append', 'denywrite', or
+        'ostream'. Default is 'readonly'.
+
+        If ``name`` is a file object that is already opened, ``mode`` must
+        match the mode the file was opened with, readonly (rb), update (rb+),
+        append (ab+), ostream (w), denywrite (rb)).
+
+    memmap : bool, optional
+        Is memory mapping to be used? This value is obtained from the
+        configur

@@ -1,0 +1,72 @@
+.F..F                                                                    [100%]
+=================================== FAILURES ===================================
+___________________________ test_itrs_to_hadec_basic ___________________________
+astropy/units/quantity_helper/helpers.py:67: in get_converters_and_unit
+    converters[changeable] = get_converter(unit2, unit1)
+astropy/units/quantity_helper/helpers.py:31: in get_converter
+    converter = from_unit._get_converter(to_unit)
+astropy/units/core.py:1061: in _get_converter
+    raise exc
+astropy/units/core.py:1046: in _get_converter
+    return self._apply_equivalencies(
+astropy/units/core.py:1022: in _apply_equivalencies
+    raise UnitConversionError(
+E   astropy.units.core.UnitConversionError: 'h' (time) and 'hourangle' (angle) are not convertible
+
+During handling of the above exception, another exception occurred:
+/tmp/tmpd0sdoa96/test_generated.py:38: in test_itrs_to_hadec_basic
+    assert hadec.ha >= -12*u.hr
+astropy/coordinates/angles.py:707: in __array_ufunc__
+    results = super().__array_ufunc__(*args, **kwargs)
+astropy/units/quantity.py:597: in __array_ufunc__
+    converters, unit = converters_and_unit(function, method, *inputs)
+astropy/units/quantity_helper/converters.py:173: in converters_and_unit
+    converters, result_unit = ufunc_helper(function, *units)
+astropy/units/quantity_helper/helpers.py:269: in helper_twoarg_comparison
+    converters, _ = get_converters_and_unit(f, unit1, unit2)
+astropy/units/quantity_helper/helpers.py:69: in get_converters_and_unit
+    raise UnitConversionError(
+E   astropy.units.core.UnitConversionError: Can only apply 'greater_equal' function to quantities with compatible dimensions
+_________________________ test_edge_case_zero_distance _________________________
+/tmp/tmpd0sdoa96/test_generated.py:92: in test_edge_case_zero_distance
+    assert abs(altaz.alt) < 1*u.arcsec
+E   assert <Angle 89.8125605 deg> < (1 * Unit("arcsec"))
+E    +  where <Angle 89.8125605 deg> = abs(<Latitude -89.8125605 deg>)
+E    +    where <Latitude -89.8125605 deg> = <AltAz Coordinate (obstime=2020-01-01T00:00:00.000, location=(3980650.84655961, 0., 4966769.08703336) m, pressure=0.0 ...ve_humidity=0.0, obswl=1.0 micron): (az, alt, distance) in (deg, deg, km)\n    (1.78328913, -89.8125605, 6365.09044131)>.alt
+E    +  and   Unit("arcsec") = u.arcsec
+=============================== warnings summary ===============================
+test_generated.py::test_itrs_to_altaz_basic
+test_generated.py::test_itrs_to_hadec_basic
+test_generated.py::test_itrs_roundtrip_transformations
+test_generated.py::test_itrs_to_observed_with_different_obstimes
+test_generated.py::test_edge_case_zero_distance
+  /testbed/astropy/utils/iers/iers.py:720: IERSWarning: failed to download https://datacenter.iers.org/data/9/finals2000A.all: <urlopen error [Errno -3] Temporary failure in name resolution>
+    warn(f'failed to download {url}: {err}', IERSWarning)
+
+test_generated.py::test_itrs_to_altaz_basic
+test_generated.py::test_itrs_to_hadec_basic
+test_generated.py::test_itrs_roundtrip_transformations
+test_generated.py::test_itrs_to_observed_with_different_obstimes
+test_generated.py::test_edge_case_zero_distance
+  /testbed/astropy/utils/iers/iers.py:720: IERSWarning: failed to download https://maia.usno.navy.mil/ser7/finals2000A.all: <urlopen error [Errno -3] Temporary failure in name resolution>
+    warn(f'failed to download {url}: {err}', IERSWarning)
+
+test_generated.py::test_itrs_to_altaz_basic
+test_generated.py::test_itrs_to_hadec_basic
+test_generated.py::test_itrs_roundtrip_transformations
+test_generated.py::test_itrs_to_observed_with_different_obstimes
+test_generated.py::test_edge_case_zero_distance
+  /testbed/astropy/utils/iers/iers.py:735: IERSWarning: unable to download valid IERS file, using local IERS-B
+    warn('unable to download valid IERS file, using local IERS-B',
+
+test_generated.py::test_itrs_to_altaz_basic
+  /testbed/astropy/utils/iers/iers.py:1074: IERSStaleWarning: leap-second file is expired.
+    warn('leap-second file is expired.', IERSStaleWarning)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+--------------- generated xml file: /tmp/tmpd0sdoa96/report.xml ----------------
+=========================== short test summary info ============================
+FAILED ../tmp/tmpd0sdoa96/test_generated.py::test_itrs_to_hadec_basic - astro...
+FAILED ../tmp/tmpd0sdoa96/test_generated.py::test_edge_case_zero_distance - a...
+2 failed, 3 passed, 16 warnings in 1.47s
+VERDICT {"score": 0.6, "passed": 3, "cases": 5, "exit": 1}

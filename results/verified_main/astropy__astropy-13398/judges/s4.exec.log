@@ -1,0 +1,122 @@
+FFFFF                                                                    [100%]
+=================================== FAILURES ===================================
+__________________ test_itrs_to_altaz_point_straight_overhead __________________
+/tmp/tmpf8qutxsd/test_generated.py:33: in test_itrs_to_altaz_point_straight_overhead
+    np.testing.assert_allclose(observed.alt.to_value(u.deg), 90.0, atol=1e-10)
+/opt/miniconda3/envs/testbed/lib/python3.9/contextlib.py:79: in inner
+    return func(*args, **kwds)
+E   AssertionError: 
+E   Not equal to tolerance rtol=1e-07, atol=1e-10
+E   
+E   Mismatched elements: 1 / 1 (100%)
+E   Max absolute difference: 0.06211584
+E   Max relative difference: 0.00069018
+E    x: array(89.937884)
+E    y: array(90.)
+______ test_itrs_position_is_time_invariant_and_output_obstime_is_adopted ______
+/tmp/tmpf8qutxsd/test_generated.py:55: in test_itrs_position_is_time_invariant_and_output_obstime_is_adopted
+    np.testing.assert_allclose(
+/opt/miniconda3/envs/testbed/lib/python3.9/contextlib.py:79: in inner
+    return func(*args, **kwds)
+E   AssertionError: 
+E   Not equal to tolerance rtol=0, atol=1e-08
+E   
+E   Mismatched elements: 3 / 3 (100%)
+E   Max absolute difference: 1.41061252e+09
+E   Max relative difference: 231438.67059026
+E    x: array([ 2.503294e+08, -1.410619e+09,  7.241668e+07])
+E    y: array([ 379790.188059,   -6094.973291, -434392.281208])
+_____________________ test_observed_itrs_round_trip[AltAz] _____________________
+/tmp/tmpf8qutxsd/test_generated.py:93: in test_observed_itrs_round_trip
+    np.testing.assert_allclose(
+/opt/miniconda3/envs/testbed/lib/python3.9/contextlib.py:79: in inner
+    return func(*args, **kwds)
+E   AssertionError: 
+E   Not equal to tolerance rtol=0, atol=1e-06
+E   
+E   Mismatched elements: 3 / 3 (100%)
+E   Max absolute difference: 3.09431925e-05
+E   Max relative difference: 7.53598964e-12
+E    x: array([-2691829.956297, -4268554.267291,  4037945.552479])
+E    y: array([-2691829.956277, -4268554.267322,  4037945.552482])
+_____________________ test_observed_itrs_round_trip[HADec] _____________________
+/tmp/tmpf8qutxsd/test_generated.py:93: in test_observed_itrs_round_trip
+    np.testing.assert_allclose(
+/opt/miniconda3/envs/testbed/lib/python3.9/contextlib.py:79: in inner
+    return func(*args, **kwds)
+E   AssertionError: 
+E   Not equal to tolerance rtol=0, atol=1e-06
+E   
+E   Mismatched elements: 3 / 3 (100%)
+E   Max absolute difference: 3.09431925e-05
+E   Max relative difference: 7.53598964e-12
+E    x: array([-2691829.956297, -4268554.267291,  4037945.552479])
+E    y: array([-2691829.956277, -4268554.267322,  4037945.552482])
+__________________ test_itrs_to_hadec_point_on_local_meridian __________________
+/tmp/tmpf8qutxsd/test_generated.py:114: in test_itrs_to_hadec_point_on_local_meridian
+    np.testing.assert_allclose(
+/opt/miniconda3/envs/testbed/lib/python3.9/contextlib.py:79: in inner
+    return func(*args, **kwds)
+E   AssertionError: 
+E   Not equal to tolerance rtol=1e-07, atol=1e-10
+E   
+E   Mismatched elements: 1 / 1 (100%)
+E   Max absolute difference: 0.06339349
+E   Max relative difference: inf
+E    x: array(0.063393)
+E    y: array(0.)
+=============================== warnings summary ===============================
+test_generated.py::test_itrs_to_altaz_point_straight_overhead
+test_generated.py::test_itrs_position_is_time_invariant_and_output_obstime_is_adopted
+test_generated.py::test_observed_itrs_round_trip[AltAz]
+test_generated.py::test_observed_itrs_round_trip[HADec]
+test_generated.py::test_itrs_to_hadec_point_on_local_meridian
+  /testbed/astropy/utils/iers/iers.py:720: IERSWarning: failed to download https://datacenter.iers.org/data/9/finals2000A.all: <urlopen error [Errno -3] Temporary failure in name resolution>
+    warn(f'failed to download {url}: {err}', IERSWarning)
+
+test_generated.py::test_itrs_to_altaz_point_straight_overhead
+test_generated.py::test_itrs_position_is_time_invariant_and_output_obstime_is_adopted
+test_generated.py::test_observed_itrs_round_trip[AltAz]
+test_generated.py::test_observed_itrs_round_trip[HADec]
+test_generated.py::test_itrs_to_hadec_point_on_local_meridian
+  /testbed/astropy/utils/iers/iers.py:720: IERSWarning: failed to download https://maia.usno.navy.mil/ser7/finals2000A.all: <urlopen error [Errno -3] Temporary failure in name resolution>
+    warn(f'failed to download {url}: {err}', IERSWarning)
+
+test_generated.py::test_itrs_to_altaz_point_straight_overhead
+test_generated.py::test_itrs_position_is_time_invariant_and_output_obstime_is_adopted
+test_generated.py::test_observed_itrs_round_trip[AltAz]
+test_generated.py::test_observed_itrs_round_trip[HADec]
+test_generated.py::test_itrs_to_hadec_point_on_local_meridian
+  /testbed/astropy/utils/iers/iers.py:735: IERSWarning: unable to download valid IERS file, using local IERS-B
+    warn('unable to download valid IERS file, using local IERS-B',
+
+test_generated.py::test_itrs_to_altaz_point_straight_overhead
+test_generated.py::test_itrs_position_is_time_invariant_and_output_obstime_is_adopted
+test_generated.py::test_observed_itrs_round_trip[AltAz]
+test_generated.py::test_observed_itrs_round_trip[HADec]
+test_generated.py::test_itrs_to_hadec_point_on_local_meridian
+  /testbed/astropy/coordinates/builtin_frames/utils.py:67: AstropyWarning: Tried to get polar motions for times after IERS data is valid. Defaulting to polar motion from the 50-yr mean for those. This may affect precision at the arcsec level. Please check your astropy.utils.iers.conf.iers_auto_url and point it to a newer version if necessary.
+    warnings.warn(wmsg.format('after'), AstropyWarning)
+
+test_generated.py::test_itrs_to_altaz_point_straight_overhead
+  /testbed/astropy/utils/iers/iers.py:1074: IERSStaleWarning: leap-second file is expired.
+    warn('leap-second file is expired.', IERSStaleWarning)
+
+test_generated.py::test_itrs_to_altaz_point_straight_overhead
+test_generated.py::test_itrs_position_is_time_invariant_and_output_obstime_is_adopted
+test_generated.py::test_observed_itrs_round_trip[AltAz]
+test_generated.py::test_observed_itrs_round_trip[HADec]
+test_generated.py::test_itrs_to_hadec_point_on_local_meridian
+  /testbed/astropy/coordinates/builtin_frames/utils.py:81: AstropyWarning: (some) times are outside of range covered by IERS table. Cannot convert with full accuracy. To allow conversion with degraded accuracy set astropy.utils.iers.conf.iers_degraded_accuracy to "warn" or "silent". For more information about setting this configuration parameter or controlling its value globally, see the Astropy configuration system documentation https://docs.astropy.org/en/stable/config/index.html. Assuming UT1-UTC=0 for coordinate transformations.
+    warnings.warn(msg.format(ierserr.args[0]), AstropyWarning)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+--------------- generated xml file: /tmp/tmpf8qutxsd/report.xml ----------------
+=========================== short test summary info ============================
+FAILED ../tmp/tmpf8qutxsd/test_generated.py::test_itrs_to_altaz_point_straight_overhead
+FAILED ../tmp/tmpf8qutxsd/test_generated.py::test_itrs_position_is_time_invariant_and_output_obstime_is_adopted
+FAILED ../tmp/tmpf8qutxsd/test_generated.py::test_observed_itrs_round_trip[AltAz]
+FAILED ../tmp/tmpf8qutxsd/test_generated.py::test_observed_itrs_round_trip[HADec]
+FAILED ../tmp/tmpf8qutxsd/test_generated.py::test_itrs_to_hadec_point_on_local_meridian
+5 failed, 26 warnings in 1.59s
+VERDICT {"score": 0.0, "passed": 0, "cases": 5, "exit": 1}

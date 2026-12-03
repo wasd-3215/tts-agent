@@ -1,0 +1,7 @@
+{
+  "fingerprint": "823ccd55fce73be9c96fc333f69c658c64a71db5e1b0a607a5bce2068ea52ee7",
+  "model": "kimi-k3.1-pro",
+  "reply": "```python\nimport pytest\n\nfrom astropy.io.registry import identify_format\nfrom astropy.table import Table\n\n\ndef test_identify_format_write_ecsv_without_args():\n    formats = identify_format(\"write\", Table, \"bububu.ecsv\", None, [], {})\n    assert formats == [\"ascii.ecsv\"]\n\n\n@pytest.mark.parametrize(\"path\", [\"bububu\", \"bububu.unknown\"])\ndef test_identify_format_write_non_fits_path_without_args(path):\n    formats = identify_format(\"write\", Table, path, None, [], {})\n    assert formats == []\n\n\n@pytest.mark.parametrize(\"path\", [\"bububu.fits\", \"bububu.FITS\"])\ndef test_identify_format_write_fits_path_without_args(path):\n    formats = identify_format(\"write\", Table, path, None, [], {})\n    assert formats == [\"fits\"]\n\n\ndef test_identify_format_write_without_path_fileobj_or_args():\n    formats = identify_format(\"write\", Table, None, None, [], {})\n    assert formats == []\n```",
+  "input_tokens": 1410,
+  "output_tokens": 614
+}

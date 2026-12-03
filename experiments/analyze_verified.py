@@ -46,7 +46,10 @@ def analyze():
             if label["status"] == "incomplete_test_run":
                 log = (prefix.parent / (prefix.name+"_oracle.log")).read_text(encoding="utf8", errors="replace")
                 classify_candidate_error(label, patch.decode(), log)
-            if label["status"] not in ("evaluated", "candidate_apply_failed", "candidate_syntax_error"):
+            # tests_apply_failed = candidate conflicts with the official test patch,
+            # which SWE-bench convention counts as unresolved.
+            if label["status"] not in ("evaluated", "candidate_apply_failed",
+                                       "candidate_syntax_error", "tests_apply_failed"):
                 raise RuntimeError(f"Unresolved evaluator status for {prefix}: {label['status']}")
             score = read(judges / f"s{i}.json")
             if score["patch_sha256"] != hashlib.sha256(patch).hexdigest():

@@ -1,0 +1,52 @@
+F.FFFFF.                                                                 [100%]
+=================================== FAILURES ===================================
+________________ test_hierarch_float_does_not_truncate_comment _________________
+/tmp/tmpbsz7gvu4/test_generated.py:17: in test_hierarch_float_does_not_truncate_comment
+    assert str(card).rstrip() == f"{keyword} = 0.009125 / {comment}"
+E   AssertionError: assert 'HIERARCH ESO...ound actuator' == 'HIERARCH ESO...ator to avoid'
+E     - HIERARCH ESO IFM CL RADIUS = 0.009125 / [m] radius arround actuator to avoid
+E     ?                                     ^                              ---------
+E     + HIERARCH ESO IFM CL RADIUS = 0.009124999999999999 / [m] radius arround actuator
+E     ?                                     ^^^^^^^^^^^^^
+_______ test_float_values_round_trip_without_losing_precision[-0.009125] _______
+/tmp/tmpbsz7gvu4/test_generated.py:38: in test_float_values_round_trip_without_losing_precision
+    assert restored.value == value
+E   AssertionError: assert -0.00912499999999999 == -0.009125
+E    +  where -0.00912499999999999 = ('FLOAT TEST', -0.00912499999999999, '').value
+__ test_float_values_round_trip_without_losing_precision[1.0000000000000002] ___
+/tmp/tmpbsz7gvu4/test_generated.py:38: in test_float_values_round_trip_without_losing_precision
+    assert restored.value == value
+E   AssertionError: assert 1.0 == 1.0000000000000002
+E    +  where 1.0 = ('FLOAT TEST', 1.0, '').value
+__ test_float_values_round_trip_without_losing_precision[1.2345678901234567] ___
+/tmp/tmpbsz7gvu4/test_generated.py:38: in test_float_values_round_trip_without_losing_precision
+    assert restored.value == value
+E   AssertionError: assert 1.234567890123457 == 1.2345678901234567
+E    +  where 1.234567890123457 = ('FLOAT TEST', 1.234567890123457, '').value
+_________ test_float_values_round_trip_without_losing_precision[1e-20] _________
+/tmp/tmpbsz7gvu4/test_generated.py:38: in test_float_values_round_trip_without_losing_precision
+    assert restored.value == value
+E   AssertionError: assert 9.99999999999999e-21 == 1e-20
+E    +  where 9.99999999999999e-21 = ('FLOAT TEST', 9.99999999999999e-21, '').value
+___________ test_standard_keyword_uses_compact_float_representation ____________
+/tmp/tmpbsz7gvu4/test_generated.py:46: in test_standard_keyword_uses_compact_float_representation
+    assert image[10:30].strip() == "0.009125"
+E   AssertionError: assert '0.009124999999999999' == '0.009125'
+E     - 0.009125
+E     + 0.009124999999999999
+=============================== warnings summary ===============================
+test_generated.py::test_hierarch_float_does_not_truncate_comment
+  /testbed/astropy/io/fits/card.py:1038: VerifyWarning: Card is too long, comment will be truncated.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+--------------- generated xml file: /tmp/tmpbsz7gvu4/report.xml ----------------
+=========================== short test summary info ============================
+FAILED ../tmp/tmpbsz7gvu4/test_generated.py::test_hierarch_float_does_not_truncate_comment
+FAILED ../tmp/tmpbsz7gvu4/test_generated.py::test_float_values_round_trip_without_losing_precision[-0.009125]
+FAILED ../tmp/tmpbsz7gvu4/test_generated.py::test_float_values_round_trip_without_losing_precision[1.0000000000000002]
+FAILED ../tmp/tmpbsz7gvu4/test_generated.py::test_float_values_round_trip_without_losing_precision[1.2345678901234567]
+FAILED ../tmp/tmpbsz7gvu4/test_generated.py::test_float_values_round_trip_without_losing_precision[1e-20]
+FAILED ../tmp/tmpbsz7gvu4/test_generated.py::test_standard_keyword_uses_compact_float_representation
+6 failed, 2 passed, 1 warning in 0.18s
+VERDICT {"score": 0.25, "passed": 2, "cases": 8, "exit": 1}

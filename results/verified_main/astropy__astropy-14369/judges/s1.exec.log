@@ -1,0 +1,103 @@
+FFFF                                                                     [100%]
+=================================== FAILURES ===================================
+__________ test_cds_composite_units_preserve_scale_and_division_order __________
+/tmp/tmp8zzstosv/test_generated.py:34: in test_cds_composite_units_preserve_scale_and_division_order
+    assert table["SBCONT"].unit == 1e3 * u.J / (u.m * u.s * u.kpc**2)
+E   assert Unit("1000 J s / (kpc2 m)") == ((1000.0 * Unit("J")) / ((Unit("m") * Unit("s")) * (Unit("kpc") ** 2)))
+E    +  where Unit("1000 J s / (kpc2 m)") = <Column name='SBCONT' dtype='float64' unit='1000 J s / (kpc2 m)' description='Cont surface brightness' length=5>\n 70.992\n13.0512\n 3.8361\n1.99101\n1.31142.unit
+E    +  and   Unit("J") = u.J
+E    +  and   Unit("m") = u.m
+E    +  and   Unit("s") = u.s
+E    +  and   Unit("kpc") = u.kpc
+______________ test_cds_unscaled_units_with_multiple_denominators ______________
+astropy/io/ascii/core.py:336: in get_lines
+    table = fileobj.read()
+E   TypeError: read() should return bytes
+
+During handling of the above exception, another exception occurred:
+astropy/io/ascii/core.py:344: in get_lines
+    table[0]
+E   TypeError: '_io.StringIO' object is not subscriptable
+
+During handling of the above exception, another exception occurred:
+/tmp/tmp8zzstosv/test_generated.py:61: in test_cds_unscaled_units_with_multiple_denominators
+    table = Table.read(io.StringIO(mrt), format="ascii.cds")
+astropy/table/connect.py:62: in __call__
+    out = self.registry.read(cls, *args, **kwargs)
+astropy/io/registry/core.py:218: in read
+    data = reader(*args, **kwargs)
+astropy/io/ascii/connect.py:19: in io_read
+    return read(filename, **kwargs)
+astropy/io/ascii/ui.py:426: in read
+    dat = reader.read(table)
+astropy/io/ascii/cds.py:357: in read
+    return super().read(table)
+astropy/io/ascii/core.py:1413: in read
+    self.lines = self.inputter.get_lines(table, newline=newline)
+astropy/io/ascii/core.py:357: in get_lines
+    raise TypeError(
+E   TypeError: Input "table" must be a string (filename or data) or an iterable
+_________ test_cds_simple_scaled_and_dimensionless_units_are_unchanged _________
+astropy/io/ascii/core.py:336: in get_lines
+    table = fileobj.read()
+E   TypeError: read() should return bytes
+
+During handling of the above exception, another exception occurred:
+astropy/io/ascii/core.py:344: in get_lines
+    table[0]
+E   TypeError: '_io.StringIO' object is not subscriptable
+
+During handling of the above exception, another exception occurred:
+/tmp/tmp8zzstosv/test_generated.py:84: in test_cds_simple_scaled_and_dimensionless_units_are_unchanged
+    table = Table.read(io.StringIO(mrt), format="ascii.cds")
+astropy/table/connect.py:62: in __call__
+    out = self.registry.read(cls, *args, **kwargs)
+astropy/io/registry/core.py:218: in read
+    data = reader(*args, **kwargs)
+astropy/io/ascii/connect.py:19: in io_read
+    return read(filename, **kwargs)
+astropy/io/ascii/ui.py:426: in read
+    dat = reader.read(table)
+astropy/io/ascii/cds.py:357: in read
+    return super().read(table)
+astropy/io/ascii/core.py:1413: in read
+    self.lines = self.inputter.get_lines(table, newline=newline)
+astropy/io/ascii/core.py:357: in get_lines
+    raise TypeError(
+E   TypeError: Input "table" must be a string (filename or data) or an iterable
+_______________ test_cds_composite_unit_scale_has_physical_value _______________
+astropy/io/ascii/core.py:336: in get_lines
+    table = fileobj.read()
+E   TypeError: read() should return bytes
+
+During handling of the above exception, another exception occurred:
+astropy/io/ascii/core.py:344: in get_lines
+    table[0]
+E   TypeError: '_io.StringIO' object is not subscriptable
+
+During handling of the above exception, another exception occurred:
+/tmp/tmp8zzstosv/test_generated.py:92: in test_cds_composite_unit_scale_has_physical_value
+    table = Table.read(io.StringIO(ISSUE_MRT), format="ascii.cds")
+astropy/table/connect.py:62: in __call__
+    out = self.registry.read(cls, *args, **kwargs)
+astropy/io/registry/core.py:218: in read
+    data = reader(*args, **kwargs)
+astropy/io/ascii/connect.py:19: in io_read
+    return read(filename, **kwargs)
+astropy/io/ascii/ui.py:426: in read
+    dat = reader.read(table)
+astropy/io/ascii/cds.py:357: in read
+    return super().read(table)
+astropy/io/ascii/core.py:1413: in read
+    self.lines = self.inputter.get_lines(table, newline=newline)
+astropy/io/ascii/core.py:357: in get_lines
+    raise TypeError(
+E   TypeError: Input "table" must be a string (filename or data) or an iterable
+--------------- generated xml file: /tmp/tmp8zzstosv/report.xml ----------------
+=========================== short test summary info ============================
+FAILED ../tmp/tmp8zzstosv/test_generated.py::test_cds_composite_units_preserve_scale_and_division_order
+FAILED ../tmp/tmp8zzstosv/test_generated.py::test_cds_unscaled_units_with_multiple_denominators
+FAILED ../tmp/tmp8zzstosv/test_generated.py::test_cds_simple_scaled_and_dimensionless_units_are_unchanged
+FAILED ../tmp/tmp8zzstosv/test_generated.py::test_cds_composite_unit_scale_has_physical_value
+4 failed in 0.96s
+VERDICT {"score": 0.0, "passed": 0, "cases": 4, "exit": 1}

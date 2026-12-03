@@ -1,0 +1,84 @@
+FF...FFFF                                                                [100%]
+=================================== FAILURES ===================================
+_______________ test_multiply_masked_by_constant_preserves_mask ________________
+/tmp/tmpzsnyk1lm/test_generated.py:15: in test_multiply_masked_by_constant_preserves_mask
+    result = masked.multiply(1.0, handle_mask=np.bitwise_or)
+astropy/nddata/mixins/ndarithmetic.py:618: in multiply
+    return self._prepare_then_do_arithmetic(
+astropy/nddata/mixins/ndarithmetic.py:731: in _prepare_then_do_arithmetic
+    result, init_kwds = operand._arithmetic(operation, operand2, **kwargs)
+astropy/nddata/mixins/ndarithmetic.py:335: in _arithmetic
+    kwargs["mask"] = self._arithmetic_mask(
+astropy/nddata/mixins/ndarithmetic.py:527: in _arithmetic_mask
+    return handle_mask(self.mask, operand.mask, **kwds)
+E   TypeError: unsupported operand type(s) for |: 'int' and 'NoneType'
+____________ test_multiply_masked_and_unmasked_preserves_mask[True] ____________
+/tmp/tmpzsnyk1lm/test_generated.py:26: in test_multiply_masked_and_unmasked_preserves_mask
+    result = first.multiply(second, handle_mask=np.bitwise_or)
+astropy/nddata/mixins/ndarithmetic.py:618: in multiply
+    return self._prepare_then_do_arithmetic(
+astropy/nddata/mixins/ndarithmetic.py:734: in _prepare_then_do_arithmetic
+    result, init_kwds = cls._arithmetic(
+astropy/nddata/mixins/ndarithmetic.py:335: in _arithmetic
+    kwargs["mask"] = self._arithmetic_mask(
+astropy/nddata/mixins/ndarithmetic.py:527: in _arithmetic_mask
+    return handle_mask(self.mask, operand.mask, **kwds)
+E   TypeError: unsupported operand type(s) for |: 'int' and 'NoneType'
+__________ test_other_arithmetic_operations_preserve_single_mask[add] __________
+/tmp/tmpzsnyk1lm/test_generated.py:55: in test_other_arithmetic_operations_preserve_single_mask
+    result = getattr(masked, operation)(unmasked, handle_mask=np.bitwise_or)
+astropy/nddata/mixins/ndarithmetic.py:606: in add
+    return self._prepare_then_do_arithmetic(np.add, operand, operand2, **kwargs)
+astropy/nddata/mixins/ndarithmetic.py:734: in _prepare_then_do_arithmetic
+    result, init_kwds = cls._arithmetic(
+astropy/nddata/mixins/ndarithmetic.py:335: in _arithmetic
+    kwargs["mask"] = self._arithmetic_mask(
+astropy/nddata/mixins/ndarithmetic.py:527: in _arithmetic_mask
+    return handle_mask(self.mask, operand.mask, **kwds)
+E   TypeError: unsupported operand type(s) for |: 'int' and 'NoneType'
+_______ test_other_arithmetic_operations_preserve_single_mask[subtract] ________
+/tmp/tmpzsnyk1lm/test_generated.py:55: in test_other_arithmetic_operations_preserve_single_mask
+    result = getattr(masked, operation)(unmasked, handle_mask=np.bitwise_or)
+astropy/nddata/mixins/ndarithmetic.py:611: in subtract
+    return self._prepare_then_do_arithmetic(
+astropy/nddata/mixins/ndarithmetic.py:734: in _prepare_then_do_arithmetic
+    result, init_kwds = cls._arithmetic(
+astropy/nddata/mixins/ndarithmetic.py:335: in _arithmetic
+    kwargs["mask"] = self._arithmetic_mask(
+astropy/nddata/mixins/ndarithmetic.py:527: in _arithmetic_mask
+    return handle_mask(self.mask, operand.mask, **kwds)
+E   TypeError: unsupported operand type(s) for |: 'int' and 'NoneType'
+_______ test_other_arithmetic_operations_preserve_single_mask[multiply] ________
+/tmp/tmpzsnyk1lm/test_generated.py:55: in test_other_arithmetic_operations_preserve_single_mask
+    result = getattr(masked, operation)(unmasked, handle_mask=np.bitwise_or)
+astropy/nddata/mixins/ndarithmetic.py:618: in multiply
+    return self._prepare_then_do_arithmetic(
+astropy/nddata/mixins/ndarithmetic.py:734: in _prepare_then_do_arithmetic
+    result, init_kwds = cls._arithmetic(
+astropy/nddata/mixins/ndarithmetic.py:335: in _arithmetic
+    kwargs["mask"] = self._arithmetic_mask(
+astropy/nddata/mixins/ndarithmetic.py:527: in _arithmetic_mask
+    return handle_mask(self.mask, operand.mask, **kwds)
+E   TypeError: unsupported operand type(s) for |: 'int' and 'NoneType'
+________ test_other_arithmetic_operations_preserve_single_mask[divide] _________
+/tmp/tmpzsnyk1lm/test_generated.py:55: in test_other_arithmetic_operations_preserve_single_mask
+    result = getattr(masked, operation)(unmasked, handle_mask=np.bitwise_or)
+astropy/nddata/mixins/ndarithmetic.py:625: in divide
+    return self._prepare_then_do_arithmetic(
+astropy/nddata/mixins/ndarithmetic.py:734: in _prepare_then_do_arithmetic
+    result, init_kwds = cls._arithmetic(
+astropy/nddata/mixins/ndarithmetic.py:335: in _arithmetic
+    kwargs["mask"] = self._arithmetic_mask(
+astropy/nddata/mixins/ndarithmetic.py:527: in _arithmetic_mask
+    return handle_mask(self.mask, operand.mask, **kwds)
+E   TypeError: unsupported operand type(s) for |: 'int' and 'NoneType'
+--------------- generated xml file: /tmp/tmpzsnyk1lm/report.xml ----------------
+=========================== short test summary info ============================
+FAILED ../tmp/tmpzsnyk1lm/test_generated.py::test_multiply_masked_by_constant_preserves_mask
+FAILED ../tmp/tmpzsnyk1lm/test_generated.py::test_multiply_masked_and_unmasked_preserves_mask[True]
+FAILED ../tmp/tmpzsnyk1lm/test_generated.py::test_other_arithmetic_operations_preserve_single_mask[add]
+FAILED ../tmp/tmpzsnyk1lm/test_generated.py::test_other_arithmetic_operations_preserve_single_mask[subtract]
+FAILED ../tmp/tmpzsnyk1lm/test_generated.py::test_other_arithmetic_operations_preserve_single_mask[multiply]
+FAILED ../tmp/tmpzsnyk1lm/test_generated.py::test_other_arithmetic_operations_preserve_single_mask[divide]
+6 failed, 3 passed in 0.93s
+VERDICT {"score": 0.3333333333333333, "passed": 3, "cases": 9, "exit": 1}

@@ -1,0 +1,120 @@
+FFFF                                                                     [100%]
+=================================== FAILURES ===================================
+________________ test_fitsdiff_vla_file_is_identical_to_itself _________________
+/tmp/tmpnt3sz1_r/test_generated.py:16: in test_fitsdiff_vla_file_is_identical_to_itself
+    diff = fits.FITSDiff(str(path), str(path))
+astropy/io/fits/diff.py:331: in __init__
+    super().__init__(a, b)
+astropy/io/fits/diff.py:87: in __init__
+    self._diff()
+astropy/io/fits/diff.py:369: in _diff
+    hdu_diff = HDUDiff.fromdiff(self, self.a[idx], self.b[idx])
+astropy/io/fits/diff.py:120: in fromdiff
+    return cls(a, b, **kwargs)
+astropy/io/fits/diff.py:570: in __init__
+    super().__init__(a, b)
+astropy/io/fits/diff.py:87: in __init__
+    self._diff()
+astropy/io/fits/diff.py:603: in _diff
+    self.diff_data = TableDataDiff.fromdiff(self, self.a.data, self.b.data)
+astropy/io/fits/diff.py:120: in fromdiff
+    return cls(a, b, **kwargs)
+astropy/io/fits/diff.py:1342: in __init__
+    super().__init__(a, b)
+astropy/io/fits/diff.py:87: in __init__
+    self._diff()
+astropy/io/fits/diff.py:1463: in _diff
+    diffs = np.where(arra != arrb)
+E   ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()
+___________ test_fitsdiff_independently_written_identical_vla_files ____________
+/tmp/tmpnt3sz1_r/test_generated.py:28: in test_fitsdiff_independently_written_identical_vla_files
+    diff = fits.FITSDiff(str(path_a), str(path_b))
+astropy/io/fits/diff.py:331: in __init__
+    super().__init__(a, b)
+astropy/io/fits/diff.py:87: in __init__
+    self._diff()
+astropy/io/fits/diff.py:369: in _diff
+    hdu_diff = HDUDiff.fromdiff(self, self.a[idx], self.b[idx])
+astropy/io/fits/diff.py:120: in fromdiff
+    return cls(a, b, **kwargs)
+astropy/io/fits/diff.py:570: in __init__
+    super().__init__(a, b)
+astropy/io/fits/diff.py:87: in __init__
+    self._diff()
+astropy/io/fits/diff.py:603: in _diff
+    self.diff_data = TableDataDiff.fromdiff(self, self.a.data, self.b.data)
+astropy/io/fits/diff.py:120: in fromdiff
+    return cls(a, b, **kwargs)
+astropy/io/fits/diff.py:1342: in __init__
+    super().__init__(a, b)
+astropy/io/fits/diff.py:87: in __init__
+    self._diff()
+astropy/io/fits/diff.py:1463: in _diff
+    diffs = np.where(arra != arrb)
+E   ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()
+___________ test_fitsdiff_vla_with_empty_rows_and_fixed_width_column ___________
+/tmp/tmpnt3sz1_r/test_generated.py:42: in test_fitsdiff_vla_with_empty_rows_and_fixed_width_column
+    diff = fits.FITSDiff(str(path), str(path))
+astropy/io/fits/diff.py:331: in __init__
+    super().__init__(a, b)
+astropy/io/fits/diff.py:87: in __init__
+    self._diff()
+astropy/io/fits/diff.py:369: in _diff
+    hdu_diff = HDUDiff.fromdiff(self, self.a[idx], self.b[idx])
+astropy/io/fits/diff.py:120: in fromdiff
+    return cls(a, b, **kwargs)
+astropy/io/fits/diff.py:570: in __init__
+    super().__init__(a, b)
+astropy/io/fits/diff.py:87: in __init__
+    self._diff()
+astropy/io/fits/diff.py:603: in _diff
+    self.diff_data = TableDataDiff.fromdiff(self, self.a.data, self.b.data)
+astropy/io/fits/diff.py:120: in fromdiff
+    return cls(a, b, **kwargs)
+astropy/io/fits/diff.py:1342: in __init__
+    super().__init__(a, b)
+astropy/io/fits/diff.py:87: in __init__
+    self._diff()
+astropy/io/fits/diff.py:1463: in _diff
+    diffs = np.where(arra != arrb)
+E   ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()
+_______________ test_fitsdiff_still_detects_real_vla_difference ________________
+/tmp/tmpnt3sz1_r/test_generated.py:54: in test_fitsdiff_still_detects_real_vla_difference
+    diff = fits.FITSDiff(str(path_a), str(path_b))
+astropy/io/fits/diff.py:331: in __init__
+    super().__init__(a, b)
+astropy/io/fits/diff.py:87: in __init__
+    self._diff()
+astropy/io/fits/diff.py:369: in _diff
+    hdu_diff = HDUDiff.fromdiff(self, self.a[idx], self.b[idx])
+astropy/io/fits/diff.py:120: in fromdiff
+    return cls(a, b, **kwargs)
+astropy/io/fits/diff.py:570: in __init__
+    super().__init__(a, b)
+astropy/io/fits/diff.py:87: in __init__
+    self._diff()
+astropy/io/fits/diff.py:603: in _diff
+    self.diff_data = TableDataDiff.fromdiff(self, self.a.data, self.b.data)
+astropy/io/fits/diff.py:120: in fromdiff
+    return cls(a, b, **kwargs)
+astropy/io/fits/diff.py:1342: in __init__
+    super().__init__(a, b)
+astropy/io/fits/diff.py:87: in __init__
+    self._diff()
+astropy/io/fits/diff.py:1463: in _diff
+    diffs = np.where(arra != arrb)
+E   ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()
+=============================== warnings summary ===============================
+test_generated.py::test_fitsdiff_vla_with_empty_rows_and_fixed_width_column
+  /testbed/astropy/io/fits/diff.py:1463: DeprecationWarning: The truth value of an empty array is ambiguous. Returning False, but in future this will result in an error. Use `array.size > 0` to check that an array is not empty.
+    diffs = np.where(arra != arrb)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+--------------- generated xml file: /tmp/tmpnt3sz1_r/report.xml ----------------
+=========================== short test summary info ============================
+FAILED ../tmp/tmpnt3sz1_r/test_generated.py::test_fitsdiff_vla_file_is_identical_to_itself
+FAILED ../tmp/tmpnt3sz1_r/test_generated.py::test_fitsdiff_independently_written_identical_vla_files
+FAILED ../tmp/tmpnt3sz1_r/test_generated.py::test_fitsdiff_vla_with_empty_rows_and_fixed_width_column
+FAILED ../tmp/tmpnt3sz1_r/test_generated.py::test_fitsdiff_still_detects_real_vla_difference
+4 failed, 1 warning in 0.95s
+VERDICT {"score": 0.0, "passed": 0, "cases": 4, "exit": 1}

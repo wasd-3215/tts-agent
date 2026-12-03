@@ -1,0 +1,26 @@
+FF..                                                                     [100%]
+=================================== FAILURES ===================================
+____________ test_reported_composite_units_preserve_division_order _____________
+/tmp/tmpywbbp4_x/test_generated.py:34: in test_reported_composite_units_preserve_division_order
+    assert table["SBCONT"].unit == 1e3 * u.J / (u.m * u.s * u.kpc**2)
+E   assert Unit("1000 J s / (kpc2 m)") == ((1000.0 * Unit("J")) / ((Unit("m") * Unit("s")) * (Unit("kpc") ** 2)))
+E    +  where Unit("1000 J s / (kpc2 m)") = <Column name='SBCONT' dtype='float64' unit='1000 J s / (kpc2 m)' description='Cont surface brightness' length=2>\n 70.992\n13.0512.unit
+E    +  and   Unit("J") = u.J
+E    +  and   Unit("m") = u.m
+E    +  and   Unit("s") = u.s
+E    +  and   Unit("kpc") = u.kpc
+____________ test_unscaled_division_chains_and_squared_denominators ____________
+/tmp/tmpywbbp4_x/test_generated.py:61: in test_unscaled_division_chains_and_squared_denominators
+    assert table["FLUX"].unit == u.J / (u.m * u.s * u.kpc**2)
+E   assert Unit("J s / (kpc2 m)") == (Unit("J") / ((Unit("m") * Unit("s")) * (Unit("kpc") ** 2)))
+E    +  where Unit("J s / (kpc2 m)") = <Column name='FLUX' dtype='float64' unit='J s / (kpc2 m)' description='Chained denominators' length=1>\n1.0.unit
+E    +  and   Unit("J") = u.J
+E    +  and   Unit("m") = u.m
+E    +  and   Unit("s") = u.s
+E    +  and   Unit("kpc") = u.kpc
+--------------- generated xml file: /tmp/tmpywbbp4_x/report.xml ----------------
+=========================== short test summary info ============================
+FAILED ../tmp/tmpywbbp4_x/test_generated.py::test_reported_composite_units_preserve_division_order
+FAILED ../tmp/tmpywbbp4_x/test_generated.py::test_unscaled_division_chains_and_squared_denominators
+2 failed, 2 passed in 0.62s
+VERDICT {"score": 0.5, "passed": 2, "cases": 4, "exit": 1}

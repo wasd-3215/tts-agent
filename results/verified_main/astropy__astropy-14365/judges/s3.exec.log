@@ -1,0 +1,27 @@
+....F...                                                                 [100%]
+=================================== FAILURES ===================================
+____________ test_qdp_lowercase_command_with_whitespace_and_comment ____________
+/tmp/tmp_cll1kfg/test_generated.py:28: in test_qdp_lowercase_command_with_whitespace_and_comment
+    table = Table.read(path, format="ascii.qdp", table_id=0)
+astropy/table/connect.py:62: in __call__
+    out = self.registry.read(cls, *args, **kwargs)
+astropy/io/registry/core.py:218: in read
+    data = reader(*args, **kwargs)
+astropy/io/ascii/connect.py:19: in io_read
+    return read(filename, **kwargs)
+astropy/io/ascii/ui.py:426: in read
+    dat = reader.read(table)
+astropy/io/ascii/qdp.py:634: in read
+    return _read_table_qdp(
+astropy/io/ascii/qdp.py:420: in _read_table_qdp
+    tables = _get_tables_from_qdp_file(
+astropy/io/ascii/qdp.py:302: in _get_tables_from_qdp_file
+    err_specs[command[1].lower()] = [int(c) for c in command[2:]]
+astropy/io/ascii/qdp.py:302: in <listcomp>
+    err_specs[command[1].lower()] = [int(c) for c in command[2:]]
+E   ValueError: invalid literal for int() with base 10: '!'
+--------------- generated xml file: /tmp/tmp_cll1kfg/report.xml ----------------
+=========================== short test summary info ============================
+FAILED ../tmp/tmp_cll1kfg/test_generated.py::test_qdp_lowercase_command_with_whitespace_and_comment
+1 failed, 7 passed in 0.63s
+VERDICT {"score": 0.875, "passed": 7, "cases": 8, "exit": 1}

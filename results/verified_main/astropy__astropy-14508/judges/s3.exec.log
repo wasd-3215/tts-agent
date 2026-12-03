@@ -1,0 +1,56 @@
+FFF.FFF                                                                  [100%]
+=================================== FAILURES ===================================
+______ test_hierarch_float_card_preserves_shortest_value_and_full_comment ______
+/tmp/tmphh619fhs/test_generated.py:23: in test_hierarch_float_card_preserves_shortest_value_and_full_comment
+    assert str(recreated).rstrip() == (
+E   AssertionError: assert 'HIERARCH ESO...ound actuator' == 'HIERARCH ESO...ator to avoid'
+E     - HIERARCH ESO IFM CL RADIUS = 0.009125 / [m] radius arround actuator to avoid
+E     ?                                     ^                              ---------
+E     + HIERARCH ESO IFM CL RADIUS = 0.009124999999999999 / [m] radius arround actuator
+E     ?                                     ^^^^^^^^^^^^^
+__ test_short_float_representations_are_not_unnecessarily_expanded[0.009125] ___
+/tmp/tmphh619fhs/test_generated.py:38: in test_short_float_representations_are_not_unnecessarily_expanded
+    assert str(value) in image
+E   AssertionError: assert '0.009125' in 'FLOAT   = 0.009124999999999999                                                  '
+E    +  where '0.009125' = str(0.009125)
+__ test_short_float_representations_are_not_unnecessarily_expanded[-0.009125] __
+/tmp/tmphh619fhs/test_generated.py:38: in test_short_float_representations_are_not_unnecessarily_expanded
+    assert str(value) in image
+E   AssertionError: assert '-0.009125' in 'FLOAT   = -0.00912499999999999                                                  '
+E    +  where '-0.009125' = str(-0.009125)
+_ test_short_float_representations_are_not_unnecessarily_expanded[1.2345678901234567] _
+/tmp/tmphh619fhs/test_generated.py:38: in test_short_float_representations_are_not_unnecessarily_expanded
+    assert str(value) in image
+E   AssertionError: assert '1.2345678901234567' in 'FLOAT   =    1.234567890123457                                                  '
+E    +  where '1.2345678901234567' = str(1.2345678901234567)
+______ test_float_requiring_long_representation_still_fits_and_roundtrips ______
+/tmp/tmphh619fhs/test_generated.py:50: in test_float_requiring_long_representation_still_fits_and_roundtrips
+    assert math.isclose(restored.value, value, rel_tol=1e-14)
+E   AssertionError: assert False
+E    +  where False = <built-in function isclose>(1.2345678901234e-123, 1.2345678901234567e-123, rel_tol=1e-14)
+E    +    where <built-in function isclose> = math.isclose
+E    +    and   1.2345678901234e-123 = ('LONGVAL', 1.2345678901234e-123, 'comment').value
+_______ test_short_float_allows_comment_to_fill_card_without_truncation ________
+/tmp/tmphh619fhs/test_generated.py:62: in test_short_float_allows_comment_to_fill_card_without_truncation
+    assert str(card) == prefix + comment
+E   AssertionError: assert 'BOUNDARY= 0....xxxxxxxxxxxx ' == 'BOUNDARY =  ...xxxxxxxxxxxxx'
+E     - BOUNDARY =             0.009125 / xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+E     ?         - ------------        ^
+E     + BOUNDARY= 0.009124999999999999 / xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 
+E     ?                  ^^^^^^^^^^^^^                                                 +
+=============================== warnings summary ===============================
+test_generated.py::test_hierarch_float_card_preserves_shortest_value_and_full_comment
+  /testbed/astropy/io/fits/card.py:1038: VerifyWarning: Card is too long, comment will be truncated.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+--------------- generated xml file: /tmp/tmphh619fhs/report.xml ----------------
+=========================== short test summary info ============================
+FAILED ../tmp/tmphh619fhs/test_generated.py::test_hierarch_float_card_preserves_shortest_value_and_full_comment
+FAILED ../tmp/tmphh619fhs/test_generated.py::test_short_float_representations_are_not_unnecessarily_expanded[0.009125]
+FAILED ../tmp/tmphh619fhs/test_generated.py::test_short_float_representations_are_not_unnecessarily_expanded[-0.009125]
+FAILED ../tmp/tmphh619fhs/test_generated.py::test_short_float_representations_are_not_unnecessarily_expanded[1.2345678901234567]
+FAILED ../tmp/tmphh619fhs/test_generated.py::test_float_requiring_long_representation_still_fits_and_roundtrips
+FAILED ../tmp/tmphh619fhs/test_generated.py::test_short_float_allows_comment_to_fill_card_without_truncation
+6 failed, 1 passed, 1 warning in 0.16s
+VERDICT {"score": 0.14285714285714285, "passed": 1, "cases": 7, "exit": 1}

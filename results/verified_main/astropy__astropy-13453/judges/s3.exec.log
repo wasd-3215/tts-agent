@@ -1,0 +1,27 @@
+FFF.                                                                     [100%]
+=================================== FAILURES ===================================
+_____________ test_html_write_applies_callable_format_to_every_row _____________
+/tmp/tmpk77okihl/test_generated.py:29: in test_html_write_applies_callable_format_to_every_row
+    assert _column_values(root, 0) == ["1.24e-24", "3.23e-15"]
+E   AssertionError: assert ['1.238752348...48748432e-15'] == ['1.24e-24', '3.23e-15']
+E     At index 0 diff: '1.23875234858e-24' != '1.24e-24'
+E     Use -v to get more diff
+__________ test_html_write_applies_format_strings_to_selected_columns __________
+/tmp/tmpk77okihl/test_generated.py:38: in test_html_write_applies_format_strings_to_selected_columns
+    assert _column_values(root, 0) == ["1.23", "2.00"]
+E   AssertionError: assert ['1.2345', '2.0'] == ['1.23', '2.00']
+E     At index 0 diff: '1.2345' != '1.23'
+E     Use -v to get more diff
+________ test_html_write_escapes_special_characters_in_formatted_values ________
+/tmp/tmpk77okihl/test_generated.py:48: in test_html_write_escapes_special_characters_in_formatted_values
+    assert _column_values(root, 0) == ["<alpha & co>", "<beta & co>"]
+E   AssertionError: assert ['alpha', 'beta'] == ['<alpha & co...'<beta & co>']
+E     At index 0 diff: 'alpha' != '<alpha & co>'
+E     Use -v to get more diff
+--------------- generated xml file: /tmp/tmpk77okihl/report.xml ----------------
+=========================== short test summary info ============================
+FAILED ../tmp/tmpk77okihl/test_generated.py::test_html_write_applies_callable_format_to_every_row
+FAILED ../tmp/tmpk77okihl/test_generated.py::test_html_write_applies_format_strings_to_selected_columns
+FAILED ../tmp/tmpk77okihl/test_generated.py::test_html_write_escapes_special_characters_in_formatted_values
+3 failed, 1 passed in 0.78s
+VERDICT {"score": 0.25, "passed": 1, "cases": 4, "exit": 1}

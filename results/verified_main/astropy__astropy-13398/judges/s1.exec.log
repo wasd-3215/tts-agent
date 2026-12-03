@@ -1,0 +1,191 @@
+FFFFFFF                                                                  [100%]
+=================================== FAILURES ===================================
+_____________ test_itrs_to_altaz_matches_local_horizon_directions ______________
+/tmp/tmp8lcnczbr/test_generated.py:31: in test_itrs_to_altaz_matches_local_horizon_directions
+    assert_quantity_allclose(observed.az, expected_az, atol=1e-10 * u.deg)
+astropy/tests/helper.py:463: in assert_quantity_allclose
+    np.testing.assert_allclose(*_unquantify_allclose_arguments(
+/opt/miniconda3/envs/testbed/lib/python3.9/contextlib.py:79: in inner
+    return func(*args, **kwds)
+E   AssertionError: 
+E   Not equal to tolerance rtol=1e-07, atol=1e-10
+E   
+E   Mismatched elements: 1 / 1 (100%)
+E   Max absolute difference: 328.4225985
+E   Max relative difference: inf
+E    x: array(328.422599)
+E    y: array(0.)
+______ test_itrs_to_observed_does_not_change_position_with_obstime[AltAz] ______
+/tmp/tmp8lcnczbr/test_generated.py:55: in test_itrs_to_observed_does_not_change_position_with_obstime
+    without_time = target.transform_to(frame_class(location=location))
+astropy/coordinates/baseframe.py:1202: in transform_to
+    return trans(self, new_frame)
+astropy/coordinates/transformations.py:1478: in __call__
+    curr_coord = t(curr_coord, curr_toframe)
+astropy/coordinates/transformations.py:1079: in __call__
+    return supcall(fromcoord, toframe)
+astropy/coordinates/builtin_frames/cirs_observed_transforms.py:40: in cirs_to_observed
+    astrom = erfa_astrom.get().apio(observed_frame)
+astropy/coordinates/erfa_astrom.py:114: in apio
+    sp = erfa.sp00(*get_jd12(frame_or_coord.obstime, 'tt'))
+astropy/coordinates/builtin_frames/utils.py:113: in get_jd12
+    if time.scale == scale:
+E   AttributeError: 'NoneType' object has no attribute 'scale'
+______ test_itrs_to_observed_does_not_change_position_with_obstime[HADec] ______
+/tmp/tmp8lcnczbr/test_generated.py:55: in test_itrs_to_observed_does_not_change_position_with_obstime
+    without_time = target.transform_to(frame_class(location=location))
+astropy/coordinates/baseframe.py:1202: in transform_to
+    return trans(self, new_frame)
+astropy/coordinates/transformations.py:1478: in __call__
+    curr_coord = t(curr_coord, curr_toframe)
+astropy/coordinates/transformations.py:1079: in __call__
+    return supcall(fromcoord, toframe)
+astropy/coordinates/builtin_frames/cirs_observed_transforms.py:40: in cirs_to_observed
+    astrom = erfa_astrom.get().apio(observed_frame)
+astropy/coordinates/erfa_astrom.py:114: in apio
+    sp = erfa.sp00(*get_jd12(frame_or_coord.obstime, 'tt'))
+astropy/coordinates/builtin_frames/utils.py:113: in get_jd12
+    if time.scale == scale:
+E   AttributeError: 'NoneType' object has no attribute 'scale'
+______ test_observed_itrs_round_trip_preserves_cartesian_position[AltAz] _______
+/tmp/tmp8lcnczbr/test_generated.py:84: in test_observed_itrs_round_trip_preserves_cartesian_position
+    assert_quantity_allclose(
+astropy/tests/helper.py:463: in assert_quantity_allclose
+    np.testing.assert_allclose(*_unquantify_allclose_arguments(
+/opt/miniconda3/envs/testbed/lib/python3.9/contextlib.py:79: in inner
+    return func(*args, **kwds)
+E   AssertionError: 
+E   Not equal to tolerance rtol=1e-07, atol=1e-05
+E   
+E   Mismatched elements: 3 / 3 (100%)
+E   Max absolute difference: 1.32144792e+11
+E   Max relative difference: 45341.74703328
+E    x: array([-7.088501e+10,  1.321477e+11, -4.080389e+10])
+E    y: array([-4137656.914401,  2914417.731837, -3885080.392034])
+______ test_observed_itrs_round_trip_preserves_cartesian_position[HADec] _______
+/tmp/tmp8lcnczbr/test_generated.py:84: in test_observed_itrs_round_trip_preserves_cartesian_position
+    assert_quantity_allclose(
+astropy/tests/helper.py:463: in assert_quantity_allclose
+    np.testing.assert_allclose(*_unquantify_allclose_arguments(
+/opt/miniconda3/envs/testbed/lib/python3.9/contextlib.py:79: in inner
+    return func(*args, **kwds)
+E   AssertionError: 
+E   Not equal to tolerance rtol=1e-07, atol=1e-05
+E   
+E   Mismatched elements: 3 / 3 (100%)
+E   Max absolute difference: 1.32144792e+11
+E   Max relative difference: 45341.74703328
+E    x: array([-7.088501e+10,  1.321477e+11, -4.080389e+10])
+E    y: array([-4137656.914401,  2914417.731837, -3885080.392034])
+_______ test_geodetic_vertical_transforms_to_zenith_including_pole[51.5] _______
+/tmp/tmp8lcnczbr/test_generated.py:111: in test_geodetic_vertical_transforms_to_zenith_including_pole
+    assert_quantity_allclose(observed.alt, 90 * u.deg, atol=1e-9 * u.deg)
+astropy/tests/helper.py:463: in assert_quantity_allclose
+    np.testing.assert_allclose(*_unquantify_allclose_arguments(
+/opt/miniconda3/envs/testbed/lib/python3.9/contextlib.py:79: in inner
+    return func(*args, **kwds)
+E   AssertionError: 
+E   Not equal to tolerance rtol=1e-07, atol=1e-09
+E   
+E   Mismatched elements: 1 / 1 (100%)
+E   Max absolute difference: 16.5924609
+E   Max relative difference: 0.18436068
+E    x: array(73.407539)
+E    y: array(90.)
+______ test_geodetic_vertical_transforms_to_zenith_including_pole[-90.0] _______
+/tmp/tmp8lcnczbr/test_generated.py:111: in test_geodetic_vertical_transforms_to_zenith_including_pole
+    assert_quantity_allclose(observed.alt, 90 * u.deg, atol=1e-9 * u.deg)
+astropy/tests/helper.py:463: in assert_quantity_allclose
+    np.testing.assert_allclose(*_unquantify_allclose_arguments(
+/opt/miniconda3/envs/testbed/lib/python3.9/contextlib.py:79: in inner
+    return func(*args, **kwds)
+E   AssertionError: 
+E   Not equal to tolerance rtol=1e-07, atol=1e-09
+E   
+E   Mismatched elements: 1 / 1 (100%)
+E   Max absolute difference: 17.13122064
+E   Max relative difference: 0.1903469
+E    x: array(72.868779)
+E    y: array(90.)
+=============================== warnings summary ===============================
+test_generated.py::test_itrs_to_altaz_matches_local_horizon_directions
+test_generated.py::test_itrs_to_observed_does_not_change_position_with_obstime[AltAz]
+test_generated.py::test_itrs_to_observed_does_not_change_position_with_obstime[HADec]
+test_generated.py::test_observed_itrs_round_trip_preserves_cartesian_position[AltAz]
+test_generated.py::test_observed_itrs_round_trip_preserves_cartesian_position[HADec]
+test_generated.py::test_geodetic_vertical_transforms_to_zenith_including_pole[51.5]
+test_generated.py::test_geodetic_vertical_transforms_to_zenith_including_pole[-90.0]
+  /testbed/astropy/utils/iers/iers.py:720: IERSWarning: failed to download https://datacenter.iers.org/data/9/finals2000A.all: <urlopen error [Errno -3] Temporary failure in name resolution>
+    warn(f'failed to download {url}: {err}', IERSWarning)
+
+test_generated.py::test_itrs_to_altaz_matches_local_horizon_directions
+test_generated.py::test_itrs_to_observed_does_not_change_position_with_obstime[AltAz]
+test_generated.py::test_itrs_to_observed_does_not_change_position_with_obstime[HADec]
+test_generated.py::test_observed_itrs_round_trip_preserves_cartesian_position[AltAz]
+test_generated.py::test_observed_itrs_round_trip_preserves_cartesian_position[HADec]
+test_generated.py::test_geodetic_vertical_transforms_to_zenith_including_pole[51.5]
+test_generated.py::test_geodetic_vertical_transforms_to_zenith_including_pole[-90.0]
+  /testbed/astropy/utils/iers/iers.py:720: IERSWarning: failed to download https://maia.usno.navy.mil/ser7/finals2000A.all: <urlopen error [Errno -3] Temporary failure in name resolution>
+    warn(f'failed to download {url}: {err}', IERSWarning)
+
+test_generated.py::test_itrs_to_altaz_matches_local_horizon_directions
+test_generated.py::test_itrs_to_observed_does_not_change_position_with_obstime[AltAz]
+test_generated.py::test_itrs_to_observed_does_not_change_position_with_obstime[HADec]
+test_generated.py::test_observed_itrs_round_trip_preserves_cartesian_position[AltAz]
+test_generated.py::test_observed_itrs_round_trip_preserves_cartesian_position[HADec]
+test_generated.py::test_geodetic_vertical_transforms_to_zenith_including_pole[51.5]
+test_generated.py::test_geodetic_vertical_transforms_to_zenith_including_pole[-90.0]
+  /testbed/astropy/utils/iers/iers.py:735: IERSWarning: unable to download valid IERS file, using local IERS-B
+    warn('unable to download valid IERS file, using local IERS-B',
+
+test_generated.py::test_itrs_to_altaz_matches_local_horizon_directions
+test_generated.py::test_itrs_to_observed_does_not_change_position_with_obstime[AltAz]
+test_generated.py::test_itrs_to_observed_does_not_change_position_with_obstime[HADec]
+test_generated.py::test_observed_itrs_round_trip_preserves_cartesian_position[AltAz]
+test_generated.py::test_observed_itrs_round_trip_preserves_cartesian_position[HADec]
+test_generated.py::test_geodetic_vertical_transforms_to_zenith_including_pole[51.5]
+test_generated.py::test_geodetic_vertical_transforms_to_zenith_including_pole[-90.0]
+  /testbed/astropy/coordinates/builtin_frames/utils.py:67: AstropyWarning: Tried to get polar motions for times after IERS data is valid. Defaulting to polar motion from the 50-yr mean for those. This may affect precision at the arcsec level. Please check your astropy.utils.iers.conf.iers_auto_url and point it to a newer version if necessary.
+    warnings.warn(wmsg.format('after'), AstropyWarning)
+
+test_generated.py::test_itrs_to_altaz_matches_local_horizon_directions
+  /testbed/astropy/utils/iers/iers.py:1074: IERSStaleWarning: leap-second file is expired.
+    warn('leap-second file is expired.', IERSStaleWarning)
+
+test_generated.py::test_itrs_to_altaz_matches_local_horizon_directions
+test_generated.py::test_itrs_to_observed_does_not_change_position_with_obstime[AltAz]
+test_generated.py::test_itrs_to_observed_does_not_change_position_with_obstime[HADec]
+test_generated.py::test_observed_itrs_round_trip_preserves_cartesian_position[AltAz]
+test_generated.py::test_observed_itrs_round_trip_preserves_cartesian_position[HADec]
+test_generated.py::test_geodetic_vertical_transforms_to_zenith_including_pole[51.5]
+test_generated.py::test_geodetic_vertical_transforms_to_zenith_including_pole[-90.0]
+  /testbed/astropy/coordinates/builtin_frames/utils.py:81: AstropyWarning: (some) times are outside of range covered by IERS table. Cannot convert with full accuracy. To allow conversion with degraded accuracy set astropy.utils.iers.conf.iers_degraded_accuracy to "warn" or "silent". For more information about setting this configuration parameter or controlling its value globally, see the Astropy configuration system documentation https://docs.astropy.org/en/stable/config/index.html. Assuming UT1-UTC=0 for coordinate transformations.
+    warnings.warn(msg.format(ierserr.args[0]), AstropyWarning)
+
+test_generated.py::test_observed_itrs_round_trip_preserves_cartesian_position[AltAz]
+test_generated.py::test_observed_itrs_round_trip_preserves_cartesian_position[HADec]
+  /opt/miniconda3/envs/testbed/lib/python3.9/site-packages/erfa/core.py:154: ErfaWarning: ERFA function "dtf2d" yielded 1 of "dubious year (Note 6)"
+    warnings.warn('ERFA function "{}" yielded {}'.format(func_name, wmsg),
+
+test_generated.py::test_observed_itrs_round_trip_preserves_cartesian_position[AltAz]
+test_generated.py::test_observed_itrs_round_trip_preserves_cartesian_position[HADec]
+  /opt/miniconda3/envs/testbed/lib/python3.9/site-packages/erfa/core.py:154: ErfaWarning: ERFA function "utctai" yielded 1 of "dubious year (Note 3)"
+    warnings.warn('ERFA function "{}" yielded {}'.format(func_name, wmsg),
+
+test_generated.py::test_observed_itrs_round_trip_preserves_cartesian_position[AltAz]
+test_generated.py::test_observed_itrs_round_trip_preserves_cartesian_position[HADec]
+  /opt/miniconda3/envs/testbed/lib/python3.9/site-packages/erfa/core.py:154: ErfaWarning: ERFA function "taiutc" yielded 1 of "dubious year (Note 4)"
+    warnings.warn('ERFA function "{}" yielded {}'.format(func_name, wmsg),
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+--------------- generated xml file: /tmp/tmp8lcnczbr/report.xml ----------------
+=========================== short test summary info ============================
+FAILED ../tmp/tmp8lcnczbr/test_generated.py::test_itrs_to_altaz_matches_local_horizon_directions
+FAILED ../tmp/tmp8lcnczbr/test_generated.py::test_itrs_to_observed_does_not_change_position_with_obstime[AltAz]
+FAILED ../tmp/tmp8lcnczbr/test_generated.py::test_itrs_to_observed_does_not_change_position_with_obstime[HADec]
+FAILED ../tmp/tmp8lcnczbr/test_generated.py::test_observed_itrs_round_trip_preserves_cartesian_position[AltAz]
+FAILED ../tmp/tmp8lcnczbr/test_generated.py::test_observed_itrs_round_trip_preserves_cartesian_position[HADec]
+FAILED ../tmp/tmp8lcnczbr/test_generated.py::test_geodetic_vertical_transforms_to_zenith_including_pole[51.5]
+FAILED ../tmp/tmp8lcnczbr/test_generated.py::test_geodetic_vertical_transforms_to_zenith_including_pole[-90.0]
+7 failed, 42 warnings in 1.68s
+VERDICT {"score": 0.0, "passed": 0, "cases": 7, "exit": 1}

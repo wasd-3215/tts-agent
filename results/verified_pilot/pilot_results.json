@@ -1,0 +1,3161 @@
+{
+  "curves": {
+    "1": {
+      "exec": 0.1,
+      "free": 0.1,
+      "rubric": 0.1,
+      "hybrid": 0.1,
+      "oracle": 0.1,
+      "random": 0.1
+    },
+    "2": {
+      "exec": 0.1,
+      "free": 0.1,
+      "rubric": 0.1,
+      "hybrid": 0.1,
+      "oracle": 0.1,
+      "random": 0.1
+    },
+    "4": {
+      "exec": 0.1,
+      "free": 0.1,
+      "rubric": 0.1,
+      "hybrid": 0.1,
+      "oracle": 0.1,
+      "random": 0.1
+    }
+  },
+  "token_usage": {
+    "generation": {
+      "input": 5153741,
+      "output": 489518
+    },
+    "exec": {
+      "input": 81545,
+      "output": 42455
+    },
+    "free": {
+      "input": 51900,
+      "output": 66
+    },
+    "rubric": {
+      "input": 69232,
+      "output": 2319
+    },
+    "hybrid_extra": {}
+  },
+  "model_calls": {
+    "generation": 1055,
+    "exec": 40,
+    "rubric": 17,
+    "free": 11
+  },
+  "candidates": {
+    "astropy__astropy-12907": [
+      {
+        "sample": 0,
+        "resolved": false,
+        "status": "evaluated",
+        "empty": true,
+        "stop": "submit",
+        "turns": 11,
+        "missing_bash_blocks": 3,
+        "input_tokens": 67700,
+        "output_tokens": 7946,
+        "scores": {
+          "exec": 1.0,
+          "free": 0.0,
+          "rubric": 0.0,
+          "hybrid": 0.5
+        }
+      },
+      {
+        "sample": 1,
+        "resolved": false,
+        "status": "evaluated",
+        "empty": true,
+        "stop": "max_turns",
+        "turns": 30,
+        "missing_bash_blocks": 2,
+        "input_tokens": 168448,
+        "output_tokens": 18381,
+        "scores": {
+          "exec": 0.8,
+          "free": 0.0,
+          "rubric": 0.0,
+          "hybrid": 0.4
+        }
+      },
+      {
+        "sample": 2,
+        "resolved": false,
+        "status": "evaluated",
+        "empty": true,
+        "stop": "max_turns",
+        "turns": 30,
+        "missing_bash_blocks": 4,
+        "input_tokens": 131589,
+        "output_tokens": 13770,
+        "scores": {
+          "exec": 0.4,
+          "free": 0.0,
+          "rubric": 0.0,
+          "hybrid": 0.2
+        }
+      },
+      {
+        "sample": 3,
+        "resolved": false,
+        "status": "evaluated",
+        "empty": true,
+        "stop": "submit",
+        "turns": 14,
+        "missing_bash_blocks": 2,
+        "input_tokens": 92326,
+        "output_tokens": 11957,
+        "scores": {
+          "exec": 0.4,
+          "free": 0.0,
+          "rubric": 0.0,
+          "hybrid": 0.2
+        }
+      }
+    ],
+    "astropy__astropy-13033": [
+      {
+        "sample": 0,
+        "resolved": false,
+        "status": "evaluated",
+        "empty": true,
+        "stop": "max_turns",
+        "turns": 30,
+        "missing_bash_blocks": 3,
+        "input_tokens": 178449,
+        "output_tokens": 16178,
+        "scores": {
+          "exec": 0.4,
+          "free": 0.0,
+          "rubric": 0.0,
+          "hybrid": 0.2
+        }
+      },
+      {
+        "sample": 1,
+        "resolved": false,
+        "status": "evaluated",
+        "empty": true,
+        "stop": "submit",
+        "turns": 24,
+        "missing_bash_blocks": 6,
+        "input_tokens": 118700,
+        "output_tokens": 11379,
+        "scores": {
+          "exec": 0.4,
+          "free": 0.0,
+          "rubric": 0.0,
+          "hybrid": 0.2
+        }
+      },
+      {
+        "sample": 2,
+        "resolved": false,
+        "status": "evaluated",
+        "empty": true,
+        "stop": "submit",
+        "turns": 20,
+        "missing_bash_blocks": 4,
+        "input_tokens": 92489,
+        "output_tokens": 9836,
+        "scores": {
+          "exec": 0.4,
+          "free": 0.0,
+          "rubric": 0.0,
+          "hybrid": 0.2
+        }
+      },
+      {
+        "sample": 3,
+        "resolved": false,
+        "status": "evaluated",
+        "empty": true,
+        "stop": "max_turns",
+        "turns": 30,
+        "missing_bash_blocks": 9,
+        "input_tokens": 122125,
+        "output_tokens": 10661,
+        "scores": {
+          "exec": 0.4,
+          "free": 0.0,
+          "rubric": 0.0,
+          "hybrid": 0.2
+        }
+      }
+    ],
+    "astropy__astropy-13236": [
+      {
+        "sample": 0,
+        "resolved": false,
+        "status": "candidate_syntax_error",
+        "empty": false,
+        "stop": "max_turns",
+        "turns": 30,
+        "missing_bash_blocks": 7,
+        "input_tokens": 105545,
+        "output_tokens": 13738,
+        "scores": {
+          "exec": 0.0,
+          "free": 0.2,
+          "rubric": 0.0,
+          "hybrid": 0.0
+        }
+      },
+      {
+        "sample": 1,
+        "resolved": false,
+        "status": "evaluated",
+        "empty": true,
+        "stop": "submit",
+        "turns": 20,
+        "missing_bash_blocks": 4,
+        "input_tokens": 103634,
+        "output_tokens": 9537,
+        "scores": {
+          "exec": 0.2,
+          "free": 0.0,
+          "rubric": 0.0,
+          "hybrid": 0.1
+        }
+      },
+      {
+        "sample": 2,
+        "resolved": false,
+        "status": "evaluated",
+        "empty": true,
+        "stop": "max_turns",
+        "turns": 30,
+        "missing_bash_blocks": 11,
+        "input_tokens": 80833,
+        "output_tokens": 8226,
+        "scores": {
+          "exec": 0.4,
+          "free": 0.0,
+          "rubric": 0.0,
+          "hybrid": 0.2
+        }
+      },
+      {
+        "sample": 3,
+        "resolved": false,
+        "status": "candidate_syntax_error",
+        "empty": false,
+        "stop": "max_turns",
+        "turns": 30,
+        "missing_bash_blocks": 5,
+        "input_tokens": 109056,
+        "output_tokens": 13446,
+        "scores": {
+          "exec": 0.0,
+          "free": 0.8,
+          "rubric": 0.75,
+          "hybrid": 0.375
+        }
+      }
+    ],
+    "astropy__astropy-13398": [
+      {
+        "sample": 0,
+        "resolved": false,
+        "status": "evaluated",
+        "empty": true,
+        "stop": "max_turns",
+        "turns": 30,
+        "missing_bash_blocks": 5,
+        "input_tokens": 134590,
+        "output_tokens": 9668,
+        "scores": {
+          "exec": 0.6,
+          "free": 0.0,
+          "rubric": 0.0,
+          "hybrid": 0.3
+        }
+      },
+      {
+        "sample": 1,
+        "resolved": false,
+        "status": "evaluated",
+        "empty": true,
+        "stop": "max_turns",
+        "turns": 30,
+        "missing_bash_blocks": 6,
+        "input_tokens": 140965,
+        "output_tokens": 5641,
+        "scores": {
+          "exec": 0.0,
+          "free": 0.0,
+          "rubric": 0.0,
+          "hybrid": 0.0
+        }
+      },
+      {
+        "sample": 2,
+        "resolved": false,
+        "status": "evaluated",
+        "empty": true,
+        "stop": "submit",
+        "turns": 11,
+        "missing_bash_blocks": 4,
+        "input_tokens": 53878,
+        "output_tokens": 4530,
+        "scores": {
+          "exec": 0.2,
+          "free": 0.0,
+          "rubric": 0.0,
+          "hybrid": 0.1
+        }
+      },
+      {
+        "sample": 3,
+        "resolved": false,
+        "status": "evaluated",
+        "empty": true,
+        "stop": "max_turns",
+        "turns": 30,
+        "missing_bash_blocks": 3,
+        "input_tokens": 155479,
+        "output_tokens": 6676,
+        "scores": {
+          "exec": 0.2,
+          "free": 0.0,
+          "rubric": 0.0,
+          "hybrid": 0.1
+        }
+      }
+    ],
+    "astropy__astropy-13453": [
+      {
+        "sample": 0,
+        "resolved": false,
+        "status": "evaluated",
+        "empty": true,
+        "stop": "max_turns",
+        "turns": 30,
+        "missing_bash_blocks": 6,
+        "input_tokens": 179622,
+        "output_tokens": 12269,
+        "scores": {
+          "exec": 0.2,
+          "free": 0.0,
+          "rubric": 0.0,
+          "hybrid": 0.1
+        }
+      },
+      {
+        "sample": 1,
+        "resolved": false,
+        "status": "evaluated",
+        "empty": true,
+        "stop": "token_budget",
+        "turns": 23,
+        "missing_bash_blocks": 3,
+        "input_tokens": 185190,
+        "output_tokens": 18048,
+        "scores": {
+          "exec": 0.0,
+          "free": 0.0,
+          "rubric": 0.0,
+          "hybrid": 0.0
+        }
+      },
+      {
+        "sample": 2,
+        "resolved": false,
+        "status": "evaluated",
+        "empty": true,
+        "stop": "token_budget",
+        "turns": 29,
+        "missing_bash_blocks": 4,
+        "input_tokens": 191926,
+        "output_tokens": 11952,
+        "scores": {
+          "exec": 0.0,
+          "free": 0.0,
+          "rubric": 0.0,
+          "hybrid": 0.0
+        }
+      },
+      {
+        "sample": 3,
+        "resolved": false,
+        "status": "evaluated",
+        "empty": true,
+        "stop": "submit",
+        "turns": 17,
+        "missing_bash_blocks": 2,
+        "input_tokens": 145120,
+        "output_tokens": 15728,
+        "scores": {
+          "exec": 0.2,
+          "free": 0.0,
+          "rubric": 0.0,
+          "hybrid": 0.1
+        }
+      }
+    ],
+    "astropy__astropy-13579": [
+      {
+        "sample": 0,
+        "resolved": false,
+        "status": "evaluated",
+        "empty": true,
+        "stop": "max_turns",
+        "turns": 30,
+        "missing_bash_blocks": 8,
+        "input_tokens": 171551,
+        "output_tokens": 15789,
+        "scores": {
+          "exec": 0.0,
+          "free": 0.0,
+          "rubric": 0.0,
+          "hybrid": 0.0
+        }
+      },
+      {
+        "sample": 1,
+        "resolved": false,
+        "status": "evaluated",
+        "empty": true,
+        "stop": "max_turns",
+        "turns": 30,
+        "missing_bash_blocks": 9,
+        "input_tokens": 179972,
+        "output_tokens": 16706,
+        "scores": {
+          "exec": 0.0,
+          "free": 0.0,
+          "rubric": 0.0,
+          "hybrid": 0.0
+        }
+      },
+      {
+        "sample": 2,
+        "resolved": false,
+        "status": "evaluated",
+        "empty": true,
+        "stop": "max_turns",
+        "turns": 30,
+        "missing_bash_blocks": 10,
+        "input_tokens": 155255,
+        "output_tokens": 12308,
+        "scores": {
+          "exec": 0.0,
+          "free": 0.0,
+          "rubric": 0.0,
+          "hybrid": 0.0
+        }
+      },
+      {
+        "sample": 3,
+        "resolved": false,
+        "status": "evaluated",
+        "empty": false,
+        "stop": "max_turns",
+        "turns": 30,
+        "missing_bash_blocks": 4,
+        "input_tokens": 178127,
+        "output_tokens": 15823,
+        "scores": {
+          "exec": 0.0,
+          "free": 0.0,
+          "rubric": 1.0,
+          "hybrid": 0.5
+        }
+      }
+    ],
+    "astropy__astropy-13977": [
+      {
+        "sample": 0,
+        "resolved": false,
+        "status": "candidate_syntax_error",
+        "empty": false,
+        "stop": "max_turns",
+        "turns": 30,
+        "missing_bash_blocks": 6,
+        "input_tokens": 156331,
+        "output_tokens": 19723,
+        "scores": {
+          "exec": 0.0,
+          "free": 0.8,
+          "rubric": 1.0,
+          "hybrid": 0.5
+        }
+      },
+      {
+        "sample": 1,
+        "resolved": false,
+        "status": "candidate_syntax_error",
+        "empty": false,
+        "stop": "max_turns",
+        "turns": 30,
+        "missing_bash_blocks": 8,
+        "input_tokens": 181973,
+        "output_tokens": 17861,
+        "scores": {
+          "exec": 0.0,
+          "free": 0.8,
+          "rubric": 1.0,
+          "hybrid": 0.5
+        }
+      },
+      {
+        "sample": 2,
+        "resolved": false,
+        "status": "evaluated",
+        "empty": true,
+        "stop": "dead_loop",
+        "turns": 18,
+        "missing_bash_blocks": 4,
+        "input_tokens": 93704,
+        "output_tokens": 12332,
+        "scores": {
+          "exec": 1.0,
+          "free": 0.0,
+          "rubric": 0.0,
+          "hybrid": 0.5
+        }
+      },
+      {
+        "sample": 3,
+        "resolved": false,
+        "status": "evaluated",
+        "empty": true,
+        "stop": "max_turns",
+        "turns": 30,
+        "missing_bash_blocks": 8,
+        "input_tokens": 99367,
+        "output_tokens": 7750,
+        "scores": {
+          "exec": 0.4,
+          "free": 0.0,
+          "rubric": 0.0,
+          "hybrid": 0.2
+        }
+      }
+    ],
+    "astropy__astropy-14096": [
+      {
+        "sample": 0,
+        "resolved": false,
+        "status": "evaluated",
+        "empty": true,
+        "stop": "max_turns",
+        "turns": 30,
+        "missing_bash_blocks": 8,
+        "input_tokens": 92274,
+        "output_tokens": 10708,
+        "scores": {
+          "exec": 0.4,
+          "free": 0.0,
+          "rubric": 0.0,
+          "hybrid": 0.2
+        }
+      },
+      {
+        "sample": 1,
+        "resolved": false,
+        "status": "evaluated",
+        "empty": false,
+        "stop": "token_budget",
+        "turns": 30,
+        "missing_bash_blocks": 3,
+        "input_tokens": 182734,
+        "output_tokens": 22226,
+        "scores": {
+          "exec": 0.4,
+          "free": 0.0,
+          "rubric": 0.0,
+          "hybrid": 0.2
+        }
+      },
+      {
+        "sample": 2,
+        "resolved": false,
+        "status": "evaluated",
+        "empty": true,
+        "stop": "max_turns",
+        "turns": 30,
+        "missing_bash_blocks": 7,
+        "input_tokens": 103420,
+        "output_tokens": 10721,
+        "scores": {
+          "exec": 0.4,
+          "free": 0.0,
+          "rubric": 0.0,
+          "hybrid": 0.2
+        }
+      },
+      {
+        "sample": 3,
+        "resolved": false,
+        "status": "evaluated",
+        "empty": true,
+        "stop": "submit",
+        "turns": 21,
+        "missing_bash_blocks": 6,
+        "input_tokens": 67835,
+        "output_tokens": 5852,
+        "scores": {
+          "exec": 0.2,
+          "free": 0.0,
+          "rubric": 0.0,
+          "hybrid": 0.1
+        }
+      }
+    ],
+    "astropy__astropy-14182": [
+      {
+        "sample": 0,
+        "resolved": false,
+        "status": "evaluated",
+        "empty": false,
+        "stop": "max_turns",
+        "turns": 30,
+        "missing_bash_blocks": 4,
+        "input_tokens": 140549,
+        "output_tokens": 15029,
+        "scores": {
+          "exec": 0.2,
+          "free": 0.6,
+          "rubric": 0.8,
+          "hybrid": 0.5
+        }
+      },
+      {
+        "sample": 1,
+        "resolved": false,
+        "status": "evaluated",
+        "empty": true,
+        "stop": "max_turns",
+        "turns": 30,
+        "missing_bash_blocks": 6,
+        "input_tokens": 118411,
+        "output_tokens": 12141,
+        "scores": {
+          "exec": 0.0,
+          "free": 0.0,
+          "rubric": 0.0,
+          "hybrid": 0.0
+        }
+      },
+      {
+        "sample": 2,
+        "resolved": false,
+        "status": "evaluated",
+        "empty": true,
+        "stop": "submit",
+        "turns": 13,
+        "missing_bash_blocks": 5,
+        "input_tokens": 70060,
+        "output_tokens": 9235,
+        "scores": {
+          "exec": 0.0,
+          "free": 0.0,
+          "rubric": 0.0,
+          "hybrid": 0.0
+        }
+      },
+      {
+        "sample": 3,
+        "resolved": false,
+        "status": "evaluated",
+        "empty": true,
+        "stop": "max_turns",
+        "turns": 30,
+        "missing_bash_blocks": 6,
+        "input_tokens": 94350,
+        "output_tokens": 8120,
+        "scores": {
+          "exec": 0.0,
+          "free": 0.0,
+          "rubric": 0.0,
+          "hybrid": 0.0
+        }
+      }
+    ],
+    "astropy__astropy-14309": [
+      {
+        "sample": 0,
+        "resolved": true,
+        "status": "evaluated",
+        "empty": false,
+        "stop": "max_turns",
+        "turns": 30,
+        "missing_bash_blocks": 7,
+        "input_tokens": 136974,
+        "output_tokens": 13955,
+        "scores": {
+          "exec": 1.0,
+          "free": 0.8,
+          "rubric": 1.0,
+          "hybrid": 1.0
+        }
+      },
+      {
+        "sample": 1,
+        "resolved": true,
+        "status": "evaluated",
+        "empty": false,
+        "stop": "max_turns",
+        "turns": 30,
+        "missing_bash_blocks": 7,
+        "input_tokens": 130885,
+        "output_tokens": 11345,
+        "scores": {
+          "exec": 1.0,
+          "free": 0.8,
+          "rubric": 1.0,
+          "hybrid": 1.0
+        }
+      },
+      {
+        "sample": 2,
+        "resolved": true,
+        "status": "evaluated",
+        "empty": false,
+        "stop": "submit",
+        "turns": 29,
+        "missing_bash_blocks": 9,
+        "input_tokens": 112293,
+        "output_tokens": 10554,
+        "scores": {
+          "exec": 1.0,
+          "free": 0.9,
+          "rubric": 1.0,
+          "hybrid": 1.0
+        }
+      },
+      {
+        "sample": 3,
+        "resolved": true,
+        "status": "evaluated",
+        "empty": false,
+        "stop": "submit",
+        "turns": 25,
+        "missing_bash_blocks": 4,
+        "input_tokens": 130012,
+        "output_tokens": 11773,
+        "scores": {
+          "exec": 1.0,
+          "free": 0.8,
+          "rubric": 1.0,
+          "hybrid": 1.0
+        }
+      }
+    ]
+  },
+  "selection": [
+    {
+      "task": "astropy__astropy-12907",
+      "n": 1,
+      "subset": [
+        0
+      ],
+      "oracle": false,
+      "random": 0,
+      "winner": {
+        "exec": 0,
+        "free": 0,
+        "rubric": 0,
+        "hybrid": 0
+      },
+      "correct": {
+        "exec": false,
+        "free": false,
+        "rubric": false,
+        "hybrid": false
+      }
+    },
+    {
+      "task": "astropy__astropy-12907",
+      "n": 1,
+      "subset": [
+        1
+      ],
+      "oracle": false,
+      "random": 0,
+      "winner": {
+        "exec": 1,
+        "free": 1,
+        "rubric": 1,
+        "hybrid": 1
+      },
+      "correct": {
+        "exec": false,
+        "free": false,
+        "rubric": false,
+        "hybrid": false
+      }
+    },
+    {
+      "task": "astropy__astropy-12907",
+      "n": 1,
+      "subset": [
+        2
+      ],
+      "oracle": false,
+      "random": 0,
+      "winner": {
+        "exec": 2,
+        "free": 2,
+        "rubric": 2,
+        "hybrid": 2
+      },
+      "correct": {
+        "exec": false,
+        "free": false,
+        "rubric": false,
+        "hybrid": false
+      }
+    },
+    {
+      "task": "astropy__astropy-12907",
+      "n": 1,
+      "subset": [
+        3
+      ],
+      "oracle": false,
+      "random": 0,
+      "winner": {
+        "exec": 3,
+        "free": 3,
+        "rubric": 3,
+        "hybrid": 3
+      },
+      "correct": {
+        "exec": false,
+        "free": false,
+        "rubric": false,
+        "hybrid": false
+      }
+    },
+    {
+      "task": "astropy__astropy-12907",
+      "n": 2,
+      "subset": [
+        0,
+        1
+      ],
+      "oracle": false,
+      "random": 0,
+      "winner": {
+        "exec": 0,
+        "free": 0,
+        "rubric": 0,
+        "hybrid": 0
+      },
+      "correct": {
+        "exec": false,
+        "free": false,
+        "rubric": false,
+        "hybrid": false
+      }
+    },
+    {
+      "task": "astropy__astropy-12907",
+      "n": 2,
+      "subset": [
+        0,
+        2
+      ],
+      "oracle": false,
+      "random": 0,
+      "winner": {
+        "exec": 0,
+        "free": 0,
+        "rubric": 0,
+        "hybrid": 0
+      },
+      "correct": {
+        "exec": false,
+        "free": false,
+        "rubric": false,
+        "hybrid": false
+      }
+    },
+    {
+      "task": "astropy__astropy-12907",
+      "n": 2,
+      "subset": [
+        0,
+        3
+      ],
+      "oracle": false,
+      "random": 0,
+      "winner": {
+        "exec": 0,
+        "free": 0,
+        "rubric": 0,
+        "hybrid": 0
+      },
+      "correct": {
+        "exec": false,
+        "free": false,
+        "rubric": false,
+        "hybrid": false
+      }
+    },
+    {
+      "task": "astropy__astropy-12907",
+      "n": 2,
+      "subset": [
+        1,
+        2
+      ],
+      "oracle": false,
+      "random": 0,
+      "winner": {
+        "exec": 1,
+        "free": 1,
+        "rubric": 1,
+        "hybrid": 1
+      },
+      "correct": {
+        "exec": false,
+        "free": false,
+        "rubric": false,
+        "hybrid": false
+      }
+    },
+    {
+      "task": "astropy__astropy-12907",
+      "n": 2,
+      "subset": [
+        1,
+        3
+      ],
+      "oracle": false,
+      "random": 0,
+      "winner": {
+        "exec": 1,
+        "free": 1,
+        "rubric": 1,
+        "hybrid": 1
+      },
+      "correct": {
+        "exec": false,
+        "free": false,
+        "rubric": false,
+        "hybrid": false
+      }
+    },
+    {
+      "task": "astropy__astropy-12907",
+      "n": 2,
+      "subset": [
+        2,
+        3
+      ],
+      "oracle": false,
+      "random": 0,
+      "winner": {
+        "exec": 2,
+        "free": 2,
+        "rubric": 2,
+        "hybrid": 2
+      },
+      "correct": {
+        "exec": false,
+        "free": false,
+        "rubric": false,
+        "hybrid": false
+      }
+    },
+    {
+      "task": "astropy__astropy-12907",
+      "n": 4,
+      "subset": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "oracle": false,
+      "random": 0,
+      "winner": {
+        "exec": 0,
+        "free": 0,
+        "rubric": 0,
+        "hybrid": 0
+      },
+      "correct": {
+        "exec": false,
+        "free": false,
+        "rubric": false,
+        "hybrid": false
+      }
+    },
+    {
+      "task": "astropy__astropy-13033",
+      "n": 1,
+      "subset": [
+        0
+      ],
+      "oracle": false,
+      "random": 0,
+      "winner": {
+        "exec": 0,
+        "free": 0,
+        "rubric": 0,
+        "hybrid": 0
+      },
+      "correct": {
+        "exec": false,
+        "free": false,
+        "rubric": false,
+        "hybrid": false
+      }
+    },
+    {
+      "task": "astropy__astropy-13033",
+      "n": 1,
+      "subset": [
+        1
+      ],
+      "oracle": false,
+      "random": 0,
+      "winner": {
+        "exec": 1,
+        "free": 1,
+        "rubric": 1,
+        "hybrid": 1
+      },
+      "correct": {
+        "exec": false,
+        "free": false,
+        "rubric": false,
+        "hybrid": false
+      }
+    },
+    {
+      "task": "astropy__astropy-13033",
+      "n": 1,
+      "subset": [
+        2
+      ],
+      "oracle": false,
+      "random": 0,
+      "winner": {
+        "exec": 2,
+        "free": 2,
+        "rubric": 2,
+        "hybrid": 2
+      },
+      "correct": {
+        "exec": false,
+        "free": false,
+        "rubric": false,
+        "hybrid": false
+      }
+    },
+    {
+      "task": "astropy__astropy-13033",
+      "n": 1,
+      "subset": [
+        3
+      ],
+      "oracle": false,
+      "random": 0,
+      "winner": {
+        "exec": 3,
+        "free": 3,
+        "rubric": 3,
+        "hybrid": 3
+      },
+      "correct": {
+        "exec": false,
+        "free": false,
+        "rubric": false,
+        "hybrid": false
+      }
+    },
+    {
+      "task": "astropy__astropy-13033",
+      "n": 2,
+      "subset": [
+        0,
+        1
+      ],
+      "oracle": false,
+      "random": 0,
+      "winner": {
+        "exec": 0,
+        "free": 0,
+        "rubric": 0,
+        "hybrid": 0
+      },
+      "correct": {
+        "exec": false,
+        "free": false,
+        "rubric": false,
+        "hybrid": false
+      }
+    },
+    {
+      "task": "astropy__astropy-13033",
+      "n": 2,
+      "subset": [
+        0,
+        2
+      ],
+      "oracle": false,
+      "random": 0,
+      "winner": {
+        "exec": 0,
+        "free": 0,
+        "rubric": 0,
+        "hybrid": 0
+      },
+      "correct": {
+        "exec": false,
+        "free": false,
+        "rubric": false,
+        "hybrid": false
+      }
+    },
+    {
+      "task": "astropy__astropy-13033",
+      "n": 2,
+      "subset": [
+        0,
+        3
+      ],
+      "oracle": false,
+      "random": 0,
+      "winner": {
+        "exec": 0,
+        "free": 0,
+        "rubric": 0,
+        "hybrid": 0
+      },
+      "correct": {
+        "exec": false,
+        "free": false,
+        "rubric": false,
+        "hybrid": false
+      }
+    },
+    {
+      "task": "astropy__astropy-13033",
+      "n": 2,
+      "subset": [
+        1,
+        2
+      ],
+      "oracle": false,
+      "random": 0,
+      "winner": {
+        "exec": 1,
+        "free": 1,
+        "rubric": 1,
+        "hybrid": 1
+      },
+      "correct": {
+        "exec": false,
+        "free": false,
+        "rubric": false,
+        "hybrid": false
+      }
+    },
+    {
+      "task": "astropy__astropy-13033",
+      "n": 2,
+      "subset": [
+        1,
+        3
+      ],
+      "oracle": false,
+      "random": 0,
+      "winner": {
+        "exec": 1,
+        "free": 1,
+        "rubric": 1,
+        "hybrid": 1
+      },
+      "correct": {
+        "exec": false,
+        "free": false,
+        "rubric": false,
+        "hybrid": false
+      }
+    },
+    {
+      "task": "astropy__astropy-13033",
+      "n": 2,
+      "subset": [
+        2,
+        3
+      ],
+      "oracle": false,
+      "random": 0,
+      "winner": {
+        "exec": 2,
+        "free": 2,
+        "rubric": 2,
+        "hybrid": 2
+      },
+      "correct": {
+        "exec": false,
+        "free": false,
+        "rubric": false,
+        "hybrid": false
+      }
+    },
+    {
+      "task": "astropy__astropy-13033",
+      "n": 4,
+      "subset": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "oracle": false,
+      "random": 0,
+      "winner": {
+        "exec": 0,
+        "free": 0,
+        "rubric": 0,
+        "hybrid": 0
+      },
+      "correct": {
+        "exec": false,
+        "free": false,
+        "rubric": false,
+        "hybrid": false
+      }
+    },
+    {
+      "task": "astropy__astropy-13236",
+      "n": 1,
+      "subset": [
+        0
+      ],
+      "oracle": false,
+      "random": 0,
+      "winner": {
+        "exec": 0,
+        "free": 0,
+        "rubric": 0,
+        "hybrid": 0
+      },
+      "correct": {
+        "exec": false,
+        "free": false,
+        "rubric": false,
+        "hybrid": false
+      }
+    },
+    {
+      "task": "astropy__astropy-13236",
+      "n": 1,
+      "subset": [
+        1
+      ],
+      "oracle": false,
+      "random": 0,
+      "winner": {
+        "exec": 1,
+        "free": 1,
+        "rubric": 1,
+        "hybrid": 1
+      },
+      "correct": {
+        "exec": false,
+        "free": false,
+        "rubric": false,
+        "hybrid": false
+      }
+    },
+    {
+      "task": "astropy__astropy-13236",
+      "n": 1,
+      "subset": [
+        2
+      ],
+      "oracle": false,
+      "random": 0,
+      "winner": {
+        "exec": 2,
+        "free": 2,
+        "rubric": 2,
+        "hybrid": 2
+      },
+      "correct": {
+        "exec": false,
+        "free": false,
+        "rubric": false,
+        "hybrid": false
+      }
+    },
+    {
+      "task": "astropy__astropy-13236",
+      "n": 1,
+      "subset": [
+        3
+      ],
+      "oracle": false,
+      "random": 0,
+      "winner": {
+        "exec": 3,
+        "free": 3,
+        "rubric": 3,
+        "hybrid": 3
+      },
+      "correct": {
+        "exec": false,
+        "free": false,
+        "rubric": false,
+        "hybrid": false
+      }
+    },
+    {
+      "task": "astropy__astropy-13236",
+      "n": 2,
+      "subset": [
+        0,
+        1
+      ],
+      "oracle": false,
+      "random": 0,
+      "winner": {
+        "exec": 1,
+        "free": 0,
+        "rubric": 0,
+        "hybrid": 1
+      },
+      "correct": {
+        "exec": false,
+        "free": false,
+        "rubric": false,
+        "hybrid": false
+      }
+    },
+    {
+      "task": "astropy__astropy-13236",
+      "n": 2,
+      "subset": [
+        0,
+        2
+      ],
+      "oracle": false,
+      "random": 0,
+      "winner": {
+        "exec": 2,
+        "free": 0,
+        "rubric": 0,
+        "hybrid": 2
+      },
+      "correct": {
+        "exec": false,
+        "free": false,
+        "rubric": false,
+        "hybrid": false
+      }
+    },
+    {
+      "task": "astropy__astropy-13236",
+      "n": 2,
+      "subset": [
+        0,
+        3
+      ],
+      "oracle": false,
+      "random": 0,
+      "winner": {
+        "exec": 0,
+        "free": 3,
+        "rubric": 3,
+        "hybrid": 3
+      },
+      "correct": {
+        "exec": false,
+        "free": false,
+        "rubric": false,
+        "hybrid": false
+      }
+    },
+    {
+      "task": "astropy__astropy-13236",
+      "n": 2,
+      "subset": [
+        1,
+        2
+      ],
+      "oracle": false,
+      "random": 0,
+      "winner": {
+        "exec": 2,
+        "free": 1,
+        "rubric": 1,
+        "hybrid": 2
+      },
+      "correct": {
+        "exec": false,
+        "free": false,
+        "rubric": false,
+        "hybrid": false
+      }
+    },
+    {
+      "task": "astropy__astropy-13236",
+      "n": 2,
+      "subset": [
+        1,
+        3
+      ],
+      "oracle": false,
+      "random": 0,
+      "winner": {
+        "exec": 1,
+        "free": 3,
+        "rubric": 3,
+        "hybrid": 3
+      },
+      "correct": {
+        "exec": false,
+        "free": false,
+        "rubric": false,
+        "hybrid": false
+      }
+    },
+    {
+      "task": "astropy__astropy-13236",
+      "n": 2,
+      "subset": [
+        2,
+        3
+      ],
+      "oracle": false,
+      "random": 0,
+      "winner": {
+        "exec": 2,
+        "free": 3,
+        "rubric": 3,
+        "hybrid": 3
+      },
+      "correct": {
+        "exec": false,
+        "free": false,
+        "rubric": false,
+        "hybrid": false
+      }
+    },
+    {
+      "task": "astropy__astropy-13236",
+      "n": 4,
+      "subset": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "oracle": false,
+      "random": 0,
+      "winner": {
+        "exec": 2,
+        "free": 3,
+        "rubric": 3,
+        "hybrid": 3
+      },
+      "correct": {
+        "exec": false,
+        "free": false,
+        "rubric": false,
+        "hybrid": false
+      }
+    },
+    {
+      "task": "astropy__astropy-13398",
+      "n": 1,
+      "subset": [
+        0
+      ],
+      "oracle": false,
+      "random": 0,
+      "winner": {
+        "exec": 0,
+        "free": 0,
+        "rubric": 0,
+        "hybrid": 0
+      },
+      "correct": {
+        "exec": false,
+        "free": false,
+        "rubric": false,
+        "hybrid": false
+      }
+    },
+    {
+      "task": "astropy__astropy-13398",
+      "n": 1,
+      "subset": [
+        1
+      ],
+      "oracle": false,
+      "random": 0,
+      "winner": {
+        "exec": 1,
+        "free": 1,
+        "rubric": 1,
+        "hybrid": 1
+      },
+      "correct": {
+        "exec": false,
+        "free": false,
+        "rubric": false,
+        "hybrid": false
+      }
+    },
+    {
+      "task": "astropy__astropy-13398",
+      "n": 1,
+      "subset": [
+        2
+      ],
+      "oracle": false,
+      "random": 0,
+      "winner": {
+        "exec": 2,
+        "free": 2,
+        "rubric": 2,
+        "hybrid": 2
+      },
+      "correct": {
+        "exec": false,
+        "free": false,
+        "rubric": false,
+        "hybrid": false
+      }
+    },
+    {
+      "task": "astropy__astropy-13398",
+      "n": 1,
+      "subset": [
+        3
+      ],
+      "oracle": false,
+      "random": 0,
+      "winner": {
+        "exec": 3,
+        "free": 3,
+        "rubric": 3,
+        "hybrid": 3
+      },
+      "correct": {
+        "exec": false,
+        "free": false,
+        "rubric": false,
+        "hybrid": false
+      }
+    },
+    {
+      "task": "astropy__astropy-13398",
+      "n": 2,
+      "subset": [
+        0,
+        1
+      ],
+      "oracle": false,
+      "random": 0,
+      "winner": {
+        "exec": 0,
+        "free": 0,
+        "rubric": 0,
+        "hybrid": 0
+      },
+      "correct": {
+        "exec": false,
+        "free": false,
+        "rubric": false,
+        "hybrid": false
+      }
+    },
+    {
+      "task": "astropy__astropy-13398",
+      "n": 2,
+      "subset": [
+        0,
+        2
+      ],
+      "oracle": false,
+      "random": 0,
+      "winner": {
+        "exec": 0,
+        "free": 0,
+        "rubric": 0,
+        "hybrid": 0
+      },
+      "correct": {
+        "exec": false,
+        "free": false,
+        "rubric": false,
+        "hybrid": false
+      }
+    },
+    {
+      "task": "astropy__astropy-13398",
+      "n": 2,
+      "subset": [
+        0,
+        3
+      ],
+      "oracle": false,
+      "random": 0,
+      "winner": {
+        "exec": 0,
+        "free": 0,
+        "rubric": 0,
+        "hybrid": 0
+      },
+      "correct": {
+        "exec": false,
+        "free": false,
+        "rubric": false,
+        "hybrid": false
+      }
+    },
+    {
+      "task": "astropy__astropy-13398",
+      "n": 2,
+      "subset": [
+        1,
+        2
+      ],
+      "oracle": false,
+      "random": 0,
+      "winner": {
+        "exec": 2,
+        "free": 1,
+        "rubric": 1,
+        "hybrid": 2
+      },
+      "correct": {
+        "exec": false,
+        "free": false,
+        "rubric": false,
+        "hybrid": false
+      }
+    },
+    {
+      "task": "astropy__astropy-13398",
+      "n": 2,
+      "subset": [
+        1,
+        3
+      ],
+      "oracle": false,
+      "random": 0,
+      "winner": {
+        "exec": 3,
+        "free": 1,
+        "rubric": 1,
+        "hybrid": 3
+      },
+      "correct": {
+        "exec": false,
+        "free": false,
+        "rubric": false,
+        "hybrid": false
+      }
+    },
+    {
+      "task": "astropy__astropy-13398",
+      "n": 2,
+      "subset": [
+        2,
+        3
+      ],
+      "oracle": false,
+      "random": 0,
+      "winner": {
+        "exec": 2,
+        "free": 2,
+        "rubric": 2,
+        "hybrid": 2
+      },
+      "correct": {
+        "exec": false,
+        "free": false,
+        "rubric": false,
+        "hybrid": false
+      }
+    },
+    {
+      "task": "astropy__astropy-13398",
+      "n": 4,
+      "subset": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "oracle": false,
+      "random": 0,
+      "winner": {
+        "exec": 0,
+        "free": 0,
+        "rubric": 0,
+        "hybrid": 0
+      },
+      "correct": {
+        "exec": false,
+        "free": false,
+        "rubric": false,
+        "hybrid": false
+      }
+    },
+    {
+      "task": "astropy__astropy-13453",
+      "n": 1,
+      "subset": [
+        0
+      ],
+      "oracle": false,
+      "random": 0,
+      "winner": {
+        "exec": 0,
+        "free": 0,
+        "rubric": 0,
+        "hybrid": 0
+      },
+      "correct": {
+        "exec": false,
+        "free": false,
+        "rubric": false,
+        "hybrid": false
+      }
+    },
+    {
+      "task": "astropy__astropy-13453",
+      "n": 1,
+      "subset": [
+        1
+      ],
+      "oracle": false,
+      "random": 0,
+      "winner": {
+        "exec": 1,
+        "free": 1,
+        "rubric": 1,
+        "hybrid": 1
+      },
+      "correct": {
+        "exec": false,
+        "free": false,
+        "rubric": false,
+        "hybrid": false
+      }
+    },
+    {
+      "task": "astropy__astropy-13453",
+      "n": 1,
+      "subset": [
+        2
+      ],
+      "oracle": false,
+      "random": 0,
+      "winner": {
+        "exec": 2,
+        "free": 2,
+        "rubric": 2,
+        "hybrid": 2
+      },
+      "correct": {
+        "exec": false,
+        "free": false,
+        "rubric": false,
+        "hybrid": false
+      }
+    },
+    {
+      "task": "astropy__astropy-13453",
+      "n": 1,
+      "subset": [
+        3
+      ],
+      "oracle": false,
+      "random": 0,
+      "winner": {
+        "exec": 3,
+        "free": 3,
+        "rubric": 3,
+        "hybrid": 3
+      },
+      "correct": {
+        "exec": false,
+        "free": false,
+        "rubric": false,
+        "hybrid": false
+      }
+    },
+    {
+      "task": "astropy__astropy-13453",
+      "n": 2,
+      "subset": [
+        0,
+        1
+      ],
+      "oracle": false,
+      "random": 0,
+      "winner": {
+        "exec": 0,
+        "free": 0,
+        "rubric": 0,
+        "hybrid": 0
+      },
+      "correct": {
+        "exec": false,
+        "free": false,
+        "rubric": false,
+        "hybrid": false
+      }
+    },
+    {
+      "task": "astropy__astropy-13453",
+      "n": 2,
+      "subset": [
+        0,
+        2
+      ],
+      "oracle": false,
+      "random": 0,
+      "winner": {
+        "exec": 0,
+        "free": 0,
+        "rubric": 0,
+        "hybrid": 0
+      },
+      "correct": {
+        "exec": false,
+        "free": false,
+        "rubric": false,
+        "hybrid": false
+      }
+    },
+    {
+      "task": "astropy__astropy-13453",
+      "n": 2,
+      "subset": [
+        0,
+        3
+      ],
+      "oracle": false,
+      "random": 0,
+      "winner": {
+        "exec": 0,
+        "free": 0,
+        "rubric": 0,
+        "hybrid": 0
+      },
+      "correct": {
+        "exec": false,
+        "free": false,
+        "rubric": false,
+        "hybrid": false
+      }
+    },
+    {
+      "task": "astropy__astropy-13453",
+      "n": 2,
+      "subset": [
+        1,
+        2
+      ],
+      "oracle": false,
+      "random": 0,
+      "winner": {
+        "exec": 1,
+        "free": 1,
+        "rubric": 1,
+        "hybrid": 1
+      },
+      "correct": {
+        "exec": false,
+        "free": false,
+        "rubric": false,
+        "hybrid": false
+      }
+    },
+    {
+      "task": "astropy__astropy-13453",
+      "n": 2,
+      "subset": [
+        1,
+        3
+      ],
+      "oracle": false,
+      "random": 0,
+      "winner": {
+        "exec": 3,
+        "free": 1,
+        "rubric": 1,
+        "hybrid": 3
+      },
+      "correct": {
+        "exec": false,
+        "free": false,
+        "rubric": false,
+        "hybrid": false
+      }
+    },
+    {
+      "task": "astropy__astropy-13453",
+      "n": 2,
+      "subset": [
+        2,
+        3
+      ],
+      "oracle": false,
+      "random": 0,
+      "winner": {
+        "exec": 3,
+        "free": 2,
+        "rubric": 2,
+        "hybrid": 3
+      },
+      "correct": {
+        "exec": false,
+        "free": false,
+        "rubric": false,
+        "hybrid": false
+      }
+    },
+    {
+      "task": "astropy__astropy-13453",
+      "n": 4,
+      "subset": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "oracle": false,
+      "random": 0,
+      "winner": {
+        "exec": 0,
+        "free": 0,
+        "rubric": 0,
+        "hybrid": 0
+      },
+      "correct": {
+        "exec": false,
+        "free": false,
+        "rubric": false,
+        "hybrid": false
+      }
+    },
+    {
+      "task": "astropy__astropy-13579",
+      "n": 1,
+      "subset": [
+        0
+      ],
+      "oracle": false,
+      "random": 0,
+      "winner": {
+        "exec": 0,
+        "free": 0,
+        "rubric": 0,
+        "hybrid": 0
+      },
+      "correct": {
+        "exec": false,
+        "free": false,
+        "rubric": false,
+        "hybrid": false
+      }
+    },
+    {
+      "task": "astropy__astropy-13579",
+      "n": 1,
+      "subset": [
+        1
+      ],
+      "oracle": false,
+      "random": 0,
+      "winner": {
+        "exec": 1,
+        "free": 1,
+        "rubric": 1,
+        "hybrid": 1
+      },
+      "correct": {
+        "exec": false,
+        "free": false,
+        "rubric": false,
+        "hybrid": false
+      }
+    },
+    {
+      "task": "astropy__astropy-13579",
+      "n": 1,
+      "subset": [
+        2
+      ],
+      "oracle": false,
+      "random": 0,
+      "winner": {
+        "exec": 2,
+        "free": 2,
+        "rubric": 2,
+        "hybrid": 2
+      },
+      "correct": {
+        "exec": false,
+        "free": false,
+        "rubric": false,
+        "hybrid": false
+      }
+    },
+    {
+      "task": "astropy__astropy-13579",
+      "n": 1,
+      "subset": [
+        3
+      ],
+      "oracle": false,
+      "random": 0,
+      "winner": {
+        "exec": 3,
+        "free": 3,
+        "rubric": 3,
+        "hybrid": 3
+      },
+      "correct": {
+        "exec": false,
+        "free": false,
+        "rubric": false,
+        "hybrid": false
+      }
+    },
+    {
+      "task": "astropy__astropy-13579",
+      "n": 2,
+      "subset": [
+        0,
+        1
+      ],
+      "oracle": false,
+      "random": 0,
+      "winner": {
+        "exec": 0,
+        "free": 0,
+        "rubric": 0,
+        "hybrid": 0
+      },
+      "correct": {
+        "exec": false,
+        "free": false,
+        "rubric": false,
+        "hybrid": false
+      }
+    },
+    {
+      "task": "astropy__astropy-13579",
+      "n": 2,
+      "subset": [
+        0,
+        2
+      ],
+      "oracle": false,
+      "random": 0,
+      "winner": {
+        "exec": 0,
+        "free": 0,
+        "rubric": 0,
+        "hybrid": 0
+      },
+      "correct": {
+        "exec": false,
+        "free": false,
+        "rubric": false,
+        "hybrid": false
+      }
+    },
+    {
+      "task": "astropy__astropy-13579",
+      "n": 2,
+      "subset": [
+        0,
+        3
+      ],
+      "oracle": false,
+      "random": 0,
+      "winner": {
+        "exec": 0,
+        "free": 0,
+        "rubric": 3,
+        "hybrid": 3
+      },
+      "correct": {
+        "exec": false,
+        "free": false,
+        "rubric": false,
+        "hybrid": false
+      }
+    },
+    {
+      "task": "astropy__astropy-13579",
+      "n": 2,
+      "subset": [
+        1,
+        2
+      ],
+      "oracle": false,
+      "random": 0,
+      "winner": {
+        "exec": 1,
+        "free": 1,
+        "rubric": 1,
+        "hybrid": 1
+      },
+      "correct": {
+        "exec": false,
+        "free": false,
+        "rubric": false,
+        "hybrid": false
+      }
+    },
+    {
+      "task": "astropy__astropy-13579",
+      "n": 2,
+      "subset": [
+        1,
+        3
+      ],
+      "oracle": false,
+      "random": 0,
+      "winner": {
+        "exec": 1,
+        "free": 1,
+        "rubric": 3,
+        "hybrid": 3
+      },
+      "correct": {
+        "exec": false,
+        "free": false,
+        "rubric": false,
+        "hybrid": false
+      }
+    },
+    {
+      "task": "astropy__astropy-13579",
+      "n": 2,
+      "subset": [
+        2,
+        3
+      ],
+      "oracle": false,
+      "random": 0,
+      "winner": {
+        "exec": 2,
+        "free": 2,
+        "rubric": 3,
+        "hybrid": 3
+      },
+      "correct": {
+        "exec": false,
+        "free": false,
+        "rubric": false,
+        "hybrid": false
+      }
+    },
+    {
+      "task": "astropy__astropy-13579",
+      "n": 4,
+      "subset": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "oracle": false,
+      "random": 0,
+      "winner": {
+        "exec": 0,
+        "free": 0,
+        "rubric": 3,
+        "hybrid": 3
+      },
+      "correct": {
+        "exec": false,
+        "free": false,
+        "rubric": false,
+        "hybrid": false
+      }
+    },
+    {
+      "task": "astropy__astropy-13977",
+      "n": 1,
+      "subset": [
+        0
+      ],
+      "oracle": false,
+      "random": 0,
+      "winner": {
+        "exec": 0,
+        "free": 0,
+        "rubric": 0,
+        "hybrid": 0
+      },
+      "correct": {
+        "exec": false,
+        "free": false,
+        "rubric": false,
+        "hybrid": false
+      }
+    },
+    {
+      "task": "astropy__astropy-13977",
+      "n": 1,
+      "subset": [
+        1
+      ],
+      "oracle": false,
+      "random": 0,
+      "winner": {
+        "exec": 1,
+        "free": 1,
+        "rubric": 1,
+        "hybrid": 1
+      },
+      "correct": {
+        "exec": false,
+        "free": false,
+        "rubric": false,
+        "hybrid": false
+      }
+    },
+    {
+      "task": "astropy__astropy-13977",
+      "n": 1,
+      "subset": [
+        2
+      ],
+      "oracle": false,
+      "random": 0,
+      "winner": {
+        "exec": 2,
+        "free": 2,
+        "rubric": 2,
+        "hybrid": 2
+      },
+      "correct": {
+        "exec": false,
+        "free": false,
+        "rubric": false,
+        "hybrid": false
+      }
+    },
+    {
+      "task": "astropy__astropy-13977",
+      "n": 1,
+      "subset": [
+        3
+      ],
+      "oracle": false,
+      "random": 0,
+      "winner": {
+        "exec": 3,
+        "free": 3,
+        "rubric": 3,
+        "hybrid": 3
+      },
+      "correct": {
+        "exec": false,
+        "free": false,
+        "rubric": false,
+        "hybrid": false
+      }
+    },
+    {
+      "task": "astropy__astropy-13977",
+      "n": 2,
+      "subset": [
+        0,
+        1
+      ],
+      "oracle": false,
+      "random": 0,
+      "winner": {
+        "exec": 0,
+        "free": 0,
+        "rubric": 0,
+        "hybrid": 0
+      },
+      "correct": {
+        "exec": false,
+        "free": false,
+        "rubric": false,
+        "hybrid": false
+      }
+    },
+    {
+      "task": "astropy__astropy-13977",
+      "n": 2,
+      "subset": [
+        0,
+        2
+      ],
+      "oracle": false,
+      "random": 0,
+      "winner": {
+        "exec": 2,
+        "free": 0,
+        "rubric": 0,
+        "hybrid": 0
+      },
+      "correct": {
+        "exec": false,
+        "free": false,
+        "rubric": false,
+        "hybrid": false
+      }
+    },
+    {
+      "task": "astropy__astropy-13977",
+      "n": 2,
+      "subset": [
+        0,
+        3
+      ],
+      "oracle": false,
+      "random": 0,
+      "winner": {
+        "exec": 3,
+        "free": 0,
+        "rubric": 0,
+        "hybrid": 0
+      },
+      "correct": {
+        "exec": false,
+        "free": false,
+        "rubric": false,
+        "hybrid": false
+      }
+    },
+    {
+      "task": "astropy__astropy-13977",
+      "n": 2,
+      "subset": [
+        1,
+        2
+      ],
+      "oracle": false,
+      "random": 0,
+      "winner": {
+        "exec": 2,
+        "free": 1,
+        "rubric": 1,
+        "hybrid": 1
+      },
+      "correct": {
+        "exec": false,
+        "free": false,
+        "rubric": false,
+        "hybrid": false
+      }
+    },
+    {
+      "task": "astropy__astropy-13977",
+      "n": 2,
+      "subset": [
+        1,
+        3
+      ],
+      "oracle": false,
+      "random": 0,
+      "winner": {
+        "exec": 3,
+        "free": 1,
+        "rubric": 1,
+        "hybrid": 1
+      },
+      "correct": {
+        "exec": false,
+        "free": false,
+        "rubric": false,
+        "hybrid": false
+      }
+    },
+    {
+      "task": "astropy__astropy-13977",
+      "n": 2,
+      "subset": [
+        2,
+        3
+      ],
+      "oracle": false,
+      "random": 0,
+      "winner": {
+        "exec": 2,
+        "free": 2,
+        "rubric": 2,
+        "hybrid": 2
+      },
+      "correct": {
+        "exec": false,
+        "free": false,
+        "rubric": false,
+        "hybrid": false
+      }
+    },
+    {
+      "task": "astropy__astropy-13977",
+      "n": 4,
+      "subset": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "oracle": false,
+      "random": 0,
+      "winner": {
+        "exec": 2,
+        "free": 0,
+        "rubric": 0,
+        "hybrid": 0
+      },
+      "correct": {
+        "exec": false,
+        "free": false,
+        "rubric": false,
+        "hybrid": false
+      }
+    },
+    {
+      "task": "astropy__astropy-14096",
+      "n": 1,
+      "subset": [
+        0
+      ],
+      "oracle": false,
+      "random": 0,
+      "winner": {
+        "exec": 0,
+        "free": 0,
+        "rubric": 0,
+        "hybrid": 0
+      },
+      "correct": {
+        "exec": false,
+        "free": false,
+        "rubric": false,
+        "hybrid": false
+      }
+    },
+    {
+      "task": "astropy__astropy-14096",
+      "n": 1,
+      "subset": [
+        1
+      ],
+      "oracle": false,
+      "random": 0,
+      "winner": {
+        "exec": 1,
+        "free": 1,
+        "rubric": 1,
+        "hybrid": 1
+      },
+      "correct": {
+        "exec": false,
+        "free": false,
+        "rubric": false,
+        "hybrid": false
+      }
+    },
+    {
+      "task": "astropy__astropy-14096",
+      "n": 1,
+      "subset": [
+        2
+      ],
+      "oracle": false,
+      "random": 0,
+      "winner": {
+        "exec": 2,
+        "free": 2,
+        "rubric": 2,
+        "hybrid": 2
+      },
+      "correct": {
+        "exec": false,
+        "free": false,
+        "rubric": false,
+        "hybrid": false
+      }
+    },
+    {
+      "task": "astropy__astropy-14096",
+      "n": 1,
+      "subset": [
+        3
+      ],
+      "oracle": false,
+      "random": 0,
+      "winner": {
+        "exec": 3,
+        "free": 3,
+        "rubric": 3,
+        "hybrid": 3
+      },
+      "correct": {
+        "exec": false,
+        "free": false,
+        "rubric": false,
+        "hybrid": false
+      }
+    },
+    {
+      "task": "astropy__astropy-14096",
+      "n": 2,
+      "subset": [
+        0,
+        1
+      ],
+      "oracle": false,
+      "random": 0,
+      "winner": {
+        "exec": 0,
+        "free": 0,
+        "rubric": 0,
+        "hybrid": 0
+      },
+      "correct": {
+        "exec": false,
+        "free": false,
+        "rubric": false,
+        "hybrid": false
+      }
+    },
+    {
+      "task": "astropy__astropy-14096",
+      "n": 2,
+      "subset": [
+        0,
+        2
+      ],
+      "oracle": false,
+      "random": 0,
+      "winner": {
+        "exec": 0,
+        "free": 0,
+        "rubric": 0,
+        "hybrid": 0
+      },
+      "correct": {
+        "exec": false,
+        "free": false,
+        "rubric": false,
+        "hybrid": false
+      }
+    },
+    {
+      "task": "astropy__astropy-14096",
+      "n": 2,
+      "subset": [
+        0,
+        3
+      ],
+      "oracle": false,
+      "random": 0,
+      "winner": {
+        "exec": 0,
+        "free": 0,
+        "rubric": 0,
+        "hybrid": 0
+      },
+      "correct": {
+        "exec": false,
+        "free": false,
+        "rubric": false,
+        "hybrid": false
+      }
+    },
+    {
+      "task": "astropy__astropy-14096",
+      "n": 2,
+      "subset": [
+        1,
+        2
+      ],
+      "oracle": false,
+      "random": 0,
+      "winner": {
+        "exec": 1,
+        "free": 1,
+        "rubric": 1,
+        "hybrid": 1
+      },
+      "correct": {
+        "exec": false,
+        "free": false,
+        "rubric": false,
+        "hybrid": false
+      }
+    },
+    {
+      "task": "astropy__astropy-14096",
+      "n": 2,
+      "subset": [
+        1,
+        3
+      ],
+      "oracle": false,
+      "random": 0,
+      "winner": {
+        "exec": 1,
+        "free": 1,
+        "rubric": 1,
+        "hybrid": 1
+      },
+      "correct": {
+        "exec": false,
+        "free": false,
+        "rubric": false,
+        "hybrid": false
+      }
+    },
+    {
+      "task": "astropy__astropy-14096",
+      "n": 2,
+      "subset": [
+        2,
+        3
+      ],
+      "oracle": false,
+      "random": 0,
+      "winner": {
+        "exec": 2,
+        "free": 2,
+        "rubric": 2,
+        "hybrid": 2
+      },
+      "correct": {
+        "exec": false,
+        "free": false,
+        "rubric": false,
+        "hybrid": false
+      }
+    },
+    {
+      "task": "astropy__astropy-14096",
+      "n": 4,
+      "subset": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "oracle": false,
+      "random": 0,
+      "winner": {
+        "exec": 0,
+        "free": 0,
+        "rubric": 0,
+        "hybrid": 0
+      },
+      "correct": {
+        "exec": false,
+        "free": false,
+        "rubric": false,
+        "hybrid": false
+      }
+    },
+    {
+      "task": "astropy__astropy-14182",
+      "n": 1,
+      "subset": [
+        0
+      ],
+      "oracle": false,
+      "random": 0,
+      "winner": {
+        "exec": 0,
+        "free": 0,
+        "rubric": 0,
+        "hybrid": 0
+      },
+      "correct": {
+        "exec": false,
+        "free": false,
+        "rubric": false,
+        "hybrid": false
+      }
+    },
+    {
+      "task": "astropy__astropy-14182",
+      "n": 1,
+      "subset": [
+        1
+      ],
+      "oracle": false,
+      "random": 0,
+      "winner": {
+        "exec": 1,
+        "free": 1,
+        "rubric": 1,
+        "hybrid": 1
+      },
+      "correct": {
+        "exec": false,
+        "free": false,
+        "rubric": false,
+        "hybrid": false
+      }
+    },
+    {
+      "task": "astropy__astropy-14182",
+      "n": 1,
+      "subset": [
+        2
+      ],
+      "oracle": false,
+      "random": 0,
+      "winner": {
+        "exec": 2,
+        "free": 2,
+        "rubric": 2,
+        "hybrid": 2
+      },
+      "correct": {
+        "exec": false,
+        "free": false,
+        "rubric": false,
+        "hybrid": false
+      }
+    },
+    {
+      "task": "astropy__astropy-14182",
+      "n": 1,
+      "subset": [
+        3
+      ],
+      "oracle": false,
+      "random": 0,
+      "winner": {
+        "exec": 3,
+        "free": 3,
+        "rubric": 3,
+        "hybrid": 3
+      },
+      "correct": {
+        "exec": false,
+        "free": false,
+        "rubric": false,
+        "hybrid": false
+      }
+    },
+    {
+      "task": "astropy__astropy-14182",
+      "n": 2,
+      "subset": [
+        0,
+        1
+      ],
+      "oracle": false,
+      "random": 0,
+      "winner": {
+        "exec": 0,
+        "free": 0,
+        "rubric": 0,
+        "hybrid": 0
+      },
+      "correct": {
+        "exec": false,
+        "free": false,
+        "rubric": false,
+        "hybrid": false
+      }
+    },
+    {
+      "task": "astropy__astropy-14182",
+      "n": 2,
+      "subset": [
+        0,
+        2
+      ],
+      "oracle": false,
+      "random": 0,
+      "winner": {
+        "exec": 0,
+        "free": 0,
+        "rubric": 0,
+        "hybrid": 0
+      },
+      "correct": {
+        "exec": false,
+        "free": false,
+        "rubric": false,
+        "hybrid": false
+      }
+    },
+    {
+      "task": "astropy__astropy-14182",
+      "n": 2,
+      "subset": [
+        0,
+        3
+      ],
+      "oracle": false,
+      "random": 0,
+      "winner": {
+        "exec": 0,
+        "free": 0,
+        "rubric": 0,
+        "hybrid": 0
+      },
+      "correct": {
+        "exec": false,
+        "free": false,
+        "rubric": false,
+        "hybrid": false
+      }
+    },
+    {
+      "task": "astropy__astropy-14182",
+      "n": 2,
+      "subset": [
+        1,
+        2
+      ],
+      "oracle": false,
+      "random": 0,
+      "winner": {
+        "exec": 1,
+        "free": 1,
+        "rubric": 1,
+        "hybrid": 1
+      },
+      "correct": {
+        "exec": false,
+        "free": false,
+        "rubric": false,
+        "hybrid": false
+      }
+    },
+    {
+      "task": "astropy__astropy-14182",
+      "n": 2,
+      "subset": [
+        1,
+        3
+      ],
+      "oracle": false,
+      "random": 0,
+      "winner": {
+        "exec": 1,
+        "free": 1,
+        "rubric": 1,
+        "hybrid": 1
+      },
+      "correct": {
+        "exec": false,
+        "free": false,
+        "rubric": false,
+        "hybrid": false
+      }
+    },
+    {
+      "task": "astropy__astropy-14182",
+      "n": 2,
+      "subset": [
+        2,
+        3
+      ],
+      "oracle": false,
+      "random": 0,
+      "winner": {
+        "exec": 2,
+        "free": 2,
+        "rubric": 2,
+        "hybrid": 2
+      },
+      "correct": {
+        "exec": false,
+        "free": false,
+        "rubric": false,
+        "hybrid": false
+      }
+    },
+    {
+      "task": "astropy__astropy-14182",
+      "n": 4,
+      "subset": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "oracle": false,
+      "random": 0,
+      "winner": {
+        "exec": 0,
+        "free": 0,
+        "rubric": 0,
+        "hybrid": 0
+      },
+      "correct": {
+        "exec": false,
+        "free": false,
+        "rubric": false,
+        "hybrid": false
+      }
+    },
+    {
+      "task": "astropy__astropy-14309",
+      "n": 1,
+      "subset": [
+        0
+      ],
+      "oracle": true,
+      "random": 1,
+      "winner": {
+        "exec": 0,
+        "free": 0,
+        "rubric": 0,
+        "hybrid": 0
+      },
+      "correct": {
+        "exec": true,
+        "free": true,
+        "rubric": true,
+        "hybrid": true
+      }
+    },
+    {
+      "task": "astropy__astropy-14309",
+      "n": 1,
+      "subset": [
+        1
+      ],
+      "oracle": true,
+      "random": 1,
+      "winner": {
+        "exec": 1,
+        "free": 1,
+        "rubric": 1,
+        "hybrid": 1
+      },
+      "correct": {
+        "exec": true,
+        "free": true,
+        "rubric": true,
+        "hybrid": true
+      }
+    },
+    {
+      "task": "astropy__astropy-14309",
+      "n": 1,
+      "subset": [
+        2
+      ],
+      "oracle": true,
+      "random": 1,
+      "winner": {
+        "exec": 2,
+        "free": 2,
+        "rubric": 2,
+        "hybrid": 2
+      },
+      "correct": {
+        "exec": true,
+        "free": true,
+        "rubric": true,
+        "hybrid": true
+      }
+    },
+    {
+      "task": "astropy__astropy-14309",
+      "n": 1,
+      "subset": [
+        3
+      ],
+      "oracle": true,
+      "random": 1,
+      "winner": {
+        "exec": 3,
+        "free": 3,
+        "rubric": 3,
+        "hybrid": 3
+      },
+      "correct": {
+        "exec": true,
+        "free": true,
+        "rubric": true,
+        "hybrid": true
+      }
+    },
+    {
+      "task": "astropy__astropy-14309",
+      "n": 2,
+      "subset": [
+        0,
+        1
+      ],
+      "oracle": true,
+      "random": 1,
+      "winner": {
+        "exec": 0,
+        "free": 0,
+        "rubric": 0,
+        "hybrid": 0
+      },
+      "correct": {
+        "exec": true,
+        "free": true,
+        "rubric": true,
+        "hybrid": true
+      }
+    },
+    {
+      "task": "astropy__astropy-14309",
+      "n": 2,
+      "subset": [
+        0,
+        2
+      ],
+      "oracle": true,
+      "random": 1,
+      "winner": {
+        "exec": 0,
+        "free": 2,
+        "rubric": 0,
+        "hybrid": 0
+      },
+      "correct": {
+        "exec": true,
+        "free": true,
+        "rubric": true,
+        "hybrid": true
+      }
+    },
+    {
+      "task": "astropy__astropy-14309",
+      "n": 2,
+      "subset": [
+        0,
+        3
+      ],
+      "oracle": true,
+      "random": 1,
+      "winner": {
+        "exec": 0,
+        "free": 0,
+        "rubric": 0,
+        "hybrid": 0
+      },
+      "correct": {
+        "exec": true,
+        "free": true,
+        "rubric": true,
+        "hybrid": true
+      }
+    },
+    {
+      "task": "astropy__astropy-14309",
+      "n": 2,
+      "subset": [
+        1,
+        2
+      ],
+      "oracle": true,
+      "random": 1,
+      "winner": {
+        "exec": 1,
+        "free": 2,
+        "rubric": 1,
+        "hybrid": 1
+      },
+      "correct": {
+        "exec": true,
+        "free": true,
+        "rubric": true,
+        "hybrid": true
+      }
+    },
+    {
+      "task": "astropy__astropy-14309",
+      "n": 2,
+      "subset": [
+        1,
+        3
+      ],
+      "oracle": true,
+      "random": 1,
+      "winner": {
+        "exec": 1,
+        "free": 1,
+        "rubric": 1,
+        "hybrid": 1
+      },
+      "correct": {
+        "exec": true,
+        "free": true,
+        "rubric": true,
+        "hybrid": true
+      }
+    },
+    {
+      "task": "astropy__astropy-14309",
+      "n": 2,
+      "subset": [
+        2,
+        3
+      ],
+      "oracle": true,
+      "random": 1,
+      "winner": {
+        "exec": 2,
+        "free": 2,
+        "rubric": 2,
+        "hybrid": 2
+      },
+      "correct": {
+        "exec": true,
+        "free": true,
+        "rubric": true,
+        "hybrid": true
+      }
+    },
+    {
+      "task": "astropy__astropy-14309",
+      "n": 4,
+      "subset": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "oracle": true,
+      "random": 1,
+      "winner": {
+        "exec": 0,
+        "free": 2,
+        "rubric": 0,
+        "hybrid": 0
+      },
+      "correct": {
+        "exec": true,
+        "free": true,
+        "rubric": true,
+        "hybrid": true
+      }
+    }
+  ],
+  "ties": "lowest sample index",
+  "n1": "exact mean over four singletons",
+  "recorded_rate_limits_after_pacing": 1,
+  "cost_scope": "Completed trajectories and cached verifier replies; first-batch interrupted calls unavailable."
+}

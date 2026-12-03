@@ -1,0 +1,14 @@
+{
+  "model": "kimi-k3.1-pro",
+  "patch_sha256": "af48b47d78e3ed9d01e9ee0f50a9109ad324cda551b2f8324d476933fda4a2ac",
+  "execution": {
+    "score": 0,
+    "status": "malformed_test_response"
+  },
+  "scores": {
+    "exec": 0,
+    "free": 1.0,
+    "rubric": 1.0,
+    "hybrid": 0.5
+  }
+}

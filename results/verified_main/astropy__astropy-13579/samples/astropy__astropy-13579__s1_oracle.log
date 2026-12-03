@@ -1,0 +1,98 @@
+Internet access disabled
+============================= test session starts ==============================
+platform linux -- Python 3.9.20, pytest-7.4.0, pluggy-1.3.0 -- /opt/miniconda3/envs/testbed/bin/python
+cachedir: .pytest_cache
+
+Running tests with Astropy version 5.2.dev362+g0df94ff70.d20260813.
+Running tests in astropy/wcs/wcsapi/wrappers/tests/test_sliced_wcs.py.
+
+Date: 2026-12-02T09:36:25
+
+Platform: Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35
+
+Executable: /opt/miniconda3/envs/testbed/bin/python
+
+Full Python Version: 
+3.9.20 (main, Oct  3 2024, 07:27:41) 
+[GCC 11.2.0]
+
+encodings: sys: utf-8, locale: UTF-8, filesystem: utf-8
+byteorder: little
+float info: dig: 15, mant_dig: 15
+
+Package versions: 
+Numpy: 1.25.2
+Scipy: not available
+Matplotlib: not available
+h5py: not available
+Pandas: not available
+PyERFA: 2.0.0.3
+Cython: not available
+Scikit-image: not available
+asdf: not available
+pyarrow: not available
+
+Using Astropy options: remote_data: none.
+
+hypothesis profile 'ci' -> database=None, deadline=None, print_blob=True, derandomize=True
+ARCH_ON_CI: undefined
+IS_CRON: undefined
+
+rootdir: /testbed
+configfile: setup.cfg
+plugins: arraydiff-0.5.0, astropy-header-0.2.2, openfiles-0.5.0, mock-3.11.1, remotedata-0.4.0, astropy-0.10.0, hypothesis-6.82.6, cov-4.1.0, xdist-3.3.1, doctestplus-1.0.0, filter-subpackage-0.1.2
+collecting ... collected 41 items
+
+astropy/wcs/wcsapi/wrappers/tests/test_sliced_wcs.py::test_invalid_slices PASSED [  2%]
+astropy/wcs/wcsapi/wrappers/tests/test_sliced_wcs.py::test_sanitize_slice[item0-4-expected0] PASSED [  4%]
+astropy/wcs/wcsapi/wrappers/tests/test_sliced_wcs.py::test_sanitize_slice[item1-5-expected1] PASSED [  7%]
+astropy/wcs/wcsapi/wrappers/tests/test_sliced_wcs.py::test_sanitize_slice[item2-10-expected2] PASSED [  9%]
+astropy/wcs/wcsapi/wrappers/tests/test_sliced_wcs.py::test_ellipsis PASSED [ 12%]
+astropy/wcs/wcsapi/wrappers/tests/test_sliced_wcs.py::test_pixel_to_world_broadcasting PASSED [ 14%]
+astropy/wcs/wcsapi/wrappers/tests/test_sliced_wcs.py::test_world_to_pixel_broadcasting PASSED [ 17%]
+astropy/wcs/wcsapi/wrappers/tests/test_sliced_wcs.py::test_spectral_slice PASSED [ 19%]
+astropy/wcs/wcsapi/wrappers/tests/test_sliced_wcs.py::test_spectral_range PASSED [ 21%]
+astropy/wcs/wcsapi/wrappers/tests/test_sliced_wcs.py::test_celestial_slice PASSED [ 24%]
+astropy/wcs/wcsapi/wrappers/tests/test_sliced_wcs.py::test_celestial_range PASSED [ 26%]
+astropy/wcs/wcsapi/wrappers/tests/test_sliced_wcs.py::test_celestial_range_rot PASSED [ 29%]
+astropy/wcs/wcsapi/wrappers/tests/test_sliced_wcs.py::test_no_array_shape PASSED [ 31%]
+astropy/wcs/wcsapi/wrappers/tests/test_sliced_wcs.py::test_ellipsis_none_types PASSED [ 34%]
+astropy/wcs/wcsapi/wrappers/tests/test_sliced_wcs.py::test_combine_slices[slice10-slice20-expected0] PASSED [ 36%]
+astropy/wcs/wcsapi/wrappers/tests/test_sliced_wcs.py::test_combine_slices[slice11-slice21-expected1] PASSED [ 39%]
+astropy/wcs/wcsapi/wrappers/tests/test_sliced_wcs.py::test_combine_slices[slice12-slice22-expected2] PASSED [ 41%]
+astropy/wcs/wcsapi/wrappers/tests/test_sliced_wcs.py::test_combine_slices[slice13-slice23-expected3] PASSED [ 43%]
+astropy/wcs/wcsapi/wrappers/tests/test_sliced_wcs.py::test_combine_slices[slice14-slice24-expected4] PASSED [ 46%]
+astropy/wcs/wcsapi/wrappers/tests/test_sliced_wcs.py::test_combine_slices[slice15-slice25-expected5] PASSED [ 48%]
+astropy/wcs/wcsapi/wrappers/tests/test_sliced_wcs.py::test_combine_slices[slice16-slice26-expected6] PASSED [ 51%]
+astropy/wcs/wcsapi/wrappers/tests/test_sliced_wcs.py::test_combine_slices[slice17-slice27-expected7] PASSED [ 53%]
+astropy/wcs/wcsapi/wrappers/tests/test_sliced_wcs.py::test_combine_slices[slice18-slice28-expected8] PASSED [ 56%]
+astropy/wcs/wcsapi/wrappers/tests/test_sliced_wcs.py::test_combine_slices[slice19-slice29-expected9] PASSED [ 58%]
+astropy/wcs/wcsapi/wrappers/tests/test_sliced_wcs.py::test_combine_slices[slice110-slice210-expected10] PASSED [ 60%]
+astropy/wcs/wcsapi/wrappers/tests/test_sliced_wcs.py::test_combine_slices[slice111-slice211-expected11] PASSED [ 63%]
+astropy/wcs/wcsapi/wrappers/tests/test_sliced_wcs.py::test_combine_slices[slice112-slice212-expected12] PASSED [ 65%]
+astropy/wcs/wcsapi/wrappers/tests/test_sliced_wcs.py::test_combine_slices[slice113-slice213-expected13] PASSED [ 68%]
+astropy/wcs/wcsapi/wrappers/tests/test_sliced_wcs.py::test_combine_slices[slice114-slice214-expected14] PASSED [ 70%]
+astropy/wcs/wcsapi/wrappers/tests/test_sliced_wcs.py::test_combine_slices[slice115-slice215-expected15] PASSED [ 73%]
+astropy/wcs/wcsapi/wrappers/tests/test_sliced_wcs.py::test_combine_slices[slice116-3-3] PASSED [ 75%]
+astropy/wcs/wcsapi/wrappers/tests/test_sliced_wcs.py::test_combine_slices[slice117-3-5] PASSED [ 78%]
+astropy/wcs/wcsapi/wrappers/tests/test_sliced_wcs.py::test_combine_slices[slice118-3-3] PASSED [ 80%]
+astropy/wcs/wcsapi/wrappers/tests/test_sliced_wcs.py::test_combine_slices[slice119-3-5] PASSED [ 82%]
+astropy/wcs/wcsapi/wrappers/tests/test_sliced_wcs.py::test_nested_slicing PASSED [ 85%]
+astropy/wcs/wcsapi/wrappers/tests/test_sliced_wcs.py::test_too_much_slicing PASSED [ 87%]
+astropy/wcs/wcsapi/wrappers/tests/test_sliced_wcs.py::test_1d_sliced_low_level PASSED [ 90%]
+astropy/wcs/wcsapi/wrappers/tests/test_sliced_wcs.py::test_dropped_dimensions PASSED [ 92%]
+astropy/wcs/wcsapi/wrappers/tests/test_sliced_wcs.py::test_dropped_dimensions_4d PASSED [ 95%]
+astropy/wcs/wcsapi/wrappers/tests/test_sliced_wcs.py::test_pixel_to_world_values_different_int_types PASSED [ 97%]
+astropy/wcs/wcsapi/wrappers/tests/test_sliced_wcs.py::test_coupled_world_slicing FAILED [100%]
+
+=================================== FAILURES ===================================
+__________________________ test_coupled_world_slicing __________________________
+astropy/wcs/wcsapi/wrappers/tests/test_sliced_wcs.py:937: in test_coupled_world_slicing
+    assert np.allclose(out_pix[0], 0)
+E   assert False
+E    +  where False = <function allclose at 0x7c1411fe50f0>(array(1.81818182e+11), 0)
+E    +    where <function allclose at 0x7c1411fe50f0> = np.allclose
+=========================== short test summary info ============================
+FAILED astropy/wcs/wcsapi/wrappers/tests/test_sliced_wcs.py::test_coupled_world_slicing
+========================= 1 failed, 40 passed in 1.02s =========================
+RESULT {"status": "evaluated", "pytest_exit": 1, "node_aliases": {}, "ftp": {"astropy/wcs/wcsapi/wrappers/tests/test_sliced_wcs.py::test_coupled_world_slicing": "failed"}, "ptp": {"astropy/wcs/wcsapi/wrappers/tests/test_sliced_wcs.py::test_invalid_slices": "passed", "astropy/wcs/wcsapi/wrappers/tests/test_sliced_wcs.py::test_sanitize_slice[item0-4-expected0]": "passed", "astropy/wcs/wcsapi/wrappers/tests/test_sliced_wcs.py::test_sanitize_slice[item1-5-expected1]": "passed", "astropy/wcs/wcsapi/wrappers/tests/test_sliced_wcs.py::test_sanitize_slice[item2-10-expected2]": "passed", "astropy/wcs/wcsapi/wrappers/tests/test_sliced_wcs.py::test_ellipsis": "passed", "astropy/wcs/wcsapi/wrappers/tests/test_sliced_wcs.py::test_pixel_to_world_broadcasting": "passed", "astropy/wcs/wcsapi/wrappers/tests/test_sliced_wcs.py::test_world_to_pixel_broadcasting": "passed", "astropy/wcs/wcsapi/wrappers/tests/test_sliced_wcs.py::test_spectral_slice": "passed", "astropy/wcs/wcsapi/wrappers/tests/test_sliced_wcs.py::test_spectral_range": "passed", "astropy/wcs/wcsapi/wrappers/tests/test_sliced_wcs.py::test_celestial_slice": "passed", "astropy/wcs/wcsapi/wrappers/tests/test_sliced_wcs.py::test_celestial_range": "passed", "astropy/wcs/wcsapi/wrappers/tests/test_sliced_wcs.py::test_celestial_range_rot": "passed", "astropy/wcs/wcsapi/wrappers/tests/test_sliced_wcs.py::test_no_array_shape": "passed", "astropy/wcs/wcsapi/wrappers/tests/test_sliced_wcs.py::test_ellipsis_none_types": "passed", "astropy/wcs/wcsapi/wrappers/tests/test_sliced_wcs.py::test_combine_slices[slice10-slice20-expected0]": "passed", "astropy/wcs/wcsapi/wrappers/tests/test_sliced_wcs.py::test_combine_slices[slice11-slice21-expected1]": "passed", "astropy/wcs/wcsapi/wrappers/tests/test_sliced_wcs.py::test_combine_slices[slice12-slice22-expected2]": "passed", "astropy/wcs/wcsapi/wrappers/tests/test_sliced_wcs.py::test_combine_slices[slice13-slice23-expected3]": "passed", "astropy/wcs/wcsapi/wrappers/tests/test_sliced_wcs.py::test_combine_slices[slice14-slice24-expected4]": "passed", "astropy/wcs/wcsapi/wrappers/tests/test_sliced_wcs.py::test_combine_slices[slice15-slice25-expected5]": "passed", "astropy/wcs/wcsapi/wrappers/tests/test_sliced_wcs.py::test_combine_slices[slice16-slice26-expected6]": "passed", "astropy/wcs/wcsapi/wrappers/tests/test_sliced_wcs.py::test_combine_slices[slice17-slice27-expected7]": "passed", "astropy/wcs/wcsapi/wrappers/tests/test_sliced_wcs.py::test_combine_slices[slice18-slice28-expected8]": "passed", "astropy/wcs/wcsapi/wrappers/tests/test_sliced_wcs.py::test_combine_slices[slice19-slice29-expected9]": "passed", "astropy/wcs/wcsapi/wrappers/tests/test_sliced_wcs.py::test_combine_slices[slice110-slice210-expected10]": "passed", "astropy/wcs/wcsapi/wrappers/tests/test_sliced_wcs.py::test_combine_slices[slice111-slice211-expected11]": "passed", "astropy/wcs/wcsapi/wrappers/tests/test_sliced_wcs.py::test_combine_slices[slice112-slice212-expected12]": "passed", "astropy/wcs/wcsapi/wrappers/tests/test_sliced_wcs.py::test_combine_slices[slice113-slice213-expected13]": "passed", "astropy/wcs/wcsapi/wrappers/tests/test_sliced_wcs.py::test_combine_slices[slice114-slice214-expected14]": "passed", "astropy/wcs/wcsapi/wrappers/tests/test_sliced_wcs.py::test_combine_slices[slice115-slice215-expected15]": "passed", "astropy/wcs/wcsapi/wrappers/tests/test_sliced_wcs.py::test_combine_slices[slice116-3-3]": "passed", "astropy/wcs/wcsapi/wrappers/tests/test_sliced_wcs.py::test_combine_slices[slice117-3-5]": "passed", "astropy/wcs/wcsapi/wrappers/tests/test_sliced_wcs.py::test_combine_slices[slice118-3-3]": "passed", "astropy/wcs/wcsapi/wrappers/tests/test_sliced_wcs.py::test_combine_slices[slice119-3-5]": "passed", "astropy/wcs/wcsapi/wrappers/tests/test_sliced_wcs.py::test_nested_slicing": "passed", "astropy/wcs/wcsapi/wrappers/tests/test_sliced_wcs.py::test_too_much_slicing": "passed", "astropy/wcs/wcsapi/wrappers/tests/test_sliced_wcs.py::test_1d_sliced_low_level": "passed", "astropy/wcs/wcsapi/wrappers/tests/test_sliced_wcs.py::test_dropped_dimensions": "passed", "astropy/wcs/wcsapi/wrappers/tests/test_sliced_wcs.py::test_dropped_dimensions_4d": "passed", "astropy/wcs/wcsapi/wrappers/tests/test_sliced_wcs.py::test_pixel_to_world_values_different_int_types": "passed"}, "resolved": false}

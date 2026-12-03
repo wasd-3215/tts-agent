@@ -1,0 +1,44 @@
+diff --git a/astropy/coordinates/sky_coordinate.py b/astropy/coordinates/sky_coordinate.py
+index ab475f7d0..11a423b04 100644
+--- a/astropy/coordinates/sky_coordinate.py
++++ b/astropy/coordinates/sky_coordinate.py
+@@ -894,10 +894,10 @@ class SkyCoord(ShapedLikeNDArray):
+             if frame_cls is not None and self.frame.is_transformable_to(frame_cls):
+                 return self.transform_to(attr)
+ 
+-        # Fail
+-        raise AttributeError(
+-            f"'{self.__class__.__name__}' object has no attribute '{attr}'"
+-        )
++        # __getattr__ can be called if a property on a subclass raises an
++        # AttributeError.  In that case, call __getattribute__ again so that
++        # the original exception is not replaced by one for the property name.
++        return self.__getattribute__(attr)
+ 
+     def __setattr__(self, attr, val):
+         # This is to make anything available through __getattr__ immutable
+diff --git a/astropy/coordinates/tests/test_sky_coord.py b/astropy/coordinates/tests/test_sky_coord.py
+index 4dcfba0d4..490759ec5 100644
+--- a/astropy/coordinates/tests/test_sky_coord.py
++++ b/astropy/coordinates/tests/test_sky_coord.py
+@@ -724,6 +724,20 @@ def test_frame_attr_getattr():
+     assert sc.obstime == Time("J1999")
+ 
+ 
++def test_subclass_property_attribute_error():
++    class SkyCoordSubclass(SkyCoord):
++        @property
++        def prop(self):
++            return self.random_attr
++
++    sc = SkyCoordSubclass(1, 2, unit="deg")
++    with pytest.raises(
++        AttributeError,
++        match="'SkyCoordSubclass' object has no attribute 'random_attr'",
++    ):
++        sc.prop
++
++
+ def test_to_string():
+     """
+     Basic testing of converting SkyCoord to strings.  This just tests

@@ -1,0 +1,20 @@
+FF..                                                                     [100%]
+=================================== FAILURES ===================================
+________ test_remove_additional_required_column_reports_missing_column _________
+/tmp/tmpl81rm5fu/test_generated.py:33: in test_remove_additional_required_column_reports_missing_column
+    assert "required" in message.lower()
+E   assert 'required' in "fluxtimeseries object is invalid - expected 'time' as the first columns but found 'time'"
+E    +  where "fluxtimeseries object is invalid - expected 'time' as the first columns but found 'time'" = <built-in method lower of str object at 0x75b179307c00>()
+E    +    where <built-in method lower of str object at 0x75b179307c00> = "FluxTimeSeries object is invalid - expected 'time' as the first columns but found 'time'".lower
+_____ test_remove_several_required_columns_identifies_all_missing_columns ______
+/tmp/tmpl81rm5fu/test_generated.py:46: in test_remove_several_required_columns_identifies_all_missing_columns
+    assert "required" in message.lower()
+E   assert 'required' in "fluxanderrortimeseries object is invalid - expected 'time' as the first columns but found 'time'"
+E    +  where "fluxanderrortimeseries object is invalid - expected 'time' as the first columns but found 'time'" = <built-in method lower of str object at 0x75b17859ecb0>()
+E    +    where <built-in method lower of str object at 0x75b17859ecb0> = "FluxAndErrorTimeSeries object is invalid - expected 'time' as the first columns but found 'time'".lower
+--------------- generated xml file: /tmp/tmpl81rm5fu/report.xml ----------------
+=========================== short test summary info ============================
+FAILED ../tmp/tmpl81rm5fu/test_generated.py::test_remove_additional_required_column_reports_missing_column
+FAILED ../tmp/tmpl81rm5fu/test_generated.py::test_remove_several_required_columns_identifies_all_missing_columns
+2 failed, 2 passed in 0.64s
+VERDICT {"score": 0.5, "passed": 2, "cases": 4, "exit": 1}

@@ -1,0 +1,638 @@
+.................................................................F.FFFFF [ 44%]
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFF...............FFFFFFFFF.F.FFFFFFFFFFFFFFFF [ 88%]
+FFFFFFFF..........F                                                      [100%]
+=================================== FAILURES ===================================
+_______________ test_trailing_double_single_quotes_roundtrip[65] _______________
+/tmp/tmpk1ixwwn0/test_generated.py:14: in test_trailing_double_single_quotes_roundtrip
+    assert roundtrip(value) == value
+E   assert "xxxxxxxxxxxx...xxxxxxxxxxxx'" == "xxxxxxxxxxxx...xxxxxxxxxxx''"
+E     Skipping 55 identical leading characters in diff, use -v to show
+E     - xxxxxxxxxx''
+E     ?            -
+E     + xxxxxxxxxx'
+_______________ test_trailing_double_single_quotes_roundtrip[67] _______________
+/tmp/tmpk1ixwwn0/test_generated.py:14: in test_trailing_double_single_quotes_roundtrip
+    assert roundtrip(value) == value
+E   assert "xxxxxxxxxxxx...xxxxxxxxxxxx'" == "xxxxxxxxxxxx...xxxxxxxxxxx''"
+E     Skipping 57 identical leading characters in diff, use -v to show
+E     - xxxxxxxxxx''
+E     ?            -
+E     + xxxxxxxxxx'
+_______________ test_trailing_double_single_quotes_roundtrip[68] _______________
+/tmp/tmpk1ixwwn0/test_generated.py:14: in test_trailing_double_single_quotes_roundtrip
+    assert roundtrip(value) == value
+E   assert "xxxxxxxxxxxx...xxxxxxxxxxxx'" == "xxxxxxxxxxxx...xxxxxxxxxxx''"
+E     Skipping 58 identical leading characters in diff, use -v to show
+E     - xxxxxxxxxx''
+E     ?            -
+E     + xxxxxxxxxx'
+_______________ test_trailing_double_single_quotes_roundtrip[69] _______________
+/tmp/tmpk1ixwwn0/test_generated.py:14: in test_trailing_double_single_quotes_roundtrip
+    assert roundtrip(value) == value
+E   assert "xxxxxxxxxxxx...xxxxxxxxxxxx'" == "xxxxxxxxxxxx...xxxxxxxxxxx''"
+E     Skipping 59 identical leading characters in diff, use -v to show
+E     - xxxxxxxxxx''
+E     ?            -
+E     + xxxxxxxxxx'
+_______________ test_trailing_double_single_quotes_roundtrip[70] _______________
+/tmp/tmpk1ixwwn0/test_generated.py:14: in test_trailing_double_single_quotes_roundtrip
+    assert roundtrip(value) == value
+E   assert "xxxxxxxxxxxx...xxxxxxxxxxxx'" == "xxxxxxxxxxxx...xxxxxxxxxxx''"
+E     Skipping 60 identical leading characters in diff, use -v to show
+E     - xxxxxxxxxx''
+E     ?            -
+E     + xxxxxxxxxx'
+_______________ test_trailing_double_single_quotes_roundtrip[71] _______________
+/tmp/tmpk1ixwwn0/test_generated.py:14: in test_trailing_double_single_quotes_roundtrip
+    assert roundtrip(value) == value
+E   assert "xxxxxxxxxxxx...xxxxxxxxxxxx'" == "xxxxxxxxxxxx...xxxxxxxxxxx''"
+E     Skipping 61 identical leading characters in diff, use -v to show
+E     - xxxxxxxxxx''
+E     ?            -
+E     + xxxxxxxxxx'
+_______________ test_trailing_double_single_quotes_roundtrip[72] _______________
+/tmp/tmpk1ixwwn0/test_generated.py:14: in test_trailing_double_single_quotes_roundtrip
+    assert roundtrip(value) == value
+E   assert "xxxxxxxxxxxx...xxxxxxxxxxxx'" == "xxxxxxxxxxxx...xxxxxxxxxxx''"
+E     Skipping 62 identical leading characters in diff, use -v to show
+E     - xxxxxxxxxx''
+E     ?            -
+E     + xxxxxxxxxx'
+_______________ test_trailing_double_single_quotes_roundtrip[73] _______________
+/tmp/tmpk1ixwwn0/test_generated.py:14: in test_trailing_double_single_quotes_roundtrip
+    assert roundtrip(value) == value
+E   assert "xxxxxxxxxxxx...xxxxxxxxxxxx'" == "xxxxxxxxxxxx...xxxxxxxxxxx''"
+E     Skipping 63 identical leading characters in diff, use -v to show
+E     - xxxxxxxxxx''
+E     ?            -
+E     + xxxxxxxxxx'
+_______________ test_trailing_double_single_quotes_roundtrip[74] _______________
+/tmp/tmpk1ixwwn0/test_generated.py:14: in test_trailing_double_single_quotes_roundtrip
+    assert roundtrip(value) == value
+E   assert "xxxxxxxxxxxx...xxxxxxxxxxxx'" == "xxxxxxxxxxxx...xxxxxxxxxxx''"
+E     Skipping 64 identical leading characters in diff, use -v to show
+E     - xxxxxxxxxx''
+E     ?            -
+E     + xxxxxxxxxx'
+_______________ test_trailing_double_single_quotes_roundtrip[75] _______________
+/tmp/tmpk1ixwwn0/test_generated.py:14: in test_trailing_double_single_quotes_roundtrip
+    assert roundtrip(value) == value
+E   assert "xxxxxxxxxxxx...xxxxxxxxxxxx'" == "xxxxxxxxxxxx...xxxxxxxxxxx''"
+E     Skipping 65 identical leading characters in diff, use -v to show
+E     - xxxxxxxxxx''
+E     ?            -
+E     + xxxxxxxxxx'
+_______________ test_trailing_double_single_quotes_roundtrip[76] _______________
+/tmp/tmpk1ixwwn0/test_generated.py:14: in test_trailing_double_single_quotes_roundtrip
+    assert roundtrip(value) == value
+E   assert "xxxxxxxxxxxx...xxxxxxxxxxxx'" == "xxxxxxxxxxxx...xxxxxxxxxxx''"
+E     Skipping 66 identical leading characters in diff, use -v to show
+E     - xxxxxxxxxx''
+E     ?            -
+E     + xxxxxxxxxx'
+_______________ test_trailing_double_single_quotes_roundtrip[77] _______________
+/tmp/tmpk1ixwwn0/test_generated.py:14: in test_trailing_double_single_quotes_roundtrip
+    assert roundtrip(value) == value
+E   assert "xxxxxxxxxxxx...xxxxxxxxxxxx'" == "xxxxxxxxxxxx...xxxxxxxxxxx''"
+E     Skipping 67 identical leading characters in diff, use -v to show
+E     - xxxxxxxxxx''
+E     ?            -
+E     + xxxxxxxxxx'
+_______________ test_trailing_double_single_quotes_roundtrip[78] _______________
+/tmp/tmpk1ixwwn0/test_generated.py:14: in test_trailing_double_single_quotes_roundtrip
+    assert roundtrip(value) == value
+E   assert "xxxxxxxxxxxx...xxxxxxxxxxxx'" == "xxxxxxxxxxxx...xxxxxxxxxxx''"
+E     Skipping 68 identical leading characters in diff, use -v to show
+E     - xxxxxxxxxx''
+E     ?            -
+E     + xxxxxxxxxx'
+_______________ test_trailing_double_single_quotes_roundtrip[79] _______________
+/tmp/tmpk1ixwwn0/test_generated.py:14: in test_trailing_double_single_quotes_roundtrip
+    assert roundtrip(value) == value
+E   assert "xxxxxxxxxxxx...xxxxxxxxxxxx'" == "xxxxxxxxxxxx...xxxxxxxxxxx''"
+E     Skipping 69 identical leading characters in diff, use -v to show
+E     - xxxxxxxxxx''
+E     ?            -
+E     + xxxxxxxxxx'
+_______________ test_trailing_double_single_quotes_roundtrip[80] _______________
+/tmp/tmpk1ixwwn0/test_generated.py:14: in test_trailing_double_single_quotes_roundtrip
+    assert roundtrip(value) == value
+E   assert "xxxxxxxxxxxx...xxxxxxxxxxxx'" == "xxxxxxxxxxxx...xxxxxxxxxxx''"
+E     Skipping 70 identical leading characters in diff, use -v to show
+E     - xxxxxxxxxx''
+E     ?            -
+E     + xxxxxxxxxx'
+_______________ test_trailing_double_single_quotes_roundtrip[81] _______________
+/tmp/tmpk1ixwwn0/test_generated.py:14: in test_trailing_double_single_quotes_roundtrip
+    assert roundtrip(value) == value
+E   assert "xxxxxxxxxxxx...xxxxxxxxxxxx'" == "xxxxxxxxxxxx...xxxxxxxxxxx''"
+E     Skipping 71 identical leading characters in diff, use -v to show
+E     - xxxxxxxxxx''
+E     ?            -
+E     + xxxxxxxxxx'
+_______________ test_trailing_double_single_quotes_roundtrip[82] _______________
+/tmp/tmpk1ixwwn0/test_generated.py:14: in test_trailing_double_single_quotes_roundtrip
+    assert roundtrip(value) == value
+E   assert "xxxxxxxxxxxx...xxxxxxxxxxxx'" == "xxxxxxxxxxxx...xxxxxxxxxxx''"
+E     Skipping 72 identical leading characters in diff, use -v to show
+E     - xxxxxxxxxx''
+E     ?            -
+E     + xxxxxxxxxx'
+_______________ test_trailing_double_single_quotes_roundtrip[83] _______________
+/tmp/tmpk1ixwwn0/test_generated.py:14: in test_trailing_double_single_quotes_roundtrip
+    assert roundtrip(value) == value
+E   assert "xxxxxxxxxxxx...xxxxxxxxxxxx'" == "xxxxxxxxxxxx...xxxxxxxxxxx''"
+E     Skipping 73 identical leading characters in diff, use -v to show
+E     - xxxxxxxxxx''
+E     ?            -
+E     + xxxxxxxxxx'
+_______________ test_trailing_double_single_quotes_roundtrip[84] _______________
+/tmp/tmpk1ixwwn0/test_generated.py:14: in test_trailing_double_single_quotes_roundtrip
+    assert roundtrip(value) == value
+E   assert "xxxxxxxxxxxx...xxxxxxxxxxxx'" == "xxxxxxxxxxxx...xxxxxxxxxxx''"
+E     Skipping 74 identical leading characters in diff, use -v to show
+E     - xxxxxxxxxx''
+E     ?            -
+E     + xxxxxxxxxx'
+_______________ test_trailing_double_single_quotes_roundtrip[85] _______________
+/tmp/tmpk1ixwwn0/test_generated.py:14: in test_trailing_double_single_quotes_roundtrip
+    assert roundtrip(value) == value
+E   assert "xxxxxxxxxxxx...xxxxxxxxxxxx'" == "xxxxxxxxxxxx...xxxxxxxxxxx''"
+E     Skipping 75 identical leading characters in diff, use -v to show
+E     - xxxxxxxxxx''
+E     ?            -
+E     + xxxxxxxxxx'
+_______________ test_trailing_double_single_quotes_roundtrip[86] _______________
+/tmp/tmpk1ixwwn0/test_generated.py:14: in test_trailing_double_single_quotes_roundtrip
+    assert roundtrip(value) == value
+E   assert "xxxxxxxxxxxx...xxxxxxxxxxxx'" == "xxxxxxxxxxxx...xxxxxxxxxxx''"
+E     Skipping 76 identical leading characters in diff, use -v to show
+E     - xxxxxxxxxx''
+E     ?            -
+E     + xxxxxxxxxx'
+_______________ test_trailing_double_single_quotes_roundtrip[87] _______________
+/tmp/tmpk1ixwwn0/test_generated.py:14: in test_trailing_double_single_quotes_roundtrip
+    assert roundtrip(value) == value
+E   assert "xxxxxxxxxxxx...xxxxxxxxxxxx'" == "xxxxxxxxxxxx...xxxxxxxxxxx''"
+E     Skipping 77 identical leading characters in diff, use -v to show
+E     - xxxxxxxxxx''
+E     ?            -
+E     + xxxxxxxxxx'
+_______________ test_trailing_double_single_quotes_roundtrip[88] _______________
+/tmp/tmpk1ixwwn0/test_generated.py:14: in test_trailing_double_single_quotes_roundtrip
+    assert roundtrip(value) == value
+E   assert "xxxxxxxxxxxx...xxxxxxxxxxxx'" == "xxxxxxxxxxxx...xxxxxxxxxxx''"
+E     Skipping 78 identical leading characters in diff, use -v to show
+E     - xxxxxxxxxx''
+E     ?            -
+E     + xxxxxxxxxx'
+_______________ test_trailing_double_single_quotes_roundtrip[89] _______________
+/tmp/tmpk1ixwwn0/test_generated.py:14: in test_trailing_double_single_quotes_roundtrip
+    assert roundtrip(value) == value
+E   assert "xxxxxxxxxxxx...xxxxxxxxxxxx'" == "xxxxxxxxxxxx...xxxxxxxxxxx''"
+E     Skipping 79 identical leading characters in diff, use -v to show
+E     - xxxxxxxxxx''
+E     ?            -
+E     + xxxxxxxxxx'
+_______________ test_trailing_double_single_quotes_roundtrip[90] _______________
+/tmp/tmpk1ixwwn0/test_generated.py:14: in test_trailing_double_single_quotes_roundtrip
+    assert roundtrip(value) == value
+E   assert "xxxxxxxxxxxx...xxxxxxxxxxxx'" == "xxxxxxxxxxxx...xxxxxxxxxxx''"
+E     Skipping 80 identical leading characters in diff, use -v to show
+E     - xxxxxxxxxx''
+E     ?            -
+E     + xxxxxxxxxx'
+_______________ test_trailing_double_single_quotes_roundtrip[91] _______________
+/tmp/tmpk1ixwwn0/test_generated.py:14: in test_trailing_double_single_quotes_roundtrip
+    assert roundtrip(value) == value
+E   assert "xxxxxxxxxxxx...xxxxxxxxxxxx'" == "xxxxxxxxxxxx...xxxxxxxxxxx''"
+E     Skipping 81 identical leading characters in diff, use -v to show
+E     - xxxxxxxxxx''
+E     ?            -
+E     + xxxxxxxxxx'
+_______________ test_trailing_double_single_quotes_roundtrip[92] _______________
+/tmp/tmpk1ixwwn0/test_generated.py:14: in test_trailing_double_single_quotes_roundtrip
+    assert roundtrip(value) == value
+E   assert "xxxxxxxxxxxx...xxxxxxxxxxxx'" == "xxxxxxxxxxxx...xxxxxxxxxxx''"
+E     Skipping 82 identical leading characters in diff, use -v to show
+E     - xxxxxxxxxx''
+E     ?            -
+E     + xxxxxxxxxx'
+_______________ test_trailing_double_single_quotes_roundtrip[93] _______________
+/tmp/tmpk1ixwwn0/test_generated.py:14: in test_trailing_double_single_quotes_roundtrip
+    assert roundtrip(value) == value
+E   assert "xxxxxxxxxxxx...xxxxxxxxxxxx'" == "xxxxxxxxxxxx...xxxxxxxxxxx''"
+E     Skipping 83 identical leading characters in diff, use -v to show
+E     - xxxxxxxxxx''
+E     ?            -
+E     + xxxxxxxxxx'
+_______________ test_trailing_double_single_quotes_roundtrip[94] _______________
+/tmp/tmpk1ixwwn0/test_generated.py:14: in test_trailing_double_single_quotes_roundtrip
+    assert roundtrip(value) == value
+E   assert "xxxxxxxxxxxx...xxxxxxxxxxxx'" == "xxxxxxxxxxxx...xxxxxxxxxxx''"
+E     Skipping 84 identical leading characters in diff, use -v to show
+E     - xxxxxxxxxx''
+E     ?            -
+E     + xxxxxxxxxx'
+_______________ test_trailing_double_single_quotes_roundtrip[95] _______________
+/tmp/tmpk1ixwwn0/test_generated.py:14: in test_trailing_double_single_quotes_roundtrip
+    assert roundtrip(value) == value
+E   assert "xxxxxxxxxxxx...xxxxxxxxxxxx'" == "xxxxxxxxxxxx...xxxxxxxxxxx''"
+E     Skipping 85 identical leading characters in diff, use -v to show
+E     - xxxxxxxxxx''
+E     ?            -
+E     + xxxxxxxxxx'
+_______________ test_trailing_double_single_quotes_roundtrip[96] _______________
+/tmp/tmpk1ixwwn0/test_generated.py:14: in test_trailing_double_single_quotes_roundtrip
+    assert roundtrip(value) == value
+E   assert "xxxxxxxxxxxx...xxxxxxxxxxxx'" == "xxxxxxxxxxxx...xxxxxxxxxxx''"
+E     Skipping 86 identical leading characters in diff, use -v to show
+E     - xxxxxxxxxx''
+E     ?            -
+E     + xxxxxxxxxx'
+_______________ test_trailing_double_single_quotes_roundtrip[97] _______________
+/tmp/tmpk1ixwwn0/test_generated.py:14: in test_trailing_double_single_quotes_roundtrip
+    assert roundtrip(value) == value
+E   assert "xxxxxxxxxxxx...xxxxxxxxxxxx'" == "xxxxxxxxxxxx...xxxxxxxxxxx''"
+E     Skipping 87 identical leading characters in diff, use -v to show
+E     - xxxxxxxxxx''
+E     ?            -
+E     + xxxxxxxxxx'
+_______________ test_trailing_double_single_quotes_roundtrip[98] _______________
+/tmp/tmpk1ixwwn0/test_generated.py:14: in test_trailing_double_single_quotes_roundtrip
+    assert roundtrip(value) == value
+E   assert "xxxxxxxxxxxx...xxxxxxxxxxxx'" == "xxxxxxxxxxxx...xxxxxxxxxxx''"
+E     Skipping 88 identical leading characters in diff, use -v to show
+E     - xxxxxxxxxx''
+E     ?            -
+E     + xxxxxxxxxx'
+_______________ test_trailing_double_single_quotes_roundtrip[99] _______________
+/tmp/tmpk1ixwwn0/test_generated.py:14: in test_trailing_double_single_quotes_roundtrip
+    assert roundtrip(value) == value
+E   assert "xxxxxxxxxxxx...xxxxxxxxxxxx'" == "xxxxxxxxxxxx...xxxxxxxxxxx''"
+E     Skipping 89 identical leading characters in diff, use -v to show
+E     - xxxxxxxxxx''
+E     ?            -
+E     + xxxxxxxxxx'
+______________ test_trailing_double_single_quotes_roundtrip[100] _______________
+/tmp/tmpk1ixwwn0/test_generated.py:14: in test_trailing_double_single_quotes_roundtrip
+    assert roundtrip(value) == value
+E   assert "xxxxxxxxxxxx...xxxxxxxxxxxx'" == "xxxxxxxxxxxx...xxxxxxxxxxx''"
+E     Skipping 90 identical leading characters in diff, use -v to show
+E     - xxxxxxxxxx''
+E     ?            -
+E     + xxxxxxxxxx'
+_______________ test_embedded_double_single_quotes_roundtrip[55] _______________
+/tmp/tmpk1ixwwn0/test_generated.py:21: in test_embedded_double_single_quotes_roundtrip
+    assert roundtrip(value) == value
+E   assert "xxxxxxxxxxxx...xx'xxxxxxxxxx" == "xxxxxxxxxxxx...x''xxxxxxxxxx"
+E     Skipping 46 identical leading characters in diff, use -v to show
+E     - xxxxxxxxx''xxxxxxxxxx
+E     ?          -
+E     + xxxxxxxxx'xxxxxxxxxx
+_______________ test_embedded_double_single_quotes_roundtrip[56] _______________
+/tmp/tmpk1ixwwn0/test_generated.py:21: in test_embedded_double_single_quotes_roundtrip
+    assert roundtrip(value) == value
+E   assert "xxxxxxxxxxxx...xx'xxxxxxxxxx" == "xxxxxxxxxxxx...x''xxxxxxxxxx"
+E     Skipping 47 identical leading characters in diff, use -v to show
+E     - xxxxxxxxx''xxxxxxxxxx
+E     ?          -
+E     + xxxxxxxxx'xxxxxxxxxx
+_______________ test_embedded_double_single_quotes_roundtrip[57] _______________
+/tmp/tmpk1ixwwn0/test_generated.py:21: in test_embedded_double_single_quotes_roundtrip
+    assert roundtrip(value) == value
+E   assert "xxxxxxxxxxxx...xx'xxxxxxxxxx" == "xxxxxxxxxxxx...x''xxxxxxxxxx"
+E     Skipping 48 identical leading characters in diff, use -v to show
+E     - xxxxxxxxx''xxxxxxxxxx
+E     ?          -
+E     + xxxxxxxxx'xxxxxxxxxx
+_______________ test_embedded_double_single_quotes_roundtrip[58] _______________
+/tmp/tmpk1ixwwn0/test_generated.py:21: in test_embedded_double_single_quotes_roundtrip
+    assert roundtrip(value) == value
+E   assert "xxxxxxxxxxxx...xx'xxxxxxxxxx" == "xxxxxxxxxxxx...x''xxxxxxxxxx"
+E     Skipping 49 identical leading characters in diff, use -v to show
+E     - xxxxxxxxx''xxxxxxxxxx
+E     ?          -
+E     + xxxxxxxxx'xxxxxxxxxx
+_______________ test_embedded_double_single_quotes_roundtrip[59] _______________
+/tmp/tmpk1ixwwn0/test_generated.py:21: in test_embedded_double_single_quotes_roundtrip
+    assert roundtrip(value) == value
+E   assert "xxxxxxxxxxxx...xx'xxxxxxxxxx" == "xxxxxxxxxxxx...x''xxxxxxxxxx"
+E     Skipping 50 identical leading characters in diff, use -v to show
+E     - xxxxxxxxx''xxxxxxxxxx
+E     ?          -
+E     + xxxxxxxxx'xxxxxxxxxx
+_______________ test_embedded_double_single_quotes_roundtrip[60] _______________
+/tmp/tmpk1ixwwn0/test_generated.py:21: in test_embedded_double_single_quotes_roundtrip
+    assert roundtrip(value) == value
+E   assert "xxxxxxxxxxxx...xx'xxxxxxxxxx" == "xxxxxxxxxxxx...x''xxxxxxxxxx"
+E     Skipping 51 identical leading characters in diff, use -v to show
+E     - xxxxxxxxx''xxxxxxxxxx
+E     ?          -
+E     + xxxxxxxxx'xxxxxxxxxx
+_______________ test_embedded_double_single_quotes_roundtrip[61] _______________
+/tmp/tmpk1ixwwn0/test_generated.py:21: in test_embedded_double_single_quotes_roundtrip
+    assert roundtrip(value) == value
+E   assert "xxxxxxxxxxxx...xx'xxxxxxxxxx" == "xxxxxxxxxxxx...x''xxxxxxxxxx"
+E     Skipping 52 identical leading characters in diff, use -v to show
+E     - xxxxxxxxx''xxxxxxxxxx
+E     ?          -
+E     + xxxxxxxxx'xxxxxxxxxx
+_______________ test_embedded_double_single_quotes_roundtrip[62] _______________
+/tmp/tmpk1ixwwn0/test_generated.py:21: in test_embedded_double_single_quotes_roundtrip
+    assert roundtrip(value) == value
+E   assert "xxxxxxxxxxxx...xx'xxxxxxxxxx" == "xxxxxxxxxxxx...x''xxxxxxxxxx"
+E     Skipping 53 identical leading characters in diff, use -v to show
+E     - xxxxxxxxx''xxxxxxxxxx
+E     ?          -
+E     + xxxxxxxxx'xxxxxxxxxx
+_______________ test_embedded_double_single_quotes_roundtrip[63] _______________
+/tmp/tmpk1ixwwn0/test_generated.py:21: in test_embedded_double_single_quotes_roundtrip
+    assert roundtrip(value) == value
+E   assert "xxxxxxxxxxxx...xx'xxxxxxxxxx" == "xxxxxxxxxxxx...x''xxxxxxxxxx"
+E     Skipping 54 identical leading characters in diff, use -v to show
+E     - xxxxxxxxx''xxxxxxxxxx
+E     ?          -
+E     + xxxxxxxxx'xxxxxxxxxx
+_______________ test_embedded_double_single_quotes_roundtrip[65] _______________
+/tmp/tmpk1ixwwn0/test_generated.py:21: in test_embedded_double_single_quotes_roundtrip
+    assert roundtrip(value) == value
+E   assert "xxxxxxxxxxxx...xx'xxxxxxxxxx" == "xxxxxxxxxxxx...x''xxxxxxxxxx"
+E     Skipping 56 identical leading characters in diff, use -v to show
+E     - xxxxxxxxx''xxxxxxxxxx
+E     ?          -
+E     + xxxxxxxxx'xxxxxxxxxx
+_______________ test_embedded_double_single_quotes_roundtrip[67] _______________
+/tmp/tmpk1ixwwn0/test_generated.py:21: in test_embedded_double_single_quotes_roundtrip
+    assert roundtrip(value) == value
+E   assert "xxxxxxxxxxxx...xx'xxxxxxxxxx" == "xxxxxxxxxxxx...x''xxxxxxxxxx"
+E     Skipping 58 identical leading characters in diff, use -v to show
+E     - xxxxxxxxx''xxxxxxxxxx
+E     ?          -
+E     + xxxxxxxxx'xxxxxxxxxx
+_______________ test_embedded_double_single_quotes_roundtrip[68] _______________
+/tmp/tmpk1ixwwn0/test_generated.py:21: in test_embedded_double_single_quotes_roundtrip
+    assert roundtrip(value) == value
+E   assert "xxxxxxxxxxxx...xx'xxxxxxxxxx" == "xxxxxxxxxxxx...x''xxxxxxxxxx"
+E     Skipping 59 identical leading characters in diff, use -v to show
+E     - xxxxxxxxx''xxxxxxxxxx
+E     ?          -
+E     + xxxxxxxxx'xxxxxxxxxx
+_______________ test_embedded_double_single_quotes_roundtrip[69] _______________
+/tmp/tmpk1ixwwn0/test_generated.py:21: in test_embedded_double_single_quotes_roundtrip
+    assert roundtrip(value) == value
+E   assert "xxxxxxxxxxxx...xx'xxxxxxxxxx" == "xxxxxxxxxxxx...x''xxxxxxxxxx"
+E     Skipping 60 identical leading characters in diff, use -v to show
+E     - xxxxxxxxx''xxxxxxxxxx
+E     ?          -
+E     + xxxxxxxxx'xxxxxxxxxx
+_______________ test_embedded_double_single_quotes_roundtrip[70] _______________
+/tmp/tmpk1ixwwn0/test_generated.py:21: in test_embedded_double_single_quotes_roundtrip
+    assert roundtrip(value) == value
+E   assert "xxxxxxxxxxxx...xx'xxxxxxxxxx" == "xxxxxxxxxxxx...x''xxxxxxxxxx"
+E     Skipping 61 identical leading characters in diff, use -v to show
+E     - xxxxxxxxx''xxxxxxxxxx
+E     ?          -
+E     + xxxxxxxxx'xxxxxxxxxx
+_______________ test_embedded_double_single_quotes_roundtrip[71] _______________
+/tmp/tmpk1ixwwn0/test_generated.py:21: in test_embedded_double_single_quotes_roundtrip
+    assert roundtrip(value) == value
+E   assert "xxxxxxxxxxxx...xx'xxxxxxxxxx" == "xxxxxxxxxxxx...x''xxxxxxxxxx"
+E     Skipping 62 identical leading characters in diff, use -v to show
+E     - xxxxxxxxx''xxxxxxxxxx
+E     ?          -
+E     + xxxxxxxxx'xxxxxxxxxx
+_______________ test_embedded_double_single_quotes_roundtrip[72] _______________
+/tmp/tmpk1ixwwn0/test_generated.py:21: in test_embedded_double_single_quotes_roundtrip
+    assert roundtrip(value) == value
+E   assert "xxxxxxxxxxxx...xx'xxxxxxxxxx" == "xxxxxxxxxxxx...x''xxxxxxxxxx"
+E     Skipping 63 identical leading characters in diff, use -v to show
+E     - xxxxxxxxx''xxxxxxxxxx
+E     ?          -
+E     + xxxxxxxxx'xxxxxxxxxx
+_______________ test_embedded_double_single_quotes_roundtrip[73] _______________
+/tmp/tmpk1ixwwn0/test_generated.py:21: in test_embedded_double_single_quotes_roundtrip
+    assert roundtrip(value) == value
+E   assert "xxxxxxxxxxxx...xx'xxxxxxxxxx" == "xxxxxxxxxxxx...x''xxxxxxxxxx"
+E     Skipping 64 identical leading characters in diff, use -v to show
+E     - xxxxxxxxx''xxxxxxxxxx
+E     ?          -
+E     + xxxxxxxxx'xxxxxxxxxx
+_______________ test_embedded_double_single_quotes_roundtrip[74] _______________
+/tmp/tmpk1ixwwn0/test_generated.py:21: in test_embedded_double_single_quotes_roundtrip
+    assert roundtrip(value) == value
+E   assert "xxxxxxxxxxxx...xx'xxxxxxxxxx" == "xxxxxxxxxxxx...x''xxxxxxxxxx"
+E     Skipping 65 identical leading characters in diff, use -v to show
+E     - xxxxxxxxx''xxxxxxxxxx
+E     ?          -
+E     + xxxxxxxxx'xxxxxxxxxx
+_______________ test_embedded_double_single_quotes_roundtrip[75] _______________
+/tmp/tmpk1ixwwn0/test_generated.py:21: in test_embedded_double_single_quotes_roundtrip
+    assert roundtrip(value) == value
+E   assert "xxxxxxxxxxxx...xx'xxxxxxxxxx" == "xxxxxxxxxxxx...x''xxxxxxxxxx"
+E     Skipping 66 identical leading characters in diff, use -v to show
+E     - xxxxxxxxx''xxxxxxxxxx
+E     ?          -
+E     + xxxxxxxxx'xxxxxxxxxx
+_______________ test_embedded_double_single_quotes_roundtrip[76] _______________
+/tmp/tmpk1ixwwn0/test_generated.py:21: in test_embedded_double_single_quotes_roundtrip
+    assert roundtrip(value) == value
+E   assert "xxxxxxxxxxxx...xx'xxxxxxxxxx" == "xxxxxxxxxxxx...x''xxxxxxxxxx"
+E     Skipping 67 identical leading characters in diff, use -v to show
+E     - xxxxxxxxx''xxxxxxxxxx
+E     ?          -
+E     + xxxxxxxxx'xxxxxxxxxx
+_______________ test_embedded_double_single_quotes_roundtrip[77] _______________
+/tmp/tmpk1ixwwn0/test_generated.py:21: in test_embedded_double_single_quotes_roundtrip
+    assert roundtrip(value) == value
+E   assert "xxxxxxxxxxxx...xx'xxxxxxxxxx" == "xxxxxxxxxxxx...x''xxxxxxxxxx"
+E     Skipping 68 identical leading characters in diff, use -v to show
+E     - xxxxxxxxx''xxxxxxxxxx
+E     ?          -
+E     + xxxxxxxxx'xxxxxxxxxx
+_______________ test_embedded_double_single_quotes_roundtrip[78] _______________
+/tmp/tmpk1ixwwn0/test_generated.py:21: in test_embedded_double_single_quotes_roundtrip
+    assert roundtrip(value) == value
+E   assert "xxxxxxxxxxxx...xx'xxxxxxxxxx" == "xxxxxxxxxxxx...x''xxxxxxxxxx"
+E     Skipping 69 identical leading characters in diff, use -v to show
+E     - xxxxxxxxx''xxxxxxxxxx
+E     ?          -
+E     + xxxxxxxxx'xxxxxxxxxx
+_______________ test_embedded_double_single_quotes_roundtrip[79] _______________
+/tmp/tmpk1ixwwn0/test_generated.py:21: in test_embedded_double_single_quotes_roundtrip
+    assert roundtrip(value) == value
+E   assert "xxxxxxxxxxxx...xx'xxxxxxxxxx" == "xxxxxxxxxxxx...x''xxxxxxxxxx"
+E     Skipping 70 identical leading characters in diff, use -v to show
+E     - xxxxxxxxx''xxxxxxxxxx
+E     ?          -
+E     + xxxxxxxxx'xxxxxxxxxx
+_______________ test_embedded_double_single_quotes_roundtrip[80] _______________
+/tmp/tmpk1ixwwn0/test_generated.py:21: in test_embedded_double_single_quotes_roundtrip
+    assert roundtrip(value) == value
+E   assert "xxxxxxxxxxxx...xx'xxxxxxxxxx" == "xxxxxxxxxxxx...x''xxxxxxxxxx"
+E     Skipping 71 identical leading characters in diff, use -v to show
+E     - xxxxxxxxx''xxxxxxxxxx
+E     ?          -
+E     + xxxxxxxxx'xxxxxxxxxx
+_______________ test_embedded_double_single_quotes_roundtrip[81] _______________
+/tmp/tmpk1ixwwn0/test_generated.py:21: in test_embedded_double_single_quotes_roundtrip
+    assert roundtrip(value) == value
+E   assert "xxxxxxxxxxxx...xx'xxxxxxxxxx" == "xxxxxxxxxxxx...x''xxxxxxxxxx"
+E     Skipping 72 identical leading characters in diff, use -v to show
+E     - xxxxxxxxx''xxxxxxxxxx
+E     ?          -
+E     + xxxxxxxxx'xxxxxxxxxx
+_______________ test_embedded_double_single_quotes_roundtrip[82] _______________
+/tmp/tmpk1ixwwn0/test_generated.py:21: in test_embedded_double_single_quotes_roundtrip
+    assert roundtrip(value) == value
+E   assert "xxxxxxxxxxxx...xx'xxxxxxxxxx" == "xxxxxxxxxxxx...x''xxxxxxxxxx"
+E     Skipping 73 identical leading characters in diff, use -v to show
+E     - xxxxxxxxx''xxxxxxxxxx
+E     ?          -
+E     + xxxxxxxxx'xxxxxxxxxx
+_______________ test_embedded_double_single_quotes_roundtrip[83] _______________
+/tmp/tmpk1ixwwn0/test_generated.py:21: in test_embedded_double_single_quotes_roundtrip
+    assert roundtrip(value) == value
+E   assert "xxxxxxxxxxxx...xx'xxxxxxxxxx" == "xxxxxxxxxxxx...x''xxxxxxxxxx"
+E     Skipping 74 identical leading characters in diff, use -v to show
+E     - xxxxxxxxx''xxxxxxxxxx
+E     ?          -
+E     + xxxxxxxxx'xxxxxxxxxx
+_______________ test_embedded_double_single_quotes_roundtrip[84] _______________
+/tmp/tmpk1ixwwn0/test_generated.py:21: in test_embedded_double_single_quotes_roundtrip
+    assert roundtrip(value) == value
+E   assert "xxxxxxxxxxxx...xx'xxxxxxxxxx" == "xxxxxxxxxxxx...x''xxxxxxxxxx"
+E     Skipping 75 identical leading characters in diff, use -v to show
+E     - xxxxxxxxx''xxxxxxxxxx
+E     ?          -
+E     + xxxxxxxxx'xxxxxxxxxx
+_______________ test_embedded_double_single_quotes_roundtrip[85] _______________
+/tmp/tmpk1ixwwn0/test_generated.py:21: in test_embedded_double_single_quotes_roundtrip
+    assert roundtrip(value) == value
+E   assert "xxxxxxxxxxxx...xx'xxxxxxxxxx" == "xxxxxxxxxxxx...x''xxxxxxxxxx"
+E     Skipping 76 identical leading characters in diff, use -v to show
+E     - xxxxxxxxx''xxxxxxxxxx
+E     ?          -
+E     + xxxxxxxxx'xxxxxxxxxx
+_______________ test_embedded_double_single_quotes_roundtrip[86] _______________
+/tmp/tmpk1ixwwn0/test_generated.py:21: in test_embedded_double_single_quotes_roundtrip
+    assert roundtrip(value) == value
+E   assert "xxxxxxxxxxxx...xx'xxxxxxxxxx" == "xxxxxxxxxxxx...x''xxxxxxxxxx"
+E     Skipping 77 identical leading characters in diff, use -v to show
+E     - xxxxxxxxx''xxxxxxxxxx
+E     ?          -
+E     + xxxxxxxxx'xxxxxxxxxx
+_______________ test_embedded_double_single_quotes_roundtrip[87] _______________
+/tmp/tmpk1ixwwn0/test_generated.py:21: in test_embedded_double_single_quotes_roundtrip
+    assert roundtrip(value) == value
+E   assert "xxxxxxxxxxxx...xx'xxxxxxxxxx" == "xxxxxxxxxxxx...x''xxxxxxxxxx"
+E     Skipping 78 identical leading characters in diff, use -v to show
+E     - xxxxxxxxx''xxxxxxxxxx
+E     ?          -
+E     + xxxxxxxxx'xxxxxxxxxx
+_______________ test_embedded_double_single_quotes_roundtrip[88] _______________
+/tmp/tmpk1ixwwn0/test_generated.py:21: in test_embedded_double_single_quotes_roundtrip
+    assert roundtrip(value) == value
+E   assert "xxxxxxxxxxxx...xx'xxxxxxxxxx" == "xxxxxxxxxxxx...x''xxxxxxxxxx"
+E     Skipping 79 identical leading characters in diff, use -v to show
+E     - xxxxxxxxx''xxxxxxxxxx
+E     ?          -
+E     + xxxxxxxxx'xxxxxxxxxx
+_______________ test_embedded_double_single_quotes_roundtrip[89] _______________
+/tmp/tmpk1ixwwn0/test_generated.py:21: in test_embedded_double_single_quotes_roundtrip
+    assert roundtrip(value) == value
+E   assert "xxxxxxxxxxxx...xx'xxxxxxxxxx" == "xxxxxxxxxxxx...x''xxxxxxxxxx"
+E     Skipping 80 identical leading characters in diff, use -v to show
+E     - xxxxxxxxx''xxxxxxxxxx
+E     ?          -
+E     + xxxxxxxxx'xxxxxxxxxx
+_______________ test_embedded_double_single_quotes_roundtrip[90] _______________
+/tmp/tmpk1ixwwn0/test_generated.py:21: in test_embedded_double_single_quotes_roundtrip
+    assert roundtrip(value) == value
+E   assert "xxxxxxxxxxxx...xx'xxxxxxxxxx" == "xxxxxxxxxxxx...x''xxxxxxxxxx"
+E     Skipping 81 identical leading characters in diff, use -v to show
+E     - xxxxxxxxx''xxxxxxxxxx
+E     ?          -
+E     + xxxxxxxxx'xxxxxxxxxx
+_________ test_quote_roundtrip_is_stable_across_repeated_serialization _________
+/tmp/tmpk1ixwwn0/test_generated.py:52: in test_quote_roundtrip_is_stable_across_repeated_serialization
+    assert card.value == original
+E   assert "xxxxxxxxxxxx...xx'xxxxxxxxxx" == "xxxxxxxxxxxx...x''xxxxxxxxxx"
+E     Skipping 58 identical leading characters in diff, use -v to show
+E     - xxxxxxxxx''xxxxxxxxxx
+E     ?          -
+E     + xxxxxxxxx'xxxxxxxxxx
+--------------- generated xml file: /tmp/tmpk1ixwwn0/report.xml ----------------
+=========================== short test summary info ============================
+FAILED ../tmp/tmpk1ixwwn0/test_generated.py::test_trailing_double_single_quotes_roundtrip[65]
+FAILED ../tmp/tmpk1ixwwn0/test_generated.py::test_trailing_double_single_quotes_roundtrip[67]
+FAILED ../tmp/tmpk1ixwwn0/test_generated.py::test_trailing_double_single_quotes_roundtrip[68]
+FAILED ../tmp/tmpk1ixwwn0/test_generated.py::test_trailing_double_single_quotes_roundtrip[69]
+FAILED ../tmp/tmpk1ixwwn0/test_generated.py::test_trailing_double_single_quotes_roundtrip[70]
+FAILED ../tmp/tmpk1ixwwn0/test_generated.py::test_trailing_double_single_quotes_roundtrip[71]
+FAILED ../tmp/tmpk1ixwwn0/test_generated.py::test_trailing_double_single_quotes_roundtrip[72]
+FAILED ../tmp/tmpk1ixwwn0/test_generated.py::test_trailing_double_single_quotes_roundtrip[73]
+FAILED ../tmp/tmpk1ixwwn0/test_generated.py::test_trailing_double_single_quotes_roundtrip[74]
+FAILED ../tmp/tmpk1ixwwn0/test_generated.py::test_trailing_double_single_quotes_roundtrip[75]
+FAILED ../tmp/tmpk1ixwwn0/test_generated.py::test_trailing_double_single_quotes_roundtrip[76]
+FAILED ../tmp/tmpk1ixwwn0/test_generated.py::test_trailing_double_single_quotes_roundtrip[77]
+FAILED ../tmp/tmpk1ixwwn0/test_generated.py::test_trailing_double_single_quotes_roundtrip[78]
+FAILED ../tmp/tmpk1ixwwn0/test_generated.py::test_trailing_double_single_quotes_roundtrip[79]
+FAILED ../tmp/tmpk1ixwwn0/test_generated.py::test_trailing_double_single_quotes_roundtrip[80]
+FAILED ../tmp/tmpk1ixwwn0/test_generated.py::test_trailing_double_single_quotes_roundtrip[81]
+FAILED ../tmp/tmpk1ixwwn0/test_generated.py::test_trailing_double_single_quotes_roundtrip[82]
+FAILED ../tmp/tmpk1ixwwn0/test_generated.py::test_trailing_double_single_quotes_roundtrip[83]
+FAILED ../tmp/tmpk1ixwwn0/test_generated.py::test_trailing_double_single_quotes_roundtrip[84]
+FAILED ../tmp/tmpk1ixwwn0/test_generated.py::test_trailing_double_single_quotes_roundtrip[85]
+FAILED ../tmp/tmpk1ixwwn0/test_generated.py::test_trailing_double_single_quotes_roundtrip[86]
+FAILED ../tmp/tmpk1ixwwn0/test_generated.py::test_trailing_double_single_quotes_roundtrip[87]
+FAILED ../tmp/tmpk1ixwwn0/test_generated.py::test_trailing_double_single_quotes_roundtrip[88]
+FAILED ../tmp/tmpk1ixwwn0/test_generated.py::test_trailing_double_single_quotes_roundtrip[89]
+FAILED ../tmp/tmpk1ixwwn0/test_generated.py::test_trailing_double_single_quotes_roundtrip[90]
+FAILED ../tmp/tmpk1ixwwn0/test_generated.py::test_trailing_double_single_quotes_roundtrip[91]
+FAILED ../tmp/tmpk1ixwwn0/test_generated.py::test_trailing_double_single_quotes_roundtrip[92]
+FAILED ../tmp/tmpk1ixwwn0/test_generated.py::test_trailing_double_single_quotes_roundtrip[93]
+FAILED ../tmp/tmpk1ixwwn0/test_generated.py::test_trailing_double_single_quotes_roundtrip[94]
+FAILED ../tmp/tmpk1ixwwn0/test_generated.py::test_trailing_double_single_quotes_roundtrip[95]
+FAILED ../tmp/tmpk1ixwwn0/test_generated.py::test_trailing_double_single_quotes_roundtrip[96]
+FAILED ../tmp/tmpk1ixwwn0/test_generated.py::test_trailing_double_single_quotes_roundtrip[97]
+FAILED ../tmp/tmpk1ixwwn0/test_generated.py::test_trailing_double_single_quotes_roundtrip[98]
+FAILED ../tmp/tmpk1ixwwn0/test_generated.py::test_trailing_double_single_quotes_roundtrip[99]
+FAILED ../tmp/tmpk1ixwwn0/test_generated.py::test_trailing_double_single_quotes_roundtrip[100]
+FAILED ../tmp/tmpk1ixwwn0/test_generated.py::test_embedded_double_single_quotes_roundtrip[55]
+FAILED ../tmp/tmpk1ixwwn0/test_generated.py::test_embedded_double_single_quotes_roundtrip[56]
+FAILED ../tmp/tmpk1ixwwn0/test_generated.py::test_embedded_double_single_quotes_roundtrip[57]
+FAILED ../tmp/tmpk1ixwwn0/test_generated.py::test_embedded_double_single_quotes_roundtrip[58]
+FAILED ../tmp/tmpk1ixwwn0/test_generated.py::test_embedded_double_single_quotes_roundtrip[59]
+FAILED ../tmp/tmpk1ixwwn0/test_generated.py::test_embedded_double_single_quotes_roundtrip[60]
+FAILED ../tmp/tmpk1ixwwn0/test_generated.py::test_embedded_double_single_quotes_roundtrip[61]
+FAILED ../tmp/tmpk1ixwwn0/test_generated.py::test_embedded_double_single_quotes_roundtrip[62]
+FAILED ../tmp/tmpk1ixwwn0/test_generated.py::test_embedded_double_single_quotes_roundtrip[63]
+FAILED ../tmp/tmpk1ixwwn0/test_generated.py::test_embedded_double_single_quotes_roundtrip[65]
+FAILED ../tmp/tmpk1ixwwn0/test_generated.py::test_embedded_double_single_quotes_roundtrip[67]
+FAILED ../tmp/tmpk1ixwwn0/test_generated.py::test_embedded_double_single_quotes_roundtrip[68]
+FAILED ../tmp/tmpk1ixwwn0/test_generated.py::test_embedded_double_single_quotes_roundtrip[69]
+FAILED ../tmp/tmpk1ixwwn0/test_generated.py::test_embedded_double_single_quotes_roundtrip[70]
+FAILED ../tmp/tmpk1ixwwn0/test_generated.py::test_embedded_double_single_quotes_roundtrip[71]
+FAILED ../tmp/tmpk1ixwwn0/test_generated.py::test_embedded_double_single_quotes_roundtrip[72]
+FAILED ../tmp/tmpk1ixwwn0/test_generated.py::test_embedded_double_single_quotes_roundtrip[73]
+FAILED ../tmp/tmpk1ixwwn0/test_generated.py::test_embedded_double_single_quotes_roundtrip[74]
+FAILED ../tmp/tmpk1ixwwn0/test_generated.py::test_embedded_double_single_quotes_roundtrip[75]
+FAILED ../tmp/tmpk1ixwwn0/test_generated.py::test_embedded_double_single_quotes_roundtrip[76]
+FAILED ../tmp/tmpk1ixwwn0/test_generated.py::test_embedded_double_single_quotes_roundtrip[77]
+FAILED ../tmp/tmpk1ixwwn0/test_generated.py::test_embedded_double_single_quotes_roundtrip[78]
+FAILED ../tmp/tmpk1ixwwn0/test_generated.py::test_embedded_double_single_quotes_roundtrip[79]
+FAILED ../tmp/tmpk1ixwwn0/test_generated.py::test_embedded_double_single_quotes_roundtrip[80]
+FAILED ../tmp/tmpk1ixwwn0/test_generated.py::test_embedded_double_single_quotes_roundtrip[81]
+FAILED ../tmp/tmpk1ixwwn0/test_generated.py::test_embedded_double_single_quotes_roundtrip[82]
+FAILED ../tmp/tmpk1ixwwn0/test_generated.py::test_embedded_double_single_quotes_roundtrip[83]
+FAILED ../tmp/tmpk1ixwwn0/test_generated.py::test_embedded_double_single_quotes_roundtrip[84]
+FAILED ../tmp/tmpk1ixwwn0/test_generated.py::test_embedded_double_single_quotes_roundtrip[85]
+FAILED ../tmp/tmpk1ixwwn0/test_generated.py::test_embedded_double_single_quotes_roundtrip[86]
+FAILED ../tmp/tmpk1ixwwn0/test_generated.py::test_embedded_double_single_quotes_roundtrip[87]
+FAILED ../tmp/tmpk1ixwwn0/test_generated.py::test_embedded_double_single_quotes_roundtrip[88]
+FAILED ../tmp/tmpk1ixwwn0/test_generated.py::test_embedded_double_single_quotes_roundtrip[89]
+FAILED ../tmp/tmpk1ixwwn0/test_generated.py::test_embedded_double_single_quotes_roundtrip[90]
+FAILED ../tmp/tmpk1ixwwn0/test_generated.py::test_quote_roundtrip_is_stable_across_repeated_serialization
+70 failed, 93 passed in 0.74s
+VERDICT {"score": 0.5705521472392638, "passed": 93, "cases": 163, "exit": 1}

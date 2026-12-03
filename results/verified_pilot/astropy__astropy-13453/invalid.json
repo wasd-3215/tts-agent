@@ -1,0 +1,9 @@
+{
+  "status": "candidate_apply_failed",
+  "instance_id": "astropy__astropy-13453",
+  "control": "invalid",
+  "base_commit": "19cc80471739bcb67b7e8099246b391c355023ee",
+  "image": "swebench/sweb.eval.x86_64.astropy_1776_astropy-13453:latest",
+  "container_exit": 0,
+  "image_id": "sha256:466329fbdcabb164b2fd24ae50a32f456366e53d29bee24899a604d0cab272d3"
+}

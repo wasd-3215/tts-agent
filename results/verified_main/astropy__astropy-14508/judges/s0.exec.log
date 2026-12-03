@@ -1,0 +1,39 @@
+FFF...FF...                                                              [100%]
+=================================== FAILURES ===================================
+_______ test_hierarch_float_card_preserves_full_comment_without_warning ________
+/tmp/tmpojouq0a4/test_generated.py:16: in test_hierarch_float_card_preserves_full_comment_without_warning
+    warnings.simplefilter("error", fits.VerifyWarning)
+E   AttributeError: module 'astropy.io.fits' has no attribute 'VerifyWarning'
+___ test_float_values_use_short_python_representation_when_it_fits[0.009125] ___
+/tmp/tmpojouq0a4/test_generated.py:35: in test_float_values_use_short_python_representation_when_it_fits
+    assert value_field == str(value)
+E   AssertionError: assert '0.009124999999999999' == '0.009125'
+E     - 0.009125
+E     + 0.009124999999999999
+__ test_float_values_use_short_python_representation_when_it_fits[-0.009125] ___
+/tmp/tmpojouq0a4/test_generated.py:35: in test_float_values_use_short_python_representation_when_it_fits
+    assert value_field == str(value)
+E   AssertionError: assert '-0.00912499999999999' == '-0.009125'
+E     - -0.009125
+E     + -0.00912499999999999
+_ test_float_values_use_short_python_representation_when_it_fits[0.12345678901234566] _
+/tmp/tmpojouq0a4/test_generated.py:35: in test_float_values_use_short_python_representation_when_it_fits
+    assert value_field == str(value)
+E   AssertionError: assert '0.1234567890123457' == '0.12345678901234566'
+E     - 0.12345678901234566
+E     ?                  ^^
+E     + 0.1234567890123457
+E     ?                  ^
+______ test_float_requiring_long_representation_still_fits_and_roundtrips ______
+/tmp/tmpojouq0a4/test_generated.py:44: in test_float_requiring_long_representation_still_fits_and_roundtrips
+    warnings.simplefilter("error", fits.VerifyWarning)
+E   AttributeError: module 'astropy.io.fits' has no attribute 'VerifyWarning'
+--------------- generated xml file: /tmp/tmpojouq0a4/report.xml ----------------
+=========================== short test summary info ============================
+FAILED ../tmp/tmpojouq0a4/test_generated.py::test_hierarch_float_card_preserves_full_comment_without_warning
+FAILED ../tmp/tmpojouq0a4/test_generated.py::test_float_values_use_short_python_representation_when_it_fits[0.009125]
+FAILED ../tmp/tmpojouq0a4/test_generated.py::test_float_values_use_short_python_representation_when_it_fits[-0.009125]
+FAILED ../tmp/tmpojouq0a4/test_generated.py::test_float_values_use_short_python_representation_when_it_fits[0.12345678901234566]
+FAILED ../tmp/tmpojouq0a4/test_generated.py::test_float_requiring_long_representation_still_fits_and_roundtrips
+5 failed, 6 passed in 0.20s
+VERDICT {"score": 0.5454545454545454, "passed": 6, "cases": 11, "exit": 1}

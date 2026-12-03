@@ -1,0 +1,13 @@
+.........F                                                               [100%]
+=================================== FAILURES ===================================
+____ test_long_python_float_representation_still_produces_a_parseable_card _____
+/tmp/tmp0iteog7t/test_generated.py:72: in test_long_python_float_representation_still_produces_a_parseable_card
+    assert math.isclose(restored, value, rel_tol=1e-15, abs_tol=0.0)
+E   assert False
+E    +  where False = <built-in function isclose>(1.23456789012345e-05, 1.2345678901234568e-05, rel_tol=1e-15, abs_tol=0.0)
+E    +    where <built-in function isclose> = math.isclose
+--------------- generated xml file: /tmp/tmp0iteog7t/report.xml ----------------
+=========================== short test summary info ============================
+FAILED ../tmp/tmp0iteog7t/test_generated.py::test_long_python_float_representation_still_produces_a_parseable_card
+1 failed, 9 passed in 0.16s
+VERDICT {"score": 0.9, "passed": 9, "cases": 10, "exit": 1}

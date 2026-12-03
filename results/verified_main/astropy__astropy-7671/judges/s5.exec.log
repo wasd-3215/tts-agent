@@ -1,0 +1,25 @@
+FF...                                                                    [100%]
+--------------- generated xml file: /tmp/tmpuljf9dvw/report.xml ----------------
+=================================== FAILURES ===================================
+______________ test_minversion_compares_release_with_dev_version _______________
+/tmp/tmpuljf9dvw/test_generated.py:18: in test_minversion_compares_release_with_dev_version
+    assert minversion(module, "1.14dev")
+astropy/utils/introspection.py:143: in minversion
+    return LooseVersion(have_version) >= LooseVersion(version)
+/opt/miniconda3/envs/testbed/lib/python3.6/distutils/version.py:70: in __ge__
+    c = self._cmp(other)
+/opt/miniconda3/envs/testbed/lib/python3.6/distutils/version.py:337: in _cmp
+    if self.version < other.version:
+E   TypeError: '<' not supported between instances of 'int' and 'str'
+_____________ test_minversion_dev_comparison_without_pkg_resources _____________
+/tmp/tmpuljf9dvw/test_generated.py:27: in test_minversion_dev_comparison_without_pkg_resources
+    assert minversion(module, "1.14dev")
+astropy/utils/introspection.py:143: in minversion
+    return LooseVersion(have_version) >= LooseVersion(version)
+/opt/miniconda3/envs/testbed/lib/python3.6/distutils/version.py:70: in __ge__
+    c = self._cmp(other)
+/opt/miniconda3/envs/testbed/lib/python3.6/distutils/version.py:337: in _cmp
+    if self.version < other.version:
+E   TypeError: '<' not supported between instances of 'int' and 'str'
+2 failed, 3 passed in 0.04 seconds
+VERDICT {"score": 0.6, "passed": 3, "cases": 5, "exit": 1}

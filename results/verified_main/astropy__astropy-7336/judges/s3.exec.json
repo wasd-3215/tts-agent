@@ -1,0 +1,7 @@
+{
+  "fingerprint": "25e75def171d9c0b5a4df38247d92b55081f7a07241ae221cad15c902a2bba64",
+  "model": "kimi-k3.1-pro",
+  "reply": "```python\nimport pytest\nimport astropy.units as u\n\n\ndef test_quantity_input_function_with_none_return_annotation():\n    @u.quantity_input\n    def consume(voltage: u.V) -> None:\n        pass\n\n    assert consume(1.0 * u.V) is None\n\n\ndef test_quantity_input_constructor_with_none_return_annotation():\n    class Device:\n        @u.quantity_input\n        def __init__(self, voltage: u.V) -> None:\n            self.voltage = voltage\n\n    device = Device(2.5 * u.V)\n    assert isinstance(device, Device)\n    assert device.voltage == 2.5 * u.V\n\n\ndef test_none_return_annotation_still_validates_argument_units():\n    @u.quantity_input\n    def consume(voltage: u.V) -> None:\n        pass\n\n    with pytest.raises(u.UnitsError):\n        consume(1.0 * u.A)\n\n\ndef test_quantity_return_annotation_still_converts_result():\n    @u.quantity_input\n    def convert_angle(angle: u.arcsec) -> u.deg:\n        return angle\n\n    result = convert_angle(3600.0 * u.arcsec)\n    assert result.unit is u.deg\n    assert result.value == pytest.approx(1.0)\n\n\ndef test_missing_return_annotation_behavior_is_unchanged():\n    @u.quantity_input\n    def identity(voltage: u.V):\n        return voltage\n\n    value = 3.0 * u.V\n    assert identity(value) is value\n```",
+  "input_tokens": 944,
+  "output_tokens": 734
+}

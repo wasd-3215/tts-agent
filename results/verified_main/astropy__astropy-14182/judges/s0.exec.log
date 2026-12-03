@@ -1,0 +1,63 @@
+.FFF                                                                     [100%]
+=================================== FAILURES ===================================
+_________________ test_rst_supports_name_and_unit_header_rows __________________
+/tmp/tmponj78fwe/test_generated.py:31: in test_rst_supports_name_and_unit_header_rows
+    assert write_rst(make_table(), header_rows=["name", "unit"]) == (
+/tmp/tmponj78fwe/test_generated.py:15: in write_rst
+    table.write(output, format="ascii.rst", **kwargs)
+astropy/table/connect.py:130: in __call__
+    self.registry.write(instance, *args, **kwargs)
+astropy/io/registry/core.py:385: in write
+    return writer(data, *args, **kwargs)
+astropy/io/ascii/connect.py:28: in io_write
+    return write(table, filename, **kwargs)
+astropy/io/ascii/ui.py:975: in write
+    writer = get_writer(Writer=Writer, fast_writer=fast_writer, **kwargs)
+astropy/io/ascii/ui.py:901: in get_writer
+    writer = core._get_writer(Writer, fast_writer, **kwargs)
+astropy/io/ascii/core.py:1815: in _get_writer
+    writer = Writer(**writer_kwargs)
+E   TypeError: __init__() got an unexpected keyword argument 'header_rows'
+______________ test_rst_header_rows_can_be_selected_and_reordered ______________
+/tmp/tmponj78fwe/test_generated.py:45: in test_rst_header_rows_can_be_selected_and_reordered
+    assert write_rst(table, header_rows=["unit"]) == (
+/tmp/tmponj78fwe/test_generated.py:15: in write_rst
+    table.write(output, format="ascii.rst", **kwargs)
+astropy/table/connect.py:130: in __call__
+    self.registry.write(instance, *args, **kwargs)
+astropy/io/registry/core.py:385: in write
+    return writer(data, *args, **kwargs)
+astropy/io/ascii/connect.py:28: in io_write
+    return write(table, filename, **kwargs)
+astropy/io/ascii/ui.py:975: in write
+    writer = get_writer(Writer=Writer, fast_writer=fast_writer, **kwargs)
+astropy/io/ascii/ui.py:901: in get_writer
+    writer = core._get_writer(Writer, fast_writer, **kwargs)
+astropy/io/ascii/core.py:1815: in _get_writer
+    writer = Writer(**writer_kwargs)
+E   TypeError: __init__() got an unexpected keyword argument 'header_rows'
+_ test_rst_empty_header_rows_matches_default_and_does_not_affect_later_writes __
+/tmp/tmponj78fwe/test_generated.py:67: in test_rst_empty_header_rows_matches_default_and_does_not_affect_later_writes
+    assert write_rst(table, header_rows=[]) == default
+/tmp/tmponj78fwe/test_generated.py:15: in write_rst
+    table.write(output, format="ascii.rst", **kwargs)
+astropy/table/connect.py:130: in __call__
+    self.registry.write(instance, *args, **kwargs)
+astropy/io/registry/core.py:385: in write
+    return writer(data, *args, **kwargs)
+astropy/io/ascii/connect.py:28: in io_write
+    return write(table, filename, **kwargs)
+astropy/io/ascii/ui.py:975: in write
+    writer = get_writer(Writer=Writer, fast_writer=fast_writer, **kwargs)
+astropy/io/ascii/ui.py:901: in get_writer
+    writer = core._get_writer(Writer, fast_writer, **kwargs)
+astropy/io/ascii/core.py:1815: in _get_writer
+    writer = Writer(**writer_kwargs)
+E   TypeError: __init__() got an unexpected keyword argument 'header_rows'
+--------------- generated xml file: /tmp/tmponj78fwe/report.xml ----------------
+=========================== short test summary info ============================
+FAILED ../tmp/tmponj78fwe/test_generated.py::test_rst_supports_name_and_unit_header_rows
+FAILED ../tmp/tmponj78fwe/test_generated.py::test_rst_header_rows_can_be_selected_and_reordered
+FAILED ../tmp/tmponj78fwe/test_generated.py::test_rst_empty_header_rows_matches_default_and_does_not_affect_later_writes
+3 failed, 1 passed in 0.71s
+VERDICT {"score": 0.25, "passed": 1, "cases": 4, "exit": 1}

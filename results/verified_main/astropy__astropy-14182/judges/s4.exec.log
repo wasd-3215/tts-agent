@@ -1,0 +1,50 @@
+FFFF                                                                     [100%]
+=================================== FAILURES ===================================
+_____________________ test_rst_default_output_is_unchanged _____________________
+/tmp/tmpyw4eytt4/test_generated.py:14: in test_rst_default_output_is_unchanged
+    output = make_table().write(format="ascii.rst")
+astropy/table/connect.py:130: in __call__
+    self.registry.write(instance, *args, **kwargs)
+astropy/io/registry/core.py:385: in write
+    return writer(data, *args, **kwargs)
+E   TypeError: io_write() missing 1 required positional argument: 'filename'
+_________________ test_rst_supports_name_and_unit_header_rows __________________
+/tmp/tmpyw4eytt4/test_generated.py:27: in test_rst_supports_name_and_unit_header_rows
+    make_table().write(
+astropy/table/connect.py:130: in __call__
+    self.registry.write(instance, *args, **kwargs)
+astropy/io/registry/core.py:385: in write
+    return writer(data, *args, **kwargs)
+astropy/io/ascii/connect.py:28: in io_write
+    return write(table, filename, **kwargs)
+astropy/io/ascii/ui.py:975: in write
+    writer = get_writer(Writer=Writer, fast_writer=fast_writer, **kwargs)
+astropy/io/ascii/ui.py:901: in get_writer
+    writer = core._get_writer(Writer, fast_writer, **kwargs)
+astropy/io/ascii/core.py:1815: in _get_writer
+    writer = Writer(**writer_kwargs)
+E   TypeError: __init__() got an unexpected keyword argument 'header_rows'
+__________________ test_rst_supports_a_subset_of_header_rows ___________________
+/tmp/tmpyw4eytt4/test_generated.py:43: in test_rst_supports_a_subset_of_header_rows
+    output = make_table().write(format="ascii.rst", header_rows=["unit"])
+astropy/table/connect.py:130: in __call__
+    self.registry.write(instance, *args, **kwargs)
+astropy/io/registry/core.py:385: in write
+    return writer(data, *args, **kwargs)
+E   TypeError: io_write() missing 1 required positional argument: 'filename'
+__________________ test_rst_supports_an_empty_header_row_list __________________
+/tmp/tmpyw4eytt4/test_generated.py:56: in test_rst_supports_an_empty_header_row_list
+    output = make_table().write(format="ascii.rst", header_rows=[])
+astropy/table/connect.py:130: in __call__
+    self.registry.write(instance, *args, **kwargs)
+astropy/io/registry/core.py:385: in write
+    return writer(data, *args, **kwargs)
+E   TypeError: io_write() missing 1 required positional argument: 'filename'
+--------------- generated xml file: /tmp/tmpyw4eytt4/report.xml ----------------
+=========================== short test summary info ============================
+FAILED ../tmp/tmpyw4eytt4/test_generated.py::test_rst_default_output_is_unchanged
+FAILED ../tmp/tmpyw4eytt4/test_generated.py::test_rst_supports_name_and_unit_header_rows
+FAILED ../tmp/tmpyw4eytt4/test_generated.py::test_rst_supports_a_subset_of_header_rows
+FAILED ../tmp/tmpyw4eytt4/test_generated.py::test_rst_supports_an_empty_header_row_list
+4 failed in 0.62s
+VERDICT {"score": 0.0, "passed": 0, "cases": 4, "exit": 1}

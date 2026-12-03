@@ -1,0 +1,35 @@
+FFFF.                                                                    [100%]
+=================================== FAILURES ===================================
+_______________________ test_html_formatting_with_lambda _______________________
+/tmp/tmpmjr6hmj7/test_generated.py:17: in test_html_formatting_with_lambda
+    assert "1.24e-24" in html_output
+E   assert '1.24e-24' in '<html>\n <head>\n  <meta charset="utf-8"/>\n  <meta content="text/html;charset=UTF-8" http-equiv="Content-type"/>\n <...>2</td>\n   </tr>\n   <tr>\n    <td>3.2348748432e-15</td>\n    <td>4</td>\n   </tr>\n  </table>\n </body>\n</html>\n\n'
+___________________ test_html_formatting_with_string_format ____________________
+/tmp/tmpmjr6hmj7/test_generated.py:38: in test_html_formatting_with_string_format
+    assert "1.23456789" not in html_output
+E   AssertionError: assert '1.23456789' not in '<html>\n <h...n</html>\n\n'
+E     '1.23456789' is contained here:
+E       >
+E           <td>1.23456789</td>
+E           <td>10</td>
+E          </tr>
+E          <tr>
+E           <td>2.3456789</td>...
+E     
+E     ...Full output truncated (6 lines hidden), use '-vv' to show
+____________________ test_html_formatting_multiple_columns _____________________
+/tmp/tmpmjr6hmj7/test_generated.py:54: in test_html_formatting_multiple_columns
+    assert "010" in html_output
+E   assert '010' in '<html>\n <head>\n  <meta charset="utf-8"/>\n  <meta content="text/html;charset=UTF-8" http-equiv="Content-type"/>\n <...  <td>10</td>\n   </tr>\n   <tr>\n    <td>2.3456789</td>\n    <td>20</td>\n   </tr>\n  </table>\n </body>\n</html>\n\n'
+_______________________ test_html_formatting_no_formats ________________________
+/tmp/tmpmjr6hmj7/test_generated.py:71: in test_html_formatting_no_formats
+    assert "2.34567890" in html_output
+E   assert '2.34567890' in '<html>\n <head>\n  <meta charset="utf-8"/>\n  <meta content="text/html;charset=UTF-8" http-equiv="Content-type"/>\n <...  <td>10</td>\n   </tr>\n   <tr>\n    <td>2.3456789</td>\n    <td>20</td>\n   </tr>\n  </table>\n </body>\n</html>\n\n'
+--------------- generated xml file: /tmp/tmpmjr6hmj7/report.xml ----------------
+=========================== short test summary info ============================
+FAILED ../tmp/tmpmjr6hmj7/test_generated.py::test_html_formatting_with_lambda
+FAILED ../tmp/tmpmjr6hmj7/test_generated.py::test_html_formatting_with_string_format
+FAILED ../tmp/tmpmjr6hmj7/test_generated.py::test_html_formatting_multiple_columns
+FAILED ../tmp/tmpmjr6hmj7/test_generated.py::test_html_formatting_no_formats
+4 failed, 1 passed in 0.68s
+VERDICT {"score": 0.2, "passed": 1, "cases": 5, "exit": 1}

@@ -1,0 +1,74 @@
+F.FF.                                                                    [100%]
+=================================== FAILURES ===================================
+__________________ test_quantity_array_ufunc_not_implemented ___________________
+astropy/units/quantity_helper/converters.py:197: in converters_and_unit
+    if can_have_arbitrary_unit(args[i]):
+astropy/units/quantity_helper/converters.py:138: in can_have_arbitrary_unit
+    return np.all(np.logical_or(np.equal(value, 0.0), ~np.isfinite(value)))
+E   TypeError: operand type(s) all returned NotImplemented from __array_ufunc__(<ufunc 'equal'>, '__call__', <test_generated.test_quantity_array_ufunc_not_implemented.<locals>.DuckArray object at 0x7eadfd219b20>, 0.0): 'DuckArray', 'float'
+
+During handling of the above exception, another exception occurred:
+/tmp/tmpc4s668lw/test_generated.py:41: in test_quantity_array_ufunc_not_implemented
+    result = (1 * u.m) + duck_array
+astropy/units/quantity.py:643: in __array_ufunc__
+    converters, unit = converters_and_unit(function, method, *inputs)
+astropy/units/quantity_helper/converters.py:208: in converters_and_unit
+    raise TypeError(
+E   TypeError: Unsupported operand type(s) for ufunc add: 'Quantity,DuckArray'
+________________ test_quantity_array_ufunc_reflected_operations ________________
+astropy/units/quantity_helper/converters.py:197: in converters_and_unit
+    if can_have_arbitrary_unit(args[i]):
+astropy/units/quantity_helper/converters.py:138: in can_have_arbitrary_unit
+    return np.all(np.logical_or(np.equal(value, 0.0), ~np.isfinite(value)))
+E   TypeError: operand type(s) all returned NotImplemented from __array_ufunc__(<ufunc 'equal'>, '__call__', <test_generated.test_quantity_array_ufunc_reflected_operations.<locals>.SimpleDuckArray object at 0x7eadfd24ae20>, 0.0): 'SimpleDuckArray', 'float'
+
+During handling of the above exception, another exception occurred:
+/tmp/tmpc4s668lw/test_generated.py:86: in test_quantity_array_ufunc_reflected_operations
+    result = (1 * u.m) + duck_array
+astropy/units/quantity.py:643: in __array_ufunc__
+    converters, unit = converters_and_unit(function, method, *inputs)
+astropy/units/quantity_helper/converters.py:208: in converters_and_unit
+    raise TypeError(
+E   TypeError: Unsupported operand type(s) for ufunc add: 'Quantity,SimpleDuckArray'
+_____________________ test_quantity_array_ufunc_edge_cases _____________________
+astropy/units/quantity_helper/helpers.py:70: in get_converters_and_unit
+    converters[changeable] = get_converter(unit2, unit1)
+astropy/units/quantity_helper/helpers.py:35: in get_converter
+    converter = from_unit._get_converter(to_unit)
+astropy/units/core.py:1094: in _get_converter
+    raise exc
+astropy/units/core.py:1077: in _get_converter
+    return self._apply_equivalencies(
+astropy/units/core.py:1054: in _apply_equivalencies
+    raise UnitConversionError(f"{unit_str} and {other_str} are not convertible")
+E   astropy.units.core.UnitConversionError: 'mm' (length) and 'kg' (mass) are not convertible
+
+During handling of the above exception, another exception occurred:
+/tmp/tmpc4s668lw/test_generated.py:107: in test_quantity_array_ufunc_edge_cases
+    result = left_operand + right_operand
+astropy/units/quantity.py:643: in __array_ufunc__
+    converters, unit = converters_and_unit(function, method, *inputs)
+astropy/units/quantity_helper/converters.py:182: in converters_and_unit
+    converters, result_unit = ufunc_helper(function, *units)
+astropy/units/quantity_helper/helpers.py:72: in get_converters_and_unit
+    raise UnitConversionError(
+E   astropy.units.core.UnitConversionError: Can only apply 'add' function to quantities with compatible dimensions
+
+During handling of the above exception, another exception occurred:
+/tmp/tmpc4s668lw/test_generated.py:111: in test_quantity_array_ufunc_edge_cases
+    pytest.fail(f"Unexpected ValueError for {left_operand} + {right_operand}")
+E   Failed: Unexpected ValueError for 1.0 kg + 1.0 mm
+=============================== warnings summary ===============================
+test_generated.py::test_quantity_array_ufunc_not_implemented
+  /opt/miniconda3/envs/testbed/lib/python3.9/site-packages/_pytest/python.py:194: PytestRemovedIn8Warning: Passing None has been deprecated.
+  See https://docs.pytest.org/en/latest/how-to/capture-warnings.html#additional-use-cases-of-warnings-in-tests for alternatives in common use cases.
+    result = testfunction(**testargs)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+--------------- generated xml file: /tmp/tmpc4s668lw/report.xml ----------------
+=========================== short test summary info ============================
+FAILED ../tmp/tmpc4s668lw/test_generated.py::test_quantity_array_ufunc_not_implemented
+FAILED ../tmp/tmpc4s668lw/test_generated.py::test_quantity_array_ufunc_reflected_operations
+FAILED ../tmp/tmpc4s668lw/test_generated.py::test_quantity_array_ufunc_edge_cases
+3 failed, 2 passed, 1 warning in 0.37s
+VERDICT {"score": 0.4, "passed": 2, "cases": 5, "exit": 1}

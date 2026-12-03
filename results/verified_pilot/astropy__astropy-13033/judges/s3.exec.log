@@ -1,0 +1,53 @@
+FF..F                                                                    [100%]
+=================================== FAILURES ===================================
+____________________ test_required_column_exception_message ____________________
+/tmp/tmpqlc5ive0/test_generated.py:15: in test_required_column_exception_message
+    ts.remove_column("flux")
+astropy/timeseries/core.py:31: in wrapper
+    result = method(self, *args, **kwargs)
+astropy/table/table.py:2636: in remove_column
+    self.remove_columns([name])
+astropy/timeseries/core.py:32: in wrapper
+    self._check_required_columns()
+astropy/timeseries/core.py:79: in _check_required_columns
+    raise ValueError("{} object is invalid - expected '{}' "
+E   ValueError: TimeSeries object is invalid - expected 'time' as the first columns but found 'time'
+
+During handling of the above exception, another exception occurred:
+/tmp/tmpqlc5ive0/test_generated.py:15: in test_required_column_exception_message
+    ts.remove_column("flux")
+E   AssertionError: Regex pattern did not match.
+E    Regex: 'required.*columns.*missing|missing.*required'
+E    Input: "TimeSeries object is invalid - expected 'time' as the first columns but found 'time'"
+___________________ test_multiple_required_columns_exception ___________________
+/tmp/tmpqlc5ive0/test_generated.py:26: in test_multiple_required_columns_exception
+    ts.remove_column("flux")
+astropy/timeseries/core.py:31: in wrapper
+    result = method(self, *args, **kwargs)
+astropy/table/table.py:2636: in remove_column
+    self.remove_columns([name])
+astropy/timeseries/core.py:32: in wrapper
+    self._check_required_columns()
+astropy/timeseries/core.py:79: in _check_required_columns
+    raise ValueError("{} object is invalid - expected '{}' "
+E   ValueError: TimeSeries object is invalid - expected 'time' as the first columns but found 'time'
+
+During handling of the above exception, another exception occurred:
+/tmp/tmpqlc5ive0/test_generated.py:26: in test_multiple_required_columns_exception
+    ts.remove_column("flux")
+E   AssertionError: Regex pattern did not match.
+E    Regex: 'required.*columns.*missing|missing.*required'
+E    Input: "TimeSeries object is invalid - expected 'time' as the first columns but found 'time'"
+_________________________ test_original_issue_scenario _________________________
+/tmp/tmpqlc5ive0/test_generated.py:68: in test_original_issue_scenario
+    assert "expected 'time' as the first columns" not in error_msg
+E   assert "expected 't...irst columns" not in "TimeSeries ...found 'time'"
+E     "expected 'time' as the first columns" is contained here:
+E       TimeSeries object is invalid - expected 'time' as the first columns but found 'time'
+--------------- generated xml file: /tmp/tmpqlc5ive0/report.xml ----------------
+=========================== short test summary info ============================
+FAILED ../tmp/tmpqlc5ive0/test_generated.py::test_required_column_exception_message
+FAILED ../tmp/tmpqlc5ive0/test_generated.py::test_multiple_required_columns_exception
+FAILED ../tmp/tmpqlc5ive0/test_generated.py::test_original_issue_scenario - a...
+3 failed, 2 passed in 0.82s
+VERDICT {"score": 0.4, "passed": 2, "cases": 5, "exit": 1}

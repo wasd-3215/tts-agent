@@ -1,0 +1,7 @@
+{
+  "fingerprint": "0298c533c78ae38e027f7b923c697011f195e12501fe943164ff82f660913bfe",
+  "model": "kimi-k3.1-pro",
+  "reply": "- Arithmetic with `handle_mask=np.bitwise_or` must not raise `TypeError` when exactly one operand has `mask=None`, including a masked `NDDataRef` multiplied by a scalar or an unmasked `NDDataRef`.\n- When exactly one operand has a mask, the result mask must be array-equal to that operand’s mask, regardless of operand order.\n- When both operands have masks, the result must still be computed by the supplied `handle_mask` callable (for example, `np.bitwise_or` must preserve all set bits).\n- When neither operand has a mask, the result must continue to have `mask=None`.\n- The fix must apply consistently to `NDDataRef` addition, subtraction, multiplication, and division rather than only special-casing multiplication.\n- Existing behavior when `handle_mask` is omitted or is another supported callable must remain unchanged.\n- Regression tests must cover masked/unmasked, unmasked/masked, masked/scalar, masked/masked, and unmasked/unmasked arithmetic cases.",
+  "input_tokens": 2309,
+  "output_tokens": 506
+}

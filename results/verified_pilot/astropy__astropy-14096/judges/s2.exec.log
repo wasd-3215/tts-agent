@@ -1,0 +1,27 @@
+FFF..                                                                    [100%]
+=================================== FAILURES ===================================
+____________________ test_subclass_attribute_error_message _____________________
+/tmp/tmp9ait52f8/test_generated.py:20: in test_subclass_attribute_error_message
+    assert 'random_attr' in str(excinfo.value)
+E   assert 'random_attr' in "'CustomCoord' object has no attribute 'prop'"
+E    +  where "'CustomCoord' object has no attribute 'prop'" = str(AttributeError("'CustomCoord' object has no attribute 'prop'"))
+E    +    where AttributeError("'CustomCoord' object has no attribute 'prop'") = <ExceptionInfo AttributeError("'CustomCoord' object has no attribute 'prop'") tblen=2>.value
+______________________ test_nested_property_access_error _______________________
+/tmp/tmp9ait52f8/test_generated.py:37: in test_nested_property_access_error
+    assert 'deep_attr' in str(excinfo.value)
+E   assert 'deep_attr' in "'CustomCoord' object has no attribute 'nested_prop'"
+E    +  where "'CustomCoord' object has no attribute 'nested_prop'" = str(AttributeError("'CustomCoord' object has no attribute 'nested_prop'"))
+E    +    where AttributeError("'CustomCoord' object has no attribute 'nested_prop'") = <ExceptionInfo AttributeError("'CustomCoord' object has no attribute 'nested_prop'") tblen=2>.value
+________________________ test_multiple_property_chains _________________________
+/tmp/tmp9ait52f8/test_generated.py:58: in test_multiple_property_chains
+    assert 'nonexistent_attr' in str(excinfo.value)
+E   assert 'nonexistent_attr' in "'CustomCoord' object has no attribute 'level1'"
+E    +  where "'CustomCoord' object has no attribute 'level1'" = str(AttributeError("'CustomCoord' object has no attribute 'level1'"))
+E    +    where AttributeError("'CustomCoord' object has no attribute 'level1'") = <ExceptionInfo AttributeError("'CustomCoord' object has no attribute 'level1'") tblen=2>.value
+--------------- generated xml file: /tmp/tmp9ait52f8/report.xml ----------------
+=========================== short test summary info ============================
+FAILED ../tmp/tmp9ait52f8/test_generated.py::test_subclass_attribute_error_message
+FAILED ../tmp/tmp9ait52f8/test_generated.py::test_nested_property_access_error
+FAILED ../tmp/tmp9ait52f8/test_generated.py::test_multiple_property_chains - ...
+3 failed, 2 passed in 0.71s
+VERDICT {"score": 0.4, "passed": 2, "cases": 5, "exit": 1}

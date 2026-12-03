@@ -1,0 +1,234 @@
+# astropy/modeling/functional_models.py
+# Licensed under a 3-clause BSD style license - see LICENSE.rst
+
+"""Mathematical models."""
+# pylint: disable=line-too-long, too-many-lines, too-many-arguments, invalid-name
+import numpy as np
+
+from astropy import units as u
+from astropy.units import Quantity, UnitsError
+from .core import (Fittable1DModel, Fittable2DModel)
+
+from .parameters import Parameter, InputParameterError
+from .utils import ellipse_extent
+
+
+__all__ = ['AiryDisk2D', 'Moffat1D', 'Moffat2D', 'Box1D', 'Box2D', 'Const1D',
+           'Const2D', 'Ellipse2D', 'Disk2D', 'Gaussian1D', 'Gaussian2D',
+           'Linear1D', 'Lorentz1D', 'RickerWavelet1D', 'RickerWavelet2D',
+           'RedshiftScaleFactor', 'Multiply', 'Planar2D', 'Scale',
+           'Sersic1D', 'Sersic2D', 'Shift',
+           'Sine1D', 'Cosine1D', 'Tangent1D',
+           'ArcSine1D', 'ArcCosine1D', 'ArcTangent1D',
+           'Trapezoid1D', 'TrapezoidDisk2D', 'Ring2D', 'Voigt1D',
+           'KingProjectedAnalytic1D', 'Exponential1D', 'Logarithmic1D']
+
+TWOPI = 2 * np.pi
+FLOAT_EPSILON = float(np.finfo(np.float32).tiny)
+
+# Note that we define this here rather than using the value defined in
+# astropy.stats to avoid importing astropy.stats every time astropy.modeling
+# is loaded.
+GAUSSIAN_SIGMA_TO_FWHM = 2.0 * np.sqrt(2.0 * np.log(2.0))
+
+
+class Gaussian1D(Fittable1DModel):
+    """
+    One dimensional Gaussian model.
+
+    Parameters
+    ----------
+    amplitude : float or `~astropy.units.Quantity`.
+        Amplitude (peak value) of the Gaussian - for a normalized profile
+        (integrating to 1), set amplitude = 1 / (stddev * np.sqrt(2 * np.pi))
+    mean : float or `~astropy.units.Quantity`.
+        Mean of the Gaussian.
+    stddev : float or `~astropy.units.Quantity`.
+        Standard deviation of the Gaussian with FWHM = 2 * stddev * np.sqrt(2 * np.log(2)).
+
+    Notes
+    -----
+    Either all or none of input ``x``, ``mean`` and ``stddev`` mu
+# astropy/modeling/models.py
+# Licensed under a 3-clause BSD style license - see LICENSE.rst
+
+"""
+Creates a common namespace for all pre-defined models.
+"""
+
+# pylint: disable=unused-wildcard-import, unused-import, wildcard-import
+
+from .core import custom_model, hide_inverse, fix_inputs # pylint: disable=W0611
+from .mappings import *
+from .projections import *
+from .rotations import *
+from .polynomial import *
+from .functional_models import *
+from .physical_models import *
+from .powerlaws import *
+from .spline import *
+from .tabular import *
+from . import math_functions as math
+
+
+# Attach a docstring explaining constraints to all models which support them.
+# Note: add new models to this list
+
+CONSTRAINTS_DOC = """
+    Other Parameters
+    ----------------
+    fixed : a dict, optional
+        A dictionary ``{parameter_name: boolean}`` of parameters to not be
+        varied during fitting. True means the parameter is held fixed.
+        Alternatively the `~astropy.modeling.Parameter.fixed`
+        property of a parameter may be used.
+    tied : dict, optional
+        A dictionary ``{parameter_name: callable}`` of parameters which are
+        linked to some other parameter. The dictionary values are callables
+        providing the linking relationship.  Alternatively the
+        `~astropy.modeling.Parameter.tied` property of a parameter
+        may be used.
+    bounds : dict, optional
+        A dictionary ``{parameter_name: value}`` of lower and upper bounds of
+        parameters. Keys are parameter names. Values are a list or a tuple
+        of length 2 giving the desired range for the parameter.
+        Alternatively, the
+        `~astropy.modeling.Parameter.min` and
+        `~astropy.modeling.Parameter.max` properties of a parameter
+        may be used.
+    eqcons : list, optional
+        A list of functions of length ``n`` such that ``eqcons[j](x0,*args) ==
+        0.0`` in a successfully optim
+# astropy/modeling/physical_models.py
+# Licensed under a 3-clause BSD style license - see LICENSE.rst
+"""
+Models that have physical origins.
+"""
+# pylint: disable=invalid-name, no-member
+
+import warnings
+
+import numpy as np
+
+from astropy import constants as const
+from astropy import units as u
+from astropy.utils.exceptions import AstropyUserWarning
+from .core import Fittable1DModel
+from .parameters import Parameter, InputParameterError
+
+__all__ = ["BlackBody", "Drude1D", "Plummer1D", "NFW"]
+
+
+class BlackBody(Fittable1DModel):
+    """
+    Blackbody model using the Planck function.
+
+    Parameters
+    ----------
+    temperature : `~astropy.units.Quantity` ['temperature']
+        Blackbody temperature.
+
+    scale : float or `~astropy.units.Quantity` ['dimensionless']
+        Scale factor
+
+    Notes
+    -----
+
+    Model formula:
+
+        .. math:: B_{\\nu}(T) = A \\frac{2 h \\nu^{3} / c^{2}}{exp(h \\nu / k T) - 1}
+
+    Examples
+    --------
+    >>> from astropy.modeling import models
+    >>> from astropy import units as u
+    >>> bb = models.BlackBody(temperature=5000*u.K)
+    >>> bb(6000 * u.AA)  # doctest: +FLOAT_CMP
+    <Quantity 1.53254685e-05 erg / (cm2 Hz s sr)>
+
+    .. plot::
+        :include-source:
+
+        import numpy as np
+        import matplotlib.pyplot as plt
+
+        from astropy.modeling.models import BlackBody
+        from astropy import units as u
+        from astropy.visualization import quantity_support
+
+        bb = BlackBody(temperature=5778*u.K)
+        wav = np.arange(1000, 110000) * u.AA
+        flux = bb(wav)
+
+        with quantity_support():
+            plt.figure()
+            plt.semilogx(wav, flux)
+            plt.axvline(bb.nu_max.to(u.AA, equivalencies=u.spectral()).value, ls='--')
+            plt.show()
+    """
+
+    # We parametrize this model with a temperature and a scale.
+    temperature = Parameter(default=5000.0, min=0, unit=u.K, description="Blackbody temperature")
+    
+# astropy/modeling/separable.py
+# Licensed under a 3-clause BSD style license - see LICENSE.rst
+
+"""
+Functions to determine if a model is separable, i.e.
+if the model outputs are independent.
+
+It analyzes ``n_inputs``, ``n_outputs`` and the operators
+in a compound model by stepping through the transforms
+and creating a ``coord_matrix`` of shape (``n_outputs``, ``n_inputs``).
+
+
+Each modeling operator is represented by a function which
+takes two simple models (or two ``coord_matrix`` arrays) and
+returns an array of shape (``n_outputs``, ``n_inputs``).
+
+"""
+
+import numpy as np
+
+from .core import Model, ModelDefinitionError, CompoundModel
+from .mappings import Mapping
+
+
+__all__ = ["is_separable", "separability_matrix"]
+
+
+def is_separable(transform):
+    """
+    A separability test for the outputs of a transform.
+
+    Parameters
+    ----------
+    transform : `~astropy.modeling.core.Model`
+        A (compound) model.
+
+    Returns
+    -------
+    is_separable : ndarray
+        A boolean array with size ``transform.n_outputs`` where
+        each element indicates whether the output is independent
+        and the result of a separable transform.
+
+    Examples
+    --------
+    >>> from astropy.modeling.models import Shift, Scale, Rotation2D, Polynomial2D
+    >>> is_separable(Shift(1) & Shift(2) | Scale(1) & Scale(2))
+        array([ True,  True]...)
+    >>> is_separable(Shift(1) & Shift(2) | Rotation2D(2))
+        array([False, False]...)
+    >>> is_separable(Shift(1) & Shift(2) | Mapping([0, 1, 0, 1]) | \
+        Polynomial2D(1) & Polynomial2D(2))
+        array([False, False]...)
+    >>> is_separable(Shift(1) & Shift(2) | Mapping([0, 1, 0, 1]))
+        array([ True,  True,  True,  True]...)
+
+    """
+    if transform.n_inputs == 1 and transform.n_outputs > 1:
+        is_separable = np.array([False] * transform.n_outputs).T
+        return is_separable
+    separable_matrix = _separable(transform)
+    is_separa

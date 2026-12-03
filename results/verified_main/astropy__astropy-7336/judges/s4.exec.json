@@ -1,0 +1,7 @@
+{
+  "fingerprint": "5f2d575c622bfaea28c18626d4eee3901069cb26a21c897b80226d19961d9e30",
+  "model": "kimi-k3.1-pro",
+  "reply": "```python\nimport pytest\nimport astropy.units as u\n\n\ndef test_quantity_input_constructor_with_none_return_annotation():\n    class Voltage:\n        @u.quantity_input\n        def __init__(self, voltage: u.V) -> None:\n            self.voltage = voltage\n\n    voltage = Voltage(1.0 * u.V)\n    assert voltage.voltage == 1.0 * u.V\n\n\ndef test_quantity_input_function_with_none_return_annotation():\n    @u.quantity_input\n    def consume(value: u.arcsec) -> None:\n        pass\n\n    assert consume(1.0 * u.arcsec) is None\n\n\ndef test_none_return_annotation_still_validates_input_units():\n    @u.quantity_input\n    def consume(value: u.arcsec) -> None:\n        pass\n\n    with pytest.raises(u.UnitsError):\n        consume(1.0 * u.m)\n\n\ndef test_quantity_input_still_converts_annotated_return_value():\n    @u.quantity_input\n    def convert(value: u.arcsec) -> u.deg:\n        return value\n\n    result = convert(3600.0 * u.arcsec)\n    assert result.unit is u.deg\n    assert result.value == pytest.approx(1.0)\n\n\ndef test_quantity_input_without_return_annotation_returns_value_unchanged():\n    @u.quantity_input\n    def identity(value: u.arcsec):\n        return value\n\n    result = identity(2.0 * u.arcsec)\n    assert result == 2.0 * u.arcsec\n```",
+  "input_tokens": 990,
+  "output_tokens": 614
+}

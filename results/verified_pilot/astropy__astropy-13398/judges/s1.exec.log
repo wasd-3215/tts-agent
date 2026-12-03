@@ -1,0 +1,71 @@
+FFFFF                                                                    [100%]
+=================================== FAILURES ===================================
+_________________________ test_itrs_to_altaz_roundtrip _________________________
+/tmp/tmp21ww6p4c/test_generated.py:31: in test_itrs_to_altaz_roundtrip
+    assert_quantity_allclose(itrs.xyz, itrs_back.xyz, atol=10*u.km)
+astropy/coordinates/baseframe.py:1632: in __getattr__
+    return self.__getattribute__(attr)  # Raise AttributeError.
+E   AttributeError: 'ITRS' object has no attribute 'xyz'
+_________________________ test_itrs_to_hadec_roundtrip _________________________
+/tmp/tmp21ww6p4c/test_generated.py:45: in test_itrs_to_hadec_roundtrip
+    assert_quantity_allclose(itrs.xyz, itrs_back.xyz, atol=10*u.km)
+astropy/coordinates/baseframe.py:1632: in __getattr__
+    return self.__getattribute__(attr)  # Raise AttributeError.
+E   AttributeError: 'ITRS' object has no attribute 'xyz'
+________________________ test_altaz_to_itrs_consistency ________________________
+/tmp/tmp21ww6p4c/test_generated.py:62: in test_altaz_to_itrs_consistency
+    assert_quantity_allclose(itrs.xyz, expected_xyz, atol=100*u.km)
+astropy/coordinates/baseframe.py:1632: in __getattr__
+    return self.__getattribute__(attr)  # Raise AttributeError.
+E   AttributeError: 'ITRS' object has no attribute 'xyz'
+________________________ test_hadec_to_itrs_consistency ________________________
+/tmp/tmp21ww6p4c/test_generated.py:79: in test_hadec_to_itrs_consistency
+    assert_quantity_allclose(itrs.xyz, expected_xyz, atol=100*u.km)
+astropy/coordinates/baseframe.py:1632: in __getattr__
+    return self.__getattribute__(attr)  # Raise AttributeError.
+E   AttributeError: 'ITRS' object has no attribute 'xyz'
+_______________________ test_different_obstimes_handling _______________________
+/tmp/tmp21ww6p4c/test_generated.py:97: in test_different_obstimes_handling
+    assert_quantity_allclose(itrs.xyz, itrs_back.xyz, atol=10*u.km)
+astropy/coordinates/baseframe.py:1632: in __getattr__
+    return self.__getattribute__(attr)  # Raise AttributeError.
+E   AttributeError: 'ITRS' object has no attribute 'xyz'
+=============================== warnings summary ===============================
+test_generated.py::test_itrs_to_altaz_roundtrip
+test_generated.py::test_itrs_to_hadec_roundtrip
+test_generated.py::test_altaz_to_itrs_consistency
+test_generated.py::test_hadec_to_itrs_consistency
+test_generated.py::test_different_obstimes_handling
+  /testbed/astropy/utils/iers/iers.py:720: IERSWarning: failed to download https://datacenter.iers.org/data/9/finals2000A.all: <urlopen error [Errno -3] Temporary failure in name resolution>
+    warn(f'failed to download {url}: {err}', IERSWarning)
+
+test_generated.py::test_itrs_to_altaz_roundtrip
+test_generated.py::test_itrs_to_hadec_roundtrip
+test_generated.py::test_altaz_to_itrs_consistency
+test_generated.py::test_hadec_to_itrs_consistency
+test_generated.py::test_different_obstimes_handling
+  /testbed/astropy/utils/iers/iers.py:720: IERSWarning: failed to download https://maia.usno.navy.mil/ser7/finals2000A.all: <urlopen error [Errno -3] Temporary failure in name resolution>
+    warn(f'failed to download {url}: {err}', IERSWarning)
+
+test_generated.py::test_itrs_to_altaz_roundtrip
+test_generated.py::test_itrs_to_hadec_roundtrip
+test_generated.py::test_altaz_to_itrs_consistency
+test_generated.py::test_hadec_to_itrs_consistency
+test_generated.py::test_different_obstimes_handling
+  /testbed/astropy/utils/iers/iers.py:735: IERSWarning: unable to download valid IERS file, using local IERS-B
+    warn('unable to download valid IERS file, using local IERS-B',
+
+test_generated.py::test_itrs_to_altaz_roundtrip
+  /testbed/astropy/utils/iers/iers.py:1074: IERSStaleWarning: leap-second file is expired.
+    warn('leap-second file is expired.', IERSStaleWarning)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+--------------- generated xml file: /tmp/tmp21ww6p4c/report.xml ----------------
+=========================== short test summary info ============================
+FAILED ../tmp/tmp21ww6p4c/test_generated.py::test_itrs_to_altaz_roundtrip - A...
+FAILED ../tmp/tmp21ww6p4c/test_generated.py::test_itrs_to_hadec_roundtrip - A...
+FAILED ../tmp/tmp21ww6p4c/test_generated.py::test_altaz_to_itrs_consistency
+FAILED ../tmp/tmp21ww6p4c/test_generated.py::test_hadec_to_itrs_consistency
+FAILED ../tmp/tmp21ww6p4c/test_generated.py::test_different_obstimes_handling
+5 failed, 16 warnings in 1.27s
+VERDICT {"score": 0.0, "passed": 0, "cases": 5, "exit": 1}

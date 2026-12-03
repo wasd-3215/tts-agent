@@ -1,0 +1,35 @@
+F.F.                                                                     [100%]
+=================================== FAILURES ===================================
+_______________ test_cds_composite_units_preserve_division_order _______________
+/tmp/tmp169xqmiq/test_generated.py:36: in test_cds_composite_units_preserve_division_order
+    assert table["SBCONT"].unit == u.Unit("1e3 J / (m s kpc2)")
+E   assert Unit("1000 J s / (kpc2 m)") == Unit("1000 J / (kpc2 m s)")
+E    +  where Unit("1000 J s / (kpc2 m)") = <Column name='SBCONT' dtype='float64' unit='1000 J s / (kpc2 m)' description='Cont surface brightness' length=5>\n 70.992\n13.0512\n 3.8361\n1.99101\n1.31142.unit
+E    +  and   Unit("1000 J / (kpc2 m s)") = <class 'astropy.units.core.Unit'>('1e3 J / (m s kpc2)')
+E    +    where <class 'astropy.units.core.Unit'> = u.Unit
+_________________ test_cds_multiple_divisions_and_scaled_units _________________
+/tmp/tmp169xqmiq/test_generated.py:73: in test_cds_multiple_divisions_and_scaled_units
+    table = Table.read(path, format="ascii.cds")
+astropy/table/connect.py:62: in __call__
+    out = self.registry.read(cls, *args, **kwargs)
+astropy/io/registry/core.py:218: in read
+    data = reader(*args, **kwargs)
+astropy/io/ascii/connect.py:19: in io_read
+    return read(filename, **kwargs)
+astropy/io/ascii/ui.py:426: in read
+    dat = reader.read(table)
+astropy/io/ascii/cds.py:357: in read
+    return super().read(table)
+astropy/io/ascii/core.py:1463: in read
+    table = self.outputter(self.header.cols, self.meta)
+astropy/io/ascii/core.py:1183: in __call__
+    self._convert_vals(cols)
+astropy/io/ascii/core.py:1120: in _convert_vals
+    raise ValueError(f"Column {col.name} failed to convert: {last_err}")
+E   ValueError: Column SB failed to convert: could not convert string to float: '0    38.51'
+--------------- generated xml file: /tmp/tmp169xqmiq/report.xml ----------------
+=========================== short test summary info ============================
+FAILED ../tmp/tmp169xqmiq/test_generated.py::test_cds_composite_units_preserve_division_order
+FAILED ../tmp/tmp169xqmiq/test_generated.py::test_cds_multiple_divisions_and_scaled_units
+2 failed, 2 passed in 0.70s
+VERDICT {"score": 0.5, "passed": 2, "cases": 4, "exit": 1}

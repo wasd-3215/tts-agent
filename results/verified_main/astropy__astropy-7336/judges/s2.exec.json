@@ -1,0 +1,7 @@
+{
+  "fingerprint": "84a1de4d78b5d9fa19b9de6ff275473843e51b647e13d03a6843bb8f489e97d6",
+  "model": "kimi-k3.1-pro",
+  "reply": "```python\nimport astropy.units as u\nimport pytest\n\n\ndef test_quantity_input_constructor_with_none_return_annotation():\n    class VoltageSource:\n        @u.quantity_input\n        def __init__(self, voltage: u.V) -> None:\n            self.voltage = voltage\n\n    source = VoltageSource(1.5 * u.V)\n\n    assert source.voltage == 1.5 * u.V\n\n\ndef test_quantity_input_function_with_none_return_annotation():\n    @u.quantity_input\n    def consume(voltage: u.V) -> None:\n        return None\n\n    assert consume(2 * u.V) is None\n\n\ndef test_none_return_annotation_does_not_disable_argument_validation():\n    class VoltageSource:\n        @u.quantity_input\n        def __init__(self, voltage: u.V) -> None:\n            self.voltage = voltage\n\n    with pytest.raises(u.UnitsError):\n        VoltageSource(1 * u.m)\n\n\ndef test_quantity_return_annotation_is_still_enforced():\n    @u.quantity_input\n    def angle() -> u.deg:\n        return 90 * u.arcmin\n\n    result = angle()\n\n    assert result.unit == u.deg\n    assert result.value == pytest.approx(1.5)\n\n\ndef test_constructor_without_return_annotation_remains_supported():\n    class VoltageSource:\n        @u.quantity_input\n        def __init__(self, voltage: u.V):\n            self.voltage = voltage\n\n    source = VoltageSource(3 * u.V)\n\n    assert source.voltage == 3 * u.V\n```",
+  "input_tokens": 917,
+  "output_tokens": 688
+}

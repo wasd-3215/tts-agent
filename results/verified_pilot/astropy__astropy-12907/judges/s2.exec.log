@@ -1,0 +1,45 @@
+.FFF.                                                                    [100%]
+=================================== FAILURES ===================================
+______________________ test_nested_compound_separability _______________________
+/tmp/tmps_5rzwid/test_generated.py:28: in test_nested_compound_separability
+    np.testing.assert_array_equal(result, expected)
+/opt/miniconda3/envs/testbed/lib/python3.9/contextlib.py:79: in inner
+    return func(*args, **kwds)
+E   AssertionError: 
+E   Arrays are not equal
+E   
+E   Mismatched elements: 2 / 16 (12.5%)
+E    x: array([[ True,  True, False, False],
+E          [ True,  True, False, False],
+E          [False, False,  True,  True],
+E          [False, False,  True,  True]])
+E    y: array([[ True,  True, False, False],
+E          [ True,  True, False, False],
+E          [False, False,  True, False],
+E          [False, False, False,  True]])
+_______________________ test_complex_nested_separability _______________________
+/tmp/tmps_5rzwid/test_generated.py:47: in test_complex_nested_separability
+    np.testing.assert_array_equal(result, expected)
+/opt/miniconda3/envs/testbed/lib/python3.9/contextlib.py:79: in inner
+    return func(*args, **kwds)
+E   AssertionError: 
+E   Arrays are not equal
+E   
+E   (shapes (5, 5), (6, 6) mismatch)
+E    x: array([[ True, False, False, False, False],
+E          [False,  True, False, False, False],
+E          [False, False,  True,  True,  True],...
+E    y: array([[ True, False, False, False, False, False],
+E          [False,  True, False, False, False, False],
+E          [False, False,  True,  True, False, False],...
+_______________________ test_deeply_nested_separability ________________________
+/tmp/tmps_5rzwid/test_generated.py:65: in test_deeply_nested_separability
+    assert not result[0, 1] and not result[1, 0]
+E   assert (not True)
+--------------- generated xml file: /tmp/tmps_5rzwid/report.xml ----------------
+=========================== short test summary info ============================
+FAILED ../tmp/tmps_5rzwid/test_generated.py::test_nested_compound_separability
+FAILED ../tmp/tmps_5rzwid/test_generated.py::test_complex_nested_separability
+FAILED ../tmp/tmps_5rzwid/test_generated.py::test_deeply_nested_separability
+3 failed, 2 passed in 1.10s
+VERDICT {"score": 0.4, "passed": 2, "cases": 5, "exit": 1}

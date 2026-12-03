@@ -1,0 +1,23 @@
+..F.                                                                     [100%]
+=================================== FAILURES ===================================
+______ test_nested_nonseparable_block_does_not_merge_independent_outputs _______
+/tmp/tmpkss284ab/test_generated.py:42: in test_nested_nonseparable_block_does_not_merge_independent_outputs
+    assert_array_equal(separability_matrix(model), expected)
+/opt/miniconda3/envs/testbed/lib/python3.9/contextlib.py:79: in inner
+    return func(*args, **kwds)
+E   AssertionError: 
+E   Arrays are not equal
+E   
+E   (shapes (4, 4), (5, 5) mismatch)
+E    x: array([[ True, False, False, False],
+E          [False,  True,  True, False],
+E          [False,  True,  True, False],
+E          [False, False, False,  True]])
+E    y: array([[ True, False, False, False, False],
+E          [False,  True,  True, False, False],
+E          [False,  True,  True, False, False],...
+--------------- generated xml file: /tmp/tmpkss284ab/report.xml ----------------
+=========================== short test summary info ============================
+FAILED ../tmp/tmpkss284ab/test_generated.py::test_nested_nonseparable_block_does_not_merge_independent_outputs
+1 failed, 3 passed in 1.01s
+VERDICT {"score": 0.75, "passed": 3, "cases": 4, "exit": 1}

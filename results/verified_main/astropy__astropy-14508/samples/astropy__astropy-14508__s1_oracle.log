@@ -1,0 +1,4 @@
+error: patch failed: astropy/io/fits/tests/test_header.py:137
+error: astropy/io/fits/tests/test_header.py: patch does not apply
+
+RESULT {"status": "tests_apply_failed"}

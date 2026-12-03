@@ -39,8 +39,10 @@ def inside_container():
     subprocess.run(["git", "checkout", "--quiet", "--detach", row["base_commit"]], check=True)
     for kind, patch in [("candidate", row["candidate"]), ("tests", row["test_patch"])]:
         if patch:
+            # capture_output= is 3.7+; old SWE-bench images ship Python 3.6.
             applied = subprocess.run(["git", "apply", "--whitespace=nowarn", "-"],
-                                     input=patch.encode(), capture_output=True)
+                                     input=patch.encode(), stdout=subprocess.PIPE,
+                                     stderr=subprocess.PIPE)
             if applied.returncode:
                 print(applied.stderr.decode(errors="replace"))
                 print("RESULT " + json.dumps({"status": kind + "_apply_failed"}))
@@ -53,13 +55,24 @@ def inside_container():
                           "-v", "--tb=short", "--color=no", *files])
     outcomes_path = Path("/tmp/outcomes.json")
     observed = json.loads(outcomes_path.read_text()) if outcomes_path.exists() else {}
-    # Some pinned dataset labels stop at a space inside a parameterized node ID.
-    # Accept a historical ID only when it identifies exactly one collected test.
+    # Some pinned dataset labels are truncated inside a parameterized node ID
+    # (at a space or mid-parameter). Resolve one when it identifies exactly one
+    # collected test, or when every candidate not claimed by another (complete)
+    # label shares a single outcome — then the choice of referent cannot matter.
     aliases = {}
     for node in set(targets) - set(observed):
-        matches = [full for full in observed if full.split(" ", 1)[0] == node]
+        matches = [full for full in observed
+                   if full.split(" ", 1)[0] == node or full.startswith(node)]
+        if node.endswith("[]"):
+            # Old pytest renders an empty-string parameter as <argname><index>.
+            matches += [full for full in observed if full.startswith(node[:-1])]
         if len(matches) == 1:
             aliases[node] = matches[0]
+            continue
+        claimed = set(targets) - {node}
+        others = [m for m in matches if m not in claimed]
+        if len(others) == 1 or (others and len({observed[m] for m in others}) == 1):
+            aliases[node] = others[0]
     result = {"status": "evaluated", "pytest_exit": run.returncode, "node_aliases": aliases}
     for group in ("ftp", "ptp"):
         result[group] = {case: observed.get(aliases.get(case, case), "missing") for case in row[group]}

@@ -1,0 +1,25 @@
+.FFF.                                                                    [100%]
+=================================== FAILURES ===================================
+______________________ test_nested_compound_separability _______________________
+/tmp/tmpj5w91et2/test_generated.py:29: in test_nested_compound_separability
+    assert np.array_equal(result, expected)
+E   assert False
+E    +  where False = <function array_equal at 0x78ef9133ae30>(array([[ True,  True, False, False],\n       [ True,  True, False, False],\n       [False, False,  True,  True],\n       [False, False,  True,  True]]), array([[ True,  True, False, False],\n       [ True,  True, False, False],\n       [False, False,  True, False],\n       [False, False, False,  True]]))
+E    +    where <function array_equal at 0x78ef9133ae30> = np.array_equal
+_______________________ test_complex_nested_separability _______________________
+/tmp/tmpj5w91et2/test_generated.py:39: in test_complex_nested_separability
+    assert result.shape == (6, 6)
+E   assert (5, 5) == (6, 6)
+E     At index 0 diff: 5 != 6
+E     Use -v to get more diff
+_____________________ test_independent_models_separability _____________________
+/tmp/tmpj5w91et2/test_generated.py:50: in test_independent_models_separability
+    model1 = m.Linear1D(1) & m.Quadratic1D(1)
+E   AttributeError: module 'astropy.modeling.models' has no attribute 'Quadratic1D'
+--------------- generated xml file: /tmp/tmpj5w91et2/report.xml ----------------
+=========================== short test summary info ============================
+FAILED ../tmp/tmpj5w91et2/test_generated.py::test_nested_compound_separability
+FAILED ../tmp/tmpj5w91et2/test_generated.py::test_complex_nested_separability
+FAILED ../tmp/tmpj5w91et2/test_generated.py::test_independent_models_separability
+3 failed, 2 passed in 0.89s
+VERDICT {"score": 0.4, "passed": 2, "cases": 5, "exit": 1}

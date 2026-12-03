@@ -1,0 +1,30 @@
+FFFF.                                                                    [100%]
+=================================== FAILURES ===================================
+_______________________ test_html_formatting_with_lambda _______________________
+/tmp/tmpy7wj8ax3/test_generated.py:18: in test_html_formatting_with_lambda
+    assert "1.24e-24" in html_output or "1.24E-24" in html_output
+E   assert ('1.24e-24' in '<html>\n <head>\n  <meta charset="utf-8"/>\n  <meta content="text/html;charset=UTF-8" http-equiv="Content-type"/>\n <...>2</td>\n   </tr>\n   <tr>\n    <td>3.2348748432e-15</td>\n    <td>4</td>\n   </tr>\n  </table>\n </body>\n</html>\n\n' or '1.24E-24' in '<html>\n <head>\n  <meta charset="utf-8"/>\n  <meta content="text/html;charset=UTF-8" http-equiv="Content-type"/>\n <...>2</td>\n   </tr>\n   <tr>\n    <td>3.2348748432e-15</td>\n    <td>4</td>\n   </tr>\n  </table>\n </body>\n</html>\n\n')
+___________________ test_html_formatting_with_format_string ____________________
+/tmp/tmpy7wj8ax3/test_generated.py:35: in test_html_formatting_with_format_string
+    assert "2.35" in html_output
+E   assert '2.35' in '<html>\n <head>\n  <meta charset="utf-8"/>\n  <meta content="text/html;charset=UTF-8" http-equiv="Content-type"/>\n <...    <td>1</td>\n   </tr>\n   <tr>\n    <td>2.3456789</td>\n    <td>2</td>\n   </tr>\n  </table>\n </body>\n</html>\n\n'
+____________________ test_html_formatting_multiple_columns _____________________
+/tmp/tmpy7wj8ax3/test_generated.py:41: in test_html_formatting_multiple_columns
+    t = Table([(1.23456789, 2.34567890, 3.45678901), (1, 2, 3)], names=('a', 'b', 'c'))
+astropy/table/table.py:832: in __init__
+    self._check_names_dtype(names, dtype, n_cols)
+astropy/table/table.py:1095: in _check_names_dtype
+    raise ValueError(
+E   ValueError: Arguments "names" and "dtype" must match number of columns
+_______________________ test_html_formatting_no_formats ________________________
+/tmp/tmpy7wj8ax3/test_generated.py:68: in test_html_formatting_no_formats
+    assert "2.34567890" in html_output
+E   assert '2.34567890' in '<html>\n <head>\n  <meta charset="utf-8"/>\n  <meta content="text/html;charset=UTF-8" http-equiv="Content-type"/>\n <...    <td>1</td>\n   </tr>\n   <tr>\n    <td>2.3456789</td>\n    <td>2</td>\n   </tr>\n  </table>\n </body>\n</html>\n\n'
+--------------- generated xml file: /tmp/tmpy7wj8ax3/report.xml ----------------
+=========================== short test summary info ============================
+FAILED ../tmp/tmpy7wj8ax3/test_generated.py::test_html_formatting_with_lambda
+FAILED ../tmp/tmpy7wj8ax3/test_generated.py::test_html_formatting_with_format_string
+FAILED ../tmp/tmpy7wj8ax3/test_generated.py::test_html_formatting_multiple_columns
+FAILED ../tmp/tmpy7wj8ax3/test_generated.py::test_html_formatting_no_formats
+4 failed, 1 passed in 0.61s
+VERDICT {"score": 0.2, "passed": 1, "cases": 5, "exit": 1}

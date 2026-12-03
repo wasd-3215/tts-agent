@@ -1,0 +1,128 @@
+FFFFF                                                                    [100%]
+=================================== FAILURES ===================================
+_____________ test_itrs_to_altaz_straight_overhead_is_topocentric ______________
+/tmp/tmpl2uu1l68/test_generated.py:23: in test_itrs_to_altaz_straight_overhead_is_topocentric
+    assert observed.alt.to_value(u.deg) == pytest.approx(90.0, abs=1e-8)
+E   assert 75.22584792024556 == 90.0 ± 1.0e-08
+E     comparison failed
+E     Obtained: 75.22584792024556
+E     Expected: 90.0 ± 1.0e-08
+________ test_itrs_to_hadec_zenith_has_expected_equatorial_coordinates _________
+/tmp/tmpl2uu1l68/test_generated.py:37: in test_itrs_to_hadec_zenith_has_expected_equatorial_coordinates
+    assert observed.ha.to_value(u.deg) == pytest.approx(0.0, abs=1e-8)
+E   assert 3.8704635680993658 == 0.0 ± 1.0e-08
+E     comparison failed
+E     Obtained: 3.8704635680993658
+E     Expected: 0.0 ± 1.0e-08
+__ test_observed_itrs_round_trip_preserves_fixed_terrestrial_position[AltAz] ___
+/tmp/tmpl2uu1l68/test_generated.py:61: in test_observed_itrs_round_trip_preserves_fixed_terrestrial_position
+    np.testing.assert_allclose(
+/opt/miniconda3/envs/testbed/lib/python3.9/contextlib.py:79: in inner
+    return func(*args, **kwds)
+E   AssertionError: 
+E   Not equal to tolerance rtol=0, atol=1e-06
+E   
+E   Mismatched elements: 3 / 3 (100%)
+E   Max absolute difference: 1.5557713e+11
+E   Max relative difference: 56971.54147141
+E    x: array([-1.555818e+11,  1.464754e+11, -7.802830e+10])
+E    y: array([-4671275.873552,  2570982.20716 , -3414067.568985])
+__ test_observed_itrs_round_trip_preserves_fixed_terrestrial_position[HADec] ___
+/tmp/tmpl2uu1l68/test_generated.py:61: in test_observed_itrs_round_trip_preserves_fixed_terrestrial_position
+    np.testing.assert_allclose(
+/opt/miniconda3/envs/testbed/lib/python3.9/contextlib.py:79: in inner
+    return func(*args, **kwds)
+E   AssertionError: 
+E   Not equal to tolerance rtol=0, atol=1e-06
+E   
+E   Mismatched elements: 3 / 3 (100%)
+E   Max absolute difference: 1.5557713e+11
+E   Max relative difference: 56971.54147141
+E    x: array([-1.555818e+11,  1.464754e+11, -7.802830e+10])
+E    y: array([-4671275.873552,  2570982.20716 , -3414067.568985])
+____ test_itrs_to_observed_is_independent_of_output_obstime_and_allows_none ____
+/tmp/tmpl2uu1l68/test_generated.py:85: in test_itrs_to_observed_is_independent_of_output_obstime_and_allows_none
+    without_time = target.transform_to(AltAz(location=location))
+astropy/coordinates/baseframe.py:1202: in transform_to
+    return trans(self, new_frame)
+astropy/coordinates/transformations.py:1478: in __call__
+    curr_coord = t(curr_coord, curr_toframe)
+astropy/coordinates/transformations.py:1079: in __call__
+    return supcall(fromcoord, toframe)
+astropy/coordinates/builtin_frames/cirs_observed_transforms.py:40: in cirs_to_observed
+    astrom = erfa_astrom.get().apio(observed_frame)
+astropy/coordinates/erfa_astrom.py:114: in apio
+    sp = erfa.sp00(*get_jd12(frame_or_coord.obstime, 'tt'))
+astropy/coordinates/builtin_frames/utils.py:113: in get_jd12
+    if time.scale == scale:
+E   AttributeError: 'NoneType' object has no attribute 'scale'
+=============================== warnings summary ===============================
+test_generated.py::test_itrs_to_altaz_straight_overhead_is_topocentric
+test_generated.py::test_itrs_to_hadec_zenith_has_expected_equatorial_coordinates
+test_generated.py::test_observed_itrs_round_trip_preserves_fixed_terrestrial_position[AltAz]
+test_generated.py::test_observed_itrs_round_trip_preserves_fixed_terrestrial_position[HADec]
+test_generated.py::test_itrs_to_observed_is_independent_of_output_obstime_and_allows_none
+  /testbed/astropy/utils/iers/iers.py:720: IERSWarning: failed to download https://datacenter.iers.org/data/9/finals2000A.all: <urlopen error [Errno -3] Temporary failure in name resolution>
+    warn(f'failed to download {url}: {err}', IERSWarning)
+
+test_generated.py::test_itrs_to_altaz_straight_overhead_is_topocentric
+test_generated.py::test_itrs_to_hadec_zenith_has_expected_equatorial_coordinates
+test_generated.py::test_observed_itrs_round_trip_preserves_fixed_terrestrial_position[AltAz]
+test_generated.py::test_observed_itrs_round_trip_preserves_fixed_terrestrial_position[HADec]
+test_generated.py::test_itrs_to_observed_is_independent_of_output_obstime_and_allows_none
+  /testbed/astropy/utils/iers/iers.py:720: IERSWarning: failed to download https://maia.usno.navy.mil/ser7/finals2000A.all: <urlopen error [Errno -3] Temporary failure in name resolution>
+    warn(f'failed to download {url}: {err}', IERSWarning)
+
+test_generated.py::test_itrs_to_altaz_straight_overhead_is_topocentric
+test_generated.py::test_itrs_to_hadec_zenith_has_expected_equatorial_coordinates
+test_generated.py::test_observed_itrs_round_trip_preserves_fixed_terrestrial_position[AltAz]
+test_generated.py::test_observed_itrs_round_trip_preserves_fixed_terrestrial_position[HADec]
+test_generated.py::test_itrs_to_observed_is_independent_of_output_obstime_and_allows_none
+  /testbed/astropy/utils/iers/iers.py:735: IERSWarning: unable to download valid IERS file, using local IERS-B
+    warn('unable to download valid IERS file, using local IERS-B',
+
+test_generated.py::test_itrs_to_altaz_straight_overhead_is_topocentric
+test_generated.py::test_itrs_to_hadec_zenith_has_expected_equatorial_coordinates
+test_generated.py::test_observed_itrs_round_trip_preserves_fixed_terrestrial_position[AltAz]
+test_generated.py::test_observed_itrs_round_trip_preserves_fixed_terrestrial_position[HADec]
+test_generated.py::test_itrs_to_observed_is_independent_of_output_obstime_and_allows_none
+  /testbed/astropy/coordinates/builtin_frames/utils.py:67: AstropyWarning: Tried to get polar motions for times after IERS data is valid. Defaulting to polar motion from the 50-yr mean for those. This may affect precision at the arcsec level. Please check your astropy.utils.iers.conf.iers_auto_url and point it to a newer version if necessary.
+    warnings.warn(wmsg.format('after'), AstropyWarning)
+
+test_generated.py::test_itrs_to_altaz_straight_overhead_is_topocentric
+  /testbed/astropy/utils/iers/iers.py:1074: IERSStaleWarning: leap-second file is expired.
+    warn('leap-second file is expired.', IERSStaleWarning)
+
+test_generated.py::test_itrs_to_altaz_straight_overhead_is_topocentric
+test_generated.py::test_itrs_to_hadec_zenith_has_expected_equatorial_coordinates
+test_generated.py::test_observed_itrs_round_trip_preserves_fixed_terrestrial_position[AltAz]
+test_generated.py::test_observed_itrs_round_trip_preserves_fixed_terrestrial_position[HADec]
+test_generated.py::test_itrs_to_observed_is_independent_of_output_obstime_and_allows_none
+  /testbed/astropy/coordinates/builtin_frames/utils.py:81: AstropyWarning: (some) times are outside of range covered by IERS table. Cannot convert with full accuracy. To allow conversion with degraded accuracy set astropy.utils.iers.conf.iers_degraded_accuracy to "warn" or "silent". For more information about setting this configuration parameter or controlling its value globally, see the Astropy configuration system documentation https://docs.astropy.org/en/stable/config/index.html. Assuming UT1-UTC=0 for coordinate transformations.
+    warnings.warn(msg.format(ierserr.args[0]), AstropyWarning)
+
+test_generated.py::test_observed_itrs_round_trip_preserves_fixed_terrestrial_position[AltAz]
+test_generated.py::test_observed_itrs_round_trip_preserves_fixed_terrestrial_position[HADec]
+  /opt/miniconda3/envs/testbed/lib/python3.9/site-packages/erfa/core.py:154: ErfaWarning: ERFA function "dtf2d" yielded 1 of "dubious year (Note 6)"
+    warnings.warn('ERFA function "{}" yielded {}'.format(func_name, wmsg),
+
+test_generated.py::test_observed_itrs_round_trip_preserves_fixed_terrestrial_position[AltAz]
+test_generated.py::test_observed_itrs_round_trip_preserves_fixed_terrestrial_position[HADec]
+  /opt/miniconda3/envs/testbed/lib/python3.9/site-packages/erfa/core.py:154: ErfaWarning: ERFA function "utctai" yielded 1 of "dubious year (Note 3)"
+    warnings.warn('ERFA function "{}" yielded {}'.format(func_name, wmsg),
+
+test_generated.py::test_observed_itrs_round_trip_preserves_fixed_terrestrial_position[AltAz]
+test_generated.py::test_observed_itrs_round_trip_preserves_fixed_terrestrial_position[HADec]
+  /opt/miniconda3/envs/testbed/lib/python3.9/site-packages/erfa/core.py:154: ErfaWarning: ERFA function "taiutc" yielded 1 of "dubious year (Note 4)"
+    warnings.warn('ERFA function "{}" yielded {}'.format(func_name, wmsg),
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+--------------- generated xml file: /tmp/tmpl2uu1l68/report.xml ----------------
+=========================== short test summary info ============================
+FAILED ../tmp/tmpl2uu1l68/test_generated.py::test_itrs_to_altaz_straight_overhead_is_topocentric
+FAILED ../tmp/tmpl2uu1l68/test_generated.py::test_itrs_to_hadec_zenith_has_expected_equatorial_coordinates
+FAILED ../tmp/tmpl2uu1l68/test_generated.py::test_observed_itrs_round_trip_preserves_fixed_terrestrial_position[AltAz]
+FAILED ../tmp/tmpl2uu1l68/test_generated.py::test_observed_itrs_round_trip_preserves_fixed_terrestrial_position[HADec]
+FAILED ../tmp/tmpl2uu1l68/test_generated.py::test_itrs_to_observed_is_independent_of_output_obstime_and_allows_none
+5 failed, 32 warnings in 1.42s
+VERDICT {"score": 0.0, "passed": 0, "cases": 5, "exit": 1}

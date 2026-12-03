@@ -1,0 +1,34 @@
+FFFF                                                                     [100%]
+=================================== FAILURES ===================================
+___________________ test_html_write_applies_callable_formats ___________________
+/tmp/tmpbqpvuwut/test_generated.py:32: in test_html_write_applies_callable_formats
+    assert rows == [["1.24e-24", "2"], ["3.23e-15", "4"]]
+E   AssertionError: assert [['1.23875234...32e-15', '4']] == [['1.24e-24',...23e-15', '4']]
+E     At index 0 diff: ['1.23875234858e-24', '2'] != ['1.24e-24', '2']
+E     Use -v to get more diff
+_______ test_html_write_applies_format_strings_only_to_selected_columns ________
+/tmp/tmpbqpvuwut/test_generated.py:40: in test_html_write_applies_format_strings_only_to_selected_columns
+    assert rows == [["1.23", "1.234"], ["5.68", "5.678"]]
+E   AssertionError: assert [['1.234', '1...78', '5.678']] == [['1.23', '1....68', '5.678']]
+E     At index 0 diff: ['1.234', '1.234'] != ['1.23', '1.234']
+E     Use -v to get more diff
+____________ test_html_write_formats_do_not_mutate_table_or_persist ____________
+/tmp/tmpbqpvuwut/test_generated.py:51: in test_html_write_formats_do_not_mutate_table_or_persist
+    assert formatted_rows == [["1.2"], ["7.9"]]
+E   AssertionError: assert [['1.23456'], ['7.89123']] == [['1.2'], ['7.9']]
+E     At index 0 diff: ['1.23456'] != ['1.2']
+E     Use -v to get more diff
+_______________ test_html_write_escapes_values_after_formatting ________________
+/tmp/tmpbqpvuwut/test_generated.py:62: in test_html_write_escapes_values_after_formatting
+    assert html_data_rows(html) == [["<x&>"], ["<y&>"]]
+E   AssertionError: assert [['x'], ['y']] == [['<x&>'], ['<y&>']]
+E     At index 0 diff: ['x'] != ['<x&>']
+E     Use -v to get more diff
+--------------- generated xml file: /tmp/tmpbqpvuwut/report.xml ----------------
+=========================== short test summary info ============================
+FAILED ../tmp/tmpbqpvuwut/test_generated.py::test_html_write_applies_callable_formats
+FAILED ../tmp/tmpbqpvuwut/test_generated.py::test_html_write_applies_format_strings_only_to_selected_columns
+FAILED ../tmp/tmpbqpvuwut/test_generated.py::test_html_write_formats_do_not_mutate_table_or_persist
+FAILED ../tmp/tmpbqpvuwut/test_generated.py::test_html_write_escapes_values_after_formatting
+4 failed in 0.60s
+VERDICT {"score": 0.0, "passed": 0, "cases": 4, "exit": 1}

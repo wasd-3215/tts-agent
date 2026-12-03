@@ -1,0 +1,24 @@
+FF.F.                                                                    [100%]
+=================================== FAILURES ===================================
+_________________ test_structured_array_auto_transform_warning _________________
+/tmp/tmpjp6jo7gu/test_generated.py:14: in test_structured_array_auto_transform_warning
+    table['col'] = data
+E   Failed: DID NOT WARN. No warnings of type (<class 'FutureWarning'>,) were emitted.
+E   The list of emitted warnings is: [].
+______________________ test_structured_array_still_works _______________________
+/tmp/tmpjp6jo7gu/test_generated.py:25: in test_structured_array_still_works
+    table = Table({'col': data})
+E   Failed: DID NOT WARN. No warnings of type (<class 'FutureWarning'>,) were emitted.
+E   The list of emitted warnings is: [].
+_______________________ test_multiple_structured_arrays ________________________
+/tmp/tmpjp6jo7gu/test_generated.py:56: in test_multiple_structured_arrays
+    table['col2'] = data2
+E   Failed: DID NOT WARN. No warnings of type (<class 'FutureWarning'>,) were emitted.
+E   The list of emitted warnings is: [].
+--------------- generated xml file: /tmp/tmpjp6jo7gu/report.xml ----------------
+=========================== short test summary info ============================
+FAILED ../tmp/tmpjp6jo7gu/test_generated.py::test_structured_array_auto_transform_warning
+FAILED ../tmp/tmpjp6jo7gu/test_generated.py::test_structured_array_still_works
+FAILED ../tmp/tmpjp6jo7gu/test_generated.py::test_multiple_structured_arrays
+3 failed, 2 passed in 0.58s
+VERDICT {"score": 0.4, "passed": 2, "cases": 5, "exit": 1}

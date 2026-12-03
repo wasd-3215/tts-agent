@@ -1,0 +1,7 @@
+{
+  "fingerprint": "823ccd55fce73be9c96fc333f69c658c64a71db5e1b0a607a5bce2068ea52ee7",
+  "model": "kimi-k3.1-pro",
+  "reply": "```python\nimport pytest\n\nfrom astropy.io.fits import BinTableHDU, HDUList\nfrom astropy.io.registry import identify_format\nfrom astropy.table import Table\n\n\ndef test_identify_format_write_without_args_does_not_raise():\n    formats = identify_format(\"write\", Table, \"bububu.unknown\", None, [], {})\n\n    assert \"fits\" not in formats\n\n\ndef test_identify_format_write_still_recognizes_ecsv():\n    formats = identify_format(\"write\", Table, \"bububu.ecsv\", None, [], {})\n\n    assert \"ascii.ecsv\" in formats\n    assert \"fits\" not in formats\n\n\n@pytest.mark.parametrize(\n    \"filename\",\n    [\"table.fits\", \"table.fits.gz\", \"table.fit\", \"table.fts\"],\n)\ndef test_identify_format_write_recognizes_fits_extensions(filename):\n    formats = identify_format(\"write\", Table, filename, None, [], {})\n\n    assert \"fits\" in formats\n\n\ndef test_identify_format_write_recognizes_fits_objects_in_args():\n    for fits_object in (HDUList(), BinTableHDU()):\n        formats = identify_format(\n            \"write\", Table, \"table.unknown\", None, [fits_object], {}\n        )\n        assert \"fits\" in formats\n\n\ndef test_identify_format_write_with_no_path_or_args_does_not_raise():\n    formats = identify_format(\"write\", Table, None, None, [], {})\n\n    assert \"fits\" not in formats\n```",
+  "input_tokens": 1410,
+  "output_tokens": 779
+}

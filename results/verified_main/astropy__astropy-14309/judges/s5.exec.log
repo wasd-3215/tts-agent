@@ -1,0 +1,50 @@
+FFF..F                                                                   [100%]
+=================================== FAILURES ===================================
+_________________ test_identify_format_write_ecsv_without_args _________________
+/tmp/tmplfayq2yz/test_generated.py:8: in test_identify_format_write_ecsv_without_args
+    formats = identify_format("write", Table, "bububu.ecsv", None, [], {})
+astropy/io/registry/compat.py:52: in wrapper
+    return getattr(registry, method_name)(*args, **kwargs)
+astropy/io/registry/base.py:313: in identify_format
+    if self._identifiers[(data_format, data_class)](
+astropy/io/fits/connect.py:72: in is_fits
+    return isinstance(args[0], (HDUList, TableHDU, BinTableHDU, GroupsHDU))
+E   IndexError: tuple index out of range
+________ test_identify_format_write_non_fits_path_without_args[bububu] _________
+/tmp/tmplfayq2yz/test_generated.py:14: in test_identify_format_write_non_fits_path_without_args
+    formats = identify_format("write", Table, path, None, [], {})
+astropy/io/registry/compat.py:52: in wrapper
+    return getattr(registry, method_name)(*args, **kwargs)
+astropy/io/registry/base.py:313: in identify_format
+    if self._identifiers[(data_format, data_class)](
+astropy/io/fits/connect.py:72: in is_fits
+    return isinstance(args[0], (HDUList, TableHDU, BinTableHDU, GroupsHDU))
+E   IndexError: tuple index out of range
+____ test_identify_format_write_non_fits_path_without_args[bububu.unknown] _____
+/tmp/tmplfayq2yz/test_generated.py:14: in test_identify_format_write_non_fits_path_without_args
+    formats = identify_format("write", Table, path, None, [], {})
+astropy/io/registry/compat.py:52: in wrapper
+    return getattr(registry, method_name)(*args, **kwargs)
+astropy/io/registry/base.py:313: in identify_format
+    if self._identifiers[(data_format, data_class)](
+astropy/io/fits/connect.py:72: in is_fits
+    return isinstance(args[0], (HDUList, TableHDU, BinTableHDU, GroupsHDU))
+E   IndexError: tuple index out of range
+___________ test_identify_format_write_without_path_fileobj_or_args ____________
+/tmp/tmplfayq2yz/test_generated.py:25: in test_identify_format_write_without_path_fileobj_or_args
+    formats = identify_format("write", Table, None, None, [], {})
+astropy/io/registry/compat.py:52: in wrapper
+    return getattr(registry, method_name)(*args, **kwargs)
+astropy/io/registry/base.py:313: in identify_format
+    if self._identifiers[(data_format, data_class)](
+astropy/io/fits/connect.py:72: in is_fits
+    return isinstance(args[0], (HDUList, TableHDU, BinTableHDU, GroupsHDU))
+E   IndexError: tuple index out of range
+--------------- generated xml file: /tmp/tmplfayq2yz/report.xml ----------------
+=========================== short test summary info ============================
+FAILED ../tmp/tmplfayq2yz/test_generated.py::test_identify_format_write_ecsv_without_args
+FAILED ../tmp/tmplfayq2yz/test_generated.py::test_identify_format_write_non_fits_path_without_args[bububu]
+FAILED ../tmp/tmplfayq2yz/test_generated.py::test_identify_format_write_non_fits_path_without_args[bububu.unknown]
+FAILED ../tmp/tmplfayq2yz/test_generated.py::test_identify_format_write_without_path_fileobj_or_args
+4 failed, 2 passed in 0.61s
+VERDICT {"score": 0.3333333333333333, "passed": 2, "cases": 6, "exit": 1}

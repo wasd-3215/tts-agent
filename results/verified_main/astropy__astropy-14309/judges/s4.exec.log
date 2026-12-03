@@ -1,0 +1,39 @@
+FF.....F                                                                 [100%]
+=================================== FAILURES ===================================
+____________ test_identify_format_write_without_args_does_not_raise ____________
+/tmp/tmp6jz4rlcx/test_generated.py:9: in test_identify_format_write_without_args_does_not_raise
+    formats = identify_format("write", Table, "bububu.unknown", None, [], {})
+astropy/io/registry/compat.py:52: in wrapper
+    return getattr(registry, method_name)(*args, **kwargs)
+astropy/io/registry/base.py:313: in identify_format
+    if self._identifiers[(data_format, data_class)](
+astropy/io/fits/connect.py:72: in is_fits
+    return isinstance(args[0], (HDUList, TableHDU, BinTableHDU, GroupsHDU))
+E   IndexError: tuple index out of range
+_______________ test_identify_format_write_still_recognizes_ecsv _______________
+/tmp/tmp6jz4rlcx/test_generated.py:15: in test_identify_format_write_still_recognizes_ecsv
+    formats = identify_format("write", Table, "bububu.ecsv", None, [], {})
+astropy/io/registry/compat.py:52: in wrapper
+    return getattr(registry, method_name)(*args, **kwargs)
+astropy/io/registry/base.py:313: in identify_format
+    if self._identifiers[(data_format, data_class)](
+astropy/io/fits/connect.py:72: in is_fits
+    return isinstance(args[0], (HDUList, TableHDU, BinTableHDU, GroupsHDU))
+E   IndexError: tuple index out of range
+________ test_identify_format_write_with_no_path_or_args_does_not_raise ________
+/tmp/tmp6jz4rlcx/test_generated.py:40: in test_identify_format_write_with_no_path_or_args_does_not_raise
+    formats = identify_format("write", Table, None, None, [], {})
+astropy/io/registry/compat.py:52: in wrapper
+    return getattr(registry, method_name)(*args, **kwargs)
+astropy/io/registry/base.py:313: in identify_format
+    if self._identifiers[(data_format, data_class)](
+astropy/io/fits/connect.py:72: in is_fits
+    return isinstance(args[0], (HDUList, TableHDU, BinTableHDU, GroupsHDU))
+E   IndexError: tuple index out of range
+--------------- generated xml file: /tmp/tmp6jz4rlcx/report.xml ----------------
+=========================== short test summary info ============================
+FAILED ../tmp/tmp6jz4rlcx/test_generated.py::test_identify_format_write_without_args_does_not_raise
+FAILED ../tmp/tmp6jz4rlcx/test_generated.py::test_identify_format_write_still_recognizes_ecsv
+FAILED ../tmp/tmp6jz4rlcx/test_generated.py::test_identify_format_write_with_no_path_or_args_does_not_raise
+3 failed, 5 passed in 0.65s
+VERDICT {"score": 0.625, "passed": 5, "cases": 8, "exit": 1}

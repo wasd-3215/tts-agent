@@ -1,0 +1,49 @@
+FFFFF                                                                    [100%]
+=================================== FAILURES ===================================
+_______________________ test_html_formatting_with_lambda _______________________
+/tmp/tmpqm03rsns/test_generated.py:17: in test_html_formatting_with_lambda
+    assert "1.24e-24" in html_output
+E   assert '1.24e-24' in '<html>\n <head>\n  <meta charset="utf-8"/>\n  <meta content="text/html;charset=UTF-8" http-equiv="Content-type"/>\n <...>2</td>\n   </tr>\n   <tr>\n    <td>3.2348748432e-15</td>\n    <td>4</td>\n   </tr>\n  </table>\n </body>\n</html>\n\n'
+___________________ test_html_formatting_with_string_format ____________________
+/tmp/tmpqm03rsns/test_generated.py:38: in test_html_formatting_with_string_format
+    assert "1.23456789" not in html_output
+E   AssertionError: assert '1.23456789' not in '<html>\n <h...n</html>\n\n'
+E     '1.23456789' is contained here:
+E       >
+E           <td>1.23456789</td>
+E           <td>10</td>
+E          </tr>
+E          <tr>
+E           <td>2.3456789</td>...
+E     
+E     ...Full output truncated (6 lines hidden), use '-vv' to show
+____________________ test_html_formatting_multiple_columns _____________________
+/tmp/tmpqm03rsns/test_generated.py:57: in test_html_formatting_multiple_columns
+    assert "1.23456789" not in html_output
+E   AssertionError: assert '1.23456789' not in '<html>\n <h...n</html>\n\n'
+E     '1.23456789' is contained here:
+E       >
+E           <td>1.23456789</td>
+E           <td>10</td>
+E           <td>100</td>
+E          </tr>
+E          <tr>...
+E     
+E     ...Full output truncated (8 lines hidden), use '-vv' to show
+_______________________ test_html_formatting_no_formats ________________________
+/tmp/tmpqm03rsns/test_generated.py:73: in test_html_formatting_no_formats
+    assert "2.34567890" in html_output
+E   assert '2.34567890' in '<html>\n <head>\n  <meta charset="utf-8"/>\n  <meta content="text/html;charset=UTF-8" http-equiv="Content-type"/>\n <...  <td>10</td>\n   </tr>\n   <tr>\n    <td>2.3456789</td>\n    <td>20</td>\n   </tr>\n  </table>\n </body>\n</html>\n\n'
+___________________ test_html_formatting_empty_formats_dict ____________________
+/tmp/tmpqm03rsns/test_generated.py:90: in test_html_formatting_empty_formats_dict
+    assert "2.34567890" in html_output
+E   assert '2.34567890' in '<html>\n <head>\n  <meta charset="utf-8"/>\n  <meta content="text/html;charset=UTF-8" http-equiv="Content-type"/>\n <...  <td>10</td>\n   </tr>\n   <tr>\n    <td>2.3456789</td>\n    <td>20</td>\n   </tr>\n  </table>\n </body>\n</html>\n\n'
+--------------- generated xml file: /tmp/tmpqm03rsns/report.xml ----------------
+=========================== short test summary info ============================
+FAILED ../tmp/tmpqm03rsns/test_generated.py::test_html_formatting_with_lambda
+FAILED ../tmp/tmpqm03rsns/test_generated.py::test_html_formatting_with_string_format
+FAILED ../tmp/tmpqm03rsns/test_generated.py::test_html_formatting_multiple_columns
+FAILED ../tmp/tmpqm03rsns/test_generated.py::test_html_formatting_no_formats
+FAILED ../tmp/tmpqm03rsns/test_generated.py::test_html_formatting_empty_formats_dict
+5 failed in 0.66s
+VERDICT {"score": 0.0, "passed": 0, "cases": 5, "exit": 1}

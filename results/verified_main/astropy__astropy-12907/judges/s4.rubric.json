@@ -1,0 +1,7 @@
+{
+  "fingerprint": "a433e05283e87956445a4bea8d012b5e030354d24e354b093fd4269e39bb3a84",
+  "model": "kimi-k3.1-pro",
+  "reply": "- [YES] `separability_matrix(m.Pix2Sky_TAN() & (m.Linear1D(10) & m.Linear1D(5)))` returns exactly `[[True, True, False, False], [True, True, False, False], [False, False, True, False], [False, False, False, True]]`.\n- [YES] Nested `CompoundModel` operands are processed recursively, so nesting a separable compound model on either side of `&` produces the same matrix as the equivalent flat expression.\n- [YES] The existing results for `m.Linear1D(10) & m.Linear1D(5)` and the flat `m.Pix2Sky_TAN() & m.Linear1D(10) & m.Linear1D(5)` remain unchanged.\n- [YES] Nesting does not incorrectly separate coupled inputs and outputs; for example, a nested compound containing `Rotation2D` still marks both rotation outputs as dependent on both rotation inputs.\n- [YES] Existing serial-composition (`|`) and `Mapping` separability behavior, including the documented `is_separable` examples, remains unchanged.\n- [YES] `separability_matrix` continues to return a boolean array of shape `(transform.n_outputs, transform.n_inputs)` for simple, compound, and nested compound models.\n- [YES] `is_separable` uses the corrected nested-model result and returns `[True, True, True, True]` for the issue’s nested `Pix2Sky_TAN`/two-`Linear1D` example.",
+  "input_tokens": 1178,
+  "output_tokens": 439
+}

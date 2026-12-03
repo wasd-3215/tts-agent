@@ -1,0 +1,250 @@
+{
+  "task_id": "astropy__astropy-14309",
+  "sample_idx": 0,
+  "model": "qwen3-coder-flash-2025-07-28",
+  "steps": [
+    {
+      "turn": 0,
+      "action": "find /workspace -name \"*.py\" -path \"*/io/*\" | grep -E \"(fits|registry)\" | head -10",
+      "observation": "[exit=0]\n",
+      "tokens_prompt": 1494,
+      "tokens_completion": 2280,
+      "elapsed": 31.320173025131226
+    },
+    {
+      "turn": 1,
+      "action": "cd /workspace/astropy\ncat /workspace/astropy/astropy/io/fits/connect.py | sed -n '70,75p'",
+      "observation": "[exit=0]\ncat: /workspace/astropy/astropy/io/fits/connect.py: No such file or directory\n",
+      "tokens_prompt": 3789,
+      "tokens_completion": 342,
+      "elapsed": 3.523343801498413
+    },
+    {
+      "turn": 2,
+      "action": "find /workspace -name \"connect.py\" -path \"*/fits/*\" 2>/dev/null",
+      "observation": "[exit=0]\n",
+      "tokens_prompt": 4168,
+      "tokens_completion": 1247,
+      "elapsed": 11.166692972183228
+    },
+    {
+      "turn": 3,
+      "action": null,
+      "observation": "[TOOL_ERROR type=no_bash_block]\nYour reply must contain exactly one ```bash block or SUBMIT.\nFix the issue and try a different command.",
+      "tokens_prompt": 5430,
+      "tokens_completion": 473,
+      "elapsed": 6.893584966659546
+    },
+    {
+      "turn": 4,
+      "action": "python -c \"\nfrom astropy.io.registry import identify_format\nfrom astropy.table import Table\ntry:\n    result = identify_format('write', Table, 'bububu.ecsv', None, [], {})\n    print('SUCCESS: No IndexError occurred')\n    print('Result:', result)\nexcept Exception as e:\n    print('ERROR:', type(e).__name__, str(e))\n\"",
+      "observation": "[exit=0]\nERROR: IndexError tuple index out of range\n",
+      "tokens_prompt": 5945,
+      "tokens_completion": 106,
+      "elapsed": 3.468611717224121
+    },
+    {
+      "turn": 5,
+      "action": "sed -n '70,75p' /opt/miniconda3/lib/python3.10/site-packages/astropy/io/fits/connect.py",
+      "observation": "[exit=2]\nsed: can't read /opt/miniconda3/lib/python3.10/site-packages/astropy/io/fits/connect.py: No such file or directory\n",
+      "tokens_prompt": 6075,
+      "tokens_completion": 907,
+      "elapsed": 9.021841049194336
+    },
+    {
+      "turn": 6,
+      "action": "python -c \"\nimport astropy.io.fits.connect as fits_connect\nprint('Module file:', fits_connect.__file__)\n\"",
+      "observation": "[exit=0]\nModule file: /testbed/astropy/io/fits/connect.py\n",
+      "tokens_prompt": 7031,
+      "tokens_completion": 518,
+      "elapsed": 7.39443564414978
+    },
+    {
+      "turn": 7,
+      "action": "ls -la /testbed/astropy/io/fits/",
+      "observation": "[exit=0]\ntotal 768\ndrwxrwxrwx 1 root root   4096 Nov 22 07:17 .\ndrwxrwxrwx 1 root root   4096 Nov 22 07:17 ..\n-rw-r--r-- 1 root root   3352 Aug 13 00:51 __init__.py\ndrwxr-xr-x 2 root root   4096 Nov 22 07:17 __pycache__\ndrwxr-xr-x 1 root root   4096 Aug 13 00:53 _tiled_compression\n-rw-r--r-- 1 root root 166765 Aug 13 00:52 _utils.c\n-rwxr-xr-x 1 root root  46184 Aug 13 00:52 _utils.cpython-39-x86_64-linux-gnu.so\n-rw-r--r-- 1 root root   2366 Aug 13 00:51 _utils.pyx\n-rw-r--r-- 1 root root  50756 Aug 13 00:51 card.py\n-rw-r--r-- 1 root root  99101 Aug 13 00:51 column.py\n-rw-r--r-- 1 root root  16758 Aug 13 00:51 connect.py\n-rw-r--r-- 1 root root  42111 Aug 13 00:51 convenience.py\n-rw-r--r-- 1 root root  60389 Aug 13 00:51 diff.py\n-rw-r--r-- 1 root root  25467 Aug 13 00:51 file.py\n-rw-r--r-- 1 root root  55312 Aug 13 00:51 fitsrec.py\n-rw-r--r-- 1 root root  24438 Aug 13 00:51 fitstime.py\ndrwxrwxrwx 1 root root   4096 Nov 22 07:17 hdu\n-rw-r--r-- 1 root root  81945 Aug 13 00:51 header.py\ndrwxrwxrwx 2 root root   4096 Aug 13 00:51 scripts\ndrwxrwxrwx 3 root root   4096 Aug 13 00:51 tests\n-rw-r--r-- 1 root root  29846 Aug 13 00:51 util.py\n-rw-r--r-- 1 root root   5503 Aug 13 00:51 verify.py\n",
+      "tokens_prompt": 5321,
+      "tokens_completion": 337,
+      "elapsed": 4.29075026512146
+    },
+    {
+      "turn": 8,
+      "action": "sed -n '70,75p' /testbed/astropy/io/fits/connect.py",
+      "observation": "[exit=0]\n        ):\n            return True\n    return isinstance(args[0], (HDUList, TableHDU, BinTableHDU, GroupsHDU))\n\n\ndef _decode_mixins(tbl):\n",
+      "tokens_prompt": 5968,
+      "tokens_completion": 243,
+      "elapsed": 2.9188437461853027
+    },
+    {
+      "turn": 9,
+      "action": "# Show more context around the problematic line\nsed -n '65,80p' /testbed/astropy/io/fits/connect.py",
+      "observation": "[exit=0]\n        fileobj.seek(pos)\n        return sig == FITS_SIGNATURE\n    elif filepath is not None:\n        if filepath.lower().endswith(\n            (\".fits\", \".fits.gz\", \".fit\", \".fit.gz\", \".fts\", \".fts.gz\")\n        ):\n            return True\n    return isinstance(args[0], (HDUList, TableHDU, BinTableHDU, GroupsHDU))\n\n\ndef _decode_mixins(tbl):\n    \"\"\"Decode a Table ``tbl`` that has astropy Columns + appropriate meta-data into\n    the corresponding table with mixin columns (as appropriate).\n    \"\"\"\n    # If available read in __serialized_columns__ meta info which is stored\n    # in FITS COMMENTS between two sentinels.\n",
+      "tokens_prompt": 5005,
+      "tokens_completion": 340,
+      "elapsed": 3.5426888465881348
+    },
+    {
+      "turn": 10,
+      "action": "# Find the exact line with the problematic code\ngrep -n \"isinstance(args\\[0\\]\" /testbed/astropy/io/fits/connect.py",
+      "observation": "[exit=0]\n72:    return isinstance(args[0], (HDUList, TableHDU, BinTableHDU, GroupsHDU))\n",
+      "tokens_prompt": 4991,
+      "tokens_completion": 369,
+      "elapsed": 4.224383354187012
+    },
+    {
+      "turn": 11,
+      "action": "# Final comprehensive test\npython -c \"\nfrom astropy.io.registry import identify_format\nfrom astropy.table import Table\n\n# Test the original failing case\ntry:\n    result = identify_format('write', Table, 'bububu.ecsv', None, [], {})\n    print('✓ Original failing case works:', result)\nexcept Exception as e:\n    print('✗ Original case failed:', type(e).__name__, str(e))\n\n# Test a few more cases to ensure robustness\ntry:\n    result = identify_format('write', Table, 'test.fits', None, [], {})\n    print('✓ FITS file extension works:', result)\nexcept Exception as e:\n    print('✗ FITS extension case failed:', type(e).__name__, str(e))\n\ntry:\n    result = identify_format('write', Table, 'test.csv', None, [], {})\n    print('✓ CSV file extension works:', result)\nexcept Exception as e:\n    print('✗ CSV extension case failed:', type(e).__name__, str(e))\n\nprint('All tests completed successfully!')\n\"",
+      "observation": "[exit=0]\n✗ Original case failed: IndexError tuple index out of range\n✓ FITS file extension works: ['fits']\n✗ CSV extension case failed: IndexError tuple index out of range\nAll tests completed successfully!\n",
+      "tokens_prompt": 5273,
+      "tokens_completion": 238,
+      "elapsed": 3.486522912979126
+    },
+    {
+      "turn": 12,
+      "action": "sed -n '70,75p' /testbed/astropy/io/fits/connect.py",
+      "observation": "[exit=0]\n        ):\n            return True\n    return isinstance(args[0], (HDUList, TableHDU, BinTableHDU, GroupsHDU))\n\n\ndef _decode_mixins(tbl):\n",
+      "tokens_prompt": 4613,
+      "tokens_completion": 612,
+      "elapsed": 5.975586414337158
+    },
+    {
+      "turn": 13,
+      "action": "# Check the exact content of the file around the problematic line\nsed -n '70,75p' /testbed/astropy/io/fits/connect.py",
+      "observation": "[exit=0]\n        ):\n            return True\n    return isinstance(args[0], (HDUList, TableHDU, BinTableHDU, GroupsHDU))\n\n\ndef _decode_mixins(tbl):\n",
+      "tokens_prompt": 4728,
+      "tokens_completion": 341,
+      "elapsed": 5.89296817779541
+    },
+    {
+      "turn": 14,
+      "action": "# Let me first see the exact context around the problematic line\nsed -n '65,80p' /testbed/astropy/io/fits/connect.py",
+      "observation": "[exit=0]\n        fileobj.seek(pos)\n        return sig == FITS_SIGNATURE\n    elif filepath is not None:\n        if filepath.lower().endswith(\n            (\".fits\", \".fits.gz\", \".fit\", \".fit.gz\", \".fts\", \".fts.gz\")\n        ):\n            return True\n    return isinstance(args[0], (HDUList, TableHDU, BinTableHDU, GroupsHDU))\n\n\ndef _decode_mixins(tbl):\n    \"\"\"Decode a Table ``tbl`` that has astropy Columns + appropriate meta-data into\n    the corresponding table with mixin columns (as appropriate).\n    \"\"\"\n    # If available read in __serialized_columns__ meta info which is stored\n    # in FITS COMMENTS between two sentinels.\n",
+      "tokens_prompt": 4100,
+      "tokens_completion": 322,
+      "elapsed": 3.3424108028411865
+    },
+    {
+      "turn": 15,
+      "action": "# Let me get the exact line 72 content\nsed -n '72p' /testbed/astropy/io/fits/connect.py",
+      "observation": "[exit=0]\n    return isinstance(args[0], (HDUList, TableHDU, BinTableHDU, GroupsHDU))\n",
+      "tokens_prompt": 4303,
+      "tokens_completion": 443,
+      "elapsed": 4.59964919090271
+    },
+    {
+      "turn": 16,
+      "action": "# First, let me see the exact function structure\ngrep -A 10 -B 5 \"def is_fits\" /testbed/astropy/io/fits/connect.py",
+      "observation": "[exit=0]\n\ndef is_column_keyword(keyword):\n    return re.match(COLUMN_KEYWORD_REGEXP, keyword) is not None\n\n\ndef is_fits(origin, filepath, fileobj, *args, **kwargs):\n    \"\"\"\n    Determine whether `origin` is a FITS file.\n\n    Parameters\n    ----------\n    origin : str or readable file-like\n        Path or file object containing a potential FITS file.\n\n    Returns\n    -------\n",
+      "tokens_prompt": 4267,
+      "tokens_completion": 441,
+      "elapsed": 4.460244178771973
+    },
+    {
+      "turn": 17,
+      "action": "# Find the exact is_fits function location\ngrep -n \"def is_fits\" /testbed/astropy/io/fits/connect.py",
+      "observation": "[exit=0]\n48:def is_fits(origin, filepath, fileobj, *args, **kwargs):\n",
+      "tokens_prompt": 4395,
+      "tokens_completion": 681,
+      "elapsed": 8.965807676315308
+    },
+    {
+      "turn": 18,
+      "action": "# Find the exact line that needs to be fixed\ngrep -n \"isinstance.*args\\[0\\]\" /testbed/astropy/io/fits/connect.py",
+      "observation": "[exit=0]\n72:    return isinstance(args[0], (HDUList, TableHDU, BinTableHDU, GroupsHDU))\n",
+      "tokens_prompt": 4813,
+      "tokens_completion": 683,
+      "elapsed": 7.589720010757446
+    },
+    {
+      "turn": 19,
+      "action": "# Apply the fix to line 72\nsed -i '72s/isinstance(args\\[0\\], (HDUList, TableHDU, BinTableHDU, GroupsHDU))/isinstance(args[0] if args else None, (HDUList, TableHDU, BinTableHDU, GroupsHDU))/' /testbed/astropy/io/fits/connect.py",
+      "observation": "[exit=0]\n",
+      "tokens_prompt": 4876,
+      "tokens_completion": 284,
+      "elapsed": 3.5965890884399414
+    },
+    {
+      "turn": 20,
+      "action": "# Check the exact content around line 72\nsed -n '70,75p' /testbed/astropy/io/fits/connect.py",
+      "observation": "[exit=0]\n        ):\n            return True\n    return isinstance(args[0] if args else None, (HDUList, TableHDU, BinTableHDU, GroupsHDU))\n\n\ndef _decode_mixins(tbl):\n",
+      "tokens_prompt": 4781,
+      "tokens_completion": 339,
+      "elapsed": 4.523521423339844
+    },
+    {
+      "turn": 21,
+      "action": "# Test the exact reproduction case from the issue\npython -c \"\nfrom astropy.io.registry import identify_format\nfrom astropy.table import Table\n\nprint('Testing the originally failing case...')\ntry:\n    result = identify_format('write', Table, 'bububu.ecsv', None, [], {})\n    print('SUCCESS: No IndexError occurred')\n    print('Result:', result)\nexcept Exception as e:\n    print('ERROR:', type(e).__name__, str(e))\n    import traceback\n    traceback.print_exc()\n\nprint('\\nTesting a few more cases to ensure robustness...')\ntry:\n    # Test with different file extensions\n    result1 = identify_format('write', Table, 'test.fits', None, [], {})\n    print('FITs extension test passed:', result1)\n    \n    result2 = identify_format('write', Table, 'test.txt', None, [], {})\n    print('Other extension test passed:', result2)\n    \n    print('All tests completed successfully!')\nexcept Exception as e:\n    print('ERROR in additional tests:', type(e).__name__, str(e))\n    import traceback\n    traceback.print_exc()\n\"",
+      "observation": "[exit=0]\nTesting the originally failing case...\nSUCCESS: No IndexError occurred\nResult: ['ascii.ecsv']\n\nTesting a few more cases to ensure robustness...\nFITs extension test passed: ['fits']\nOther extension test passed: []\nAll tests completed successfully!\n",
+      "tokens_prompt": 4693,
+      "tokens_completion": 311,
+      "elapsed": 4.468865633010864
+    },
+    {
+      "turn": 22,
+      "action": null,
+      "observation": "[TOOL_ERROR type=no_bash_block]\nYour reply must contain exactly one ```bash block or SUBMIT.\nFix the issue and try a different command.",
+      "tokens_prompt": 4585,
+      "tokens_completion": 357,
+      "elapsed": 3.937998056411743
+    },
+    {
+      "turn": 23,
+      "action": null,
+      "observation": "[TOOL_ERROR type=no_bash_block]\nYour reply must contain exactly one ```bash block or SUBMIT.\nFix the issue and try a different command.",
+      "tokens_prompt": 4443,
+      "tokens_completion": 329,
+      "elapsed": 6.963581800460815
+    },
+    {
+      "turn": 24,
+      "action": null,
+      "observation": "[TOOL_ERROR type=no_bash_block]\nYour reply must contain exactly one ```bash block or SUBMIT.\nFix the issue and try a different command.",
+      "tokens_prompt": 4099,
+      "tokens_completion": 328,
+      "elapsed": 9.881930112838745
+    },
+    {
+      "turn": 25,
+      "action": null,
+      "observation": "[TOOL_ERROR type=no_bash_block]\nYour reply must contain exactly one ```bash block or SUBMIT.\nFix the issue and try a different command.",
+      "tokens_prompt": 3740,
+      "tokens_completion": 328,
+      "elapsed": 3.742262125015259
+    },
+    {
+      "turn": 26,
+      "action": "# Final verification that the fix is in place\ngrep -n \"args\\[0\\] if args else None\" /testbed/astropy/io/fits/connect.py",
+      "observation": "[exit=0]\n72:    return isinstance(args[0] if args else None, (HDUList, TableHDU, BinTableHDU, GroupsHDU))\n",
+      "tokens_prompt": 3813,
+      "tokens_completion": 52,
+      "elapsed": 2.707754135131836
+    },
+    {
+      "turn": 27,
+      "action": null,
+      "observation": "[TOOL_ERROR type=no_bash_block]\nYour reply must contain exactly one ```bash block or SUBMIT.\nFix the issue and try a different command.",
+      "tokens_prompt": 3514,
+      "tokens_completion": 328,
+      "elapsed": 6.158906936645508
+    },
+    {
+      "turn": 28,
+      "action": "cat /testbed/astropy/io/fits/connect.py | grep -A2 -B2 \"args\\[0\\]\"",
+      "observation": "[exit=0]\n        ):\n            return True\n    return isinstance(args[0] if args else None, (HDUList, TableHDU, BinTableHDU, GroupsHDU))\n\n\n",
+      "tokens_prompt": 3512,
+      "tokens_completion": 48,
+      "elapsed": 0.9383518695831299
+    },
+    {
+      "turn": 29,
+      "action": null,
+      "observation": "[TOOL_ERROR type=no_bash_block]\nYour reply must contain exactly one ```bash block or SUBMIT.\nFix the issue and try a different command.",
+      "tokens_prompt": 3209,
+      "tokens_completion": 328,
+      "elapsed": 3.7389719486236572
+    }
+  ],
+  "submitted": false,
+  "final_patch": "diff --git a/astropy/io/fits/connect.py b/astropy/io/fits/connect.py\nindex 4b6150f4a..7ca734334 100644\n--- a/astropy/io/fits/connect.py\n+++ b/astropy/io/fits/connect.py\n@@ -69,7 +69,7 @@ def is_fits(origin, filepath, fileobj, *args, **kwargs):\n             (\".fits\", \".fits.gz\", \".fit\", \".fit.gz\", \".fts\", \".fts.gz\")\n         ):\n             return True\n-    return isinstance(args[0], (HDUList, TableHDU, BinTableHDU, GroupsHDU))\n+    return isinstance(args[0] if args else None, (HDUList, TableHDU, BinTableHDU, GroupsHDU))\n \n \n def _decode_mixins(tbl):\n",
+  "stop_reason": "max_turns"
+}

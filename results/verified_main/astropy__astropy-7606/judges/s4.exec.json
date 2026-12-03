@@ -1,0 +1,7 @@
+{
+  "fingerprint": "bd7f5bfe76c4606b9e6afd926490685e89a4b15435f4e8e100d9cb03e1eb7764",
+  "model": "kimi-k3.1-pro",
+  "reply": "```python\nimport pytest\n\nimport astropy.units as u\n\n\ndef test_unrecognized_unit_equality_with_none():\n    unit = u.Unit(\"asdf\", parse_strict=\"silent\")\n\n    assert (unit == None) is False  # noqa: E711\n    assert (unit != None) is True  # noqa: E711\n    assert (None == unit) is False  # noqa: E711\n    assert (None != unit) is True  # noqa: E711\n\n\n@pytest.mark.parametrize(\"other\", [1, 1.5, object(), [\"m\"], {\"unit\": \"m\"}])\ndef test_unrecognized_unit_equality_with_invalid_units(other):\n    unit = u.Unit(\"asdf\", parse_strict=\"silent\")\n\n    assert (unit == other) is False\n    assert (unit != other) is True\n\n\ndef test_unrecognized_unit_equality_with_other_units():\n    unit = u.Unit(\"asdf\", parse_strict=\"silent\")\n    same = u.Unit(\"asdf\", parse_strict=\"silent\")\n    different = u.Unit(\"BAR\", parse_strict=\"silent\")\n\n    assert unit == same\n    assert not (unit != same)\n    assert not (unit == different)\n    assert unit != different\n    assert not (unit == u.m)\n    assert unit != u.m\n\n\ndef test_unrecognized_unit_equality_is_case_sensitive():\n    lower = u.Unit(\"asdf\", parse_strict=\"silent\")\n    upper = u.Unit(\"ASDF\", parse_strict=\"silent\")\n\n    assert not (lower == upper)\n    assert lower != upper\n```",
+  "input_tokens": 748,
+  "output_tokens": 637
+}

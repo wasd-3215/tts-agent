@@ -1,0 +1,27 @@
+FFF.                                                                     [100%]
+=================================== FAILURES ===================================
+______________ test_structured_ndarray_assignment_creates_column _______________
+/tmp/tmppcyuwwi7/test_generated.py:15: in test_structured_ndarray_assignment_creates_column
+    assert isinstance(column, Column)
+E   AssertionError: assert False
+E    +  where False = isinstance(NdarrayMixin([(1, 2.5), (3, 4.5)],\n             dtype=[('number', '<i4'), ('value', '<f8')]), Column)
+_________ test_structured_ndarray_in_table_constructor_creates_column __________
+/tmp/tmppcyuwwi7/test_generated.py:31: in test_structured_ndarray_in_table_constructor_creates_column
+    assert isinstance(table["data"], Column)
+E   AssertionError: assert False
+E    +  where False = isinstance(NdarrayMixin([('a', 1,  True), ('b', 2, False)],\n             dtype=[('name', '<U1'), ('count', '<i8'), ('flag', '?')]), Column)
+_________ test_empty_and_single_field_structured_arrays_remain_columns _________
+/tmp/tmppcyuwwi7/test_generated.py:41: in test_empty_and_single_field_structured_arrays_remain_columns
+    table["single"] = single_field
+astropy/table/table.py:1911: in __setitem__
+    self.add_column(value, name=item, copy=True)
+astropy/table/table.py:2200: in add_column
+    raise ValueError('Inconsistent data column lengths')
+E   ValueError: Inconsistent data column lengths
+--------------- generated xml file: /tmp/tmppcyuwwi7/report.xml ----------------
+=========================== short test summary info ============================
+FAILED ../tmp/tmppcyuwwi7/test_generated.py::test_structured_ndarray_assignment_creates_column
+FAILED ../tmp/tmppcyuwwi7/test_generated.py::test_structured_ndarray_in_table_constructor_creates_column
+FAILED ../tmp/tmppcyuwwi7/test_generated.py::test_empty_and_single_field_structured_arrays_remain_columns
+3 failed, 1 passed in 0.64s
+VERDICT {"score": 0.25, "passed": 1, "cases": 4, "exit": 1}

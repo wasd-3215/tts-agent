@@ -1,0 +1,43 @@
+FFFFF                                                                    [100%]
+=================================== FAILURES ===================================
+____________ test_world_to_pixel_matches_full_wcs_at_each_slice[0] _____________
+/tmp/tmp1401ugmy/test_generated.py:49: in test_world_to_pixel_matches_full_wcs_at_each_slice
+    frame=wcs_to_celestial_frame(wcs),
+astropy/wcs/utils.py:219: in wcs_to_celestial_frame
+    raise ValueError("Could not determine celestial frame corresponding to "
+E   ValueError: Could not determine celestial frame corresponding to the specified WCS object
+____________ test_world_to_pixel_matches_full_wcs_at_each_slice[1] _____________
+/tmp/tmp1401ugmy/test_generated.py:49: in test_world_to_pixel_matches_full_wcs_at_each_slice
+    frame=wcs_to_celestial_frame(wcs),
+astropy/wcs/utils.py:219: in wcs_to_celestial_frame
+    raise ValueError("Could not determine celestial frame corresponding to "
+E   ValueError: Could not determine celestial frame corresponding to the specified WCS object
+__________________ test_world_to_pixel_with_array_coordinates __________________
+/tmp/tmp1401ugmy/test_generated.py:68: in test_world_to_pixel_with_array_coordinates
+    frame=wcs_to_celestial_frame(wcs),
+astropy/wcs/utils.py:219: in wcs_to_celestial_frame
+    raise ValueError("Could not determine celestial frame corresponding to "
+E   ValueError: Could not determine celestial frame corresponding to the specified WCS object
+______________________ test_sliced_pixel_world_round_trip ______________________
+/tmp/tmp1401ugmy/test_generated.py:88: in test_sliced_pixel_world_round_trip
+    x_round_trip, y_round_trip = sliced.world_to_pixel(world)
+astropy/wcs/wcsapi/high_level_api.py:309: in world_to_pixel
+    world_values = high_level_objects_to_values(*world_objects, low_level_wcs=self.low_level_wcs)
+astropy/wcs/wcsapi/high_level_api.py:154: in high_level_objects_to_values
+    raise ValueError("Number of world inputs ({}) does not match "
+E   ValueError: Number of world inputs (1) does not match expected (2)
+____________ test_world_to_pixel_without_spectral_spatial_coupling _____________
+/tmp/tmp1401ugmy/test_generated.py:99: in test_world_to_pixel_without_spectral_spatial_coupling
+    frame=wcs_to_celestial_frame(wcs),
+astropy/wcs/utils.py:219: in wcs_to_celestial_frame
+    raise ValueError("Could not determine celestial frame corresponding to "
+E   ValueError: Could not determine celestial frame corresponding to the specified WCS object
+--------------- generated xml file: /tmp/tmp1401ugmy/report.xml ----------------
+=========================== short test summary info ============================
+FAILED ../tmp/tmp1401ugmy/test_generated.py::test_world_to_pixel_matches_full_wcs_at_each_slice[0]
+FAILED ../tmp/tmp1401ugmy/test_generated.py::test_world_to_pixel_matches_full_wcs_at_each_slice[1]
+FAILED ../tmp/tmp1401ugmy/test_generated.py::test_world_to_pixel_with_array_coordinates
+FAILED ../tmp/tmp1401ugmy/test_generated.py::test_sliced_pixel_world_round_trip
+FAILED ../tmp/tmp1401ugmy/test_generated.py::test_world_to_pixel_without_spectral_spatial_coupling
+5 failed in 0.78s
+VERDICT {"score": 0.0, "passed": 0, "cases": 5, "exit": 1}

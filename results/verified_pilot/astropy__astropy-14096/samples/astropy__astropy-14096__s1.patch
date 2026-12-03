@@ -1,0 +1,53 @@
+diff --git a/test_issue.py b/test_issue.py
+new file mode 100644
+index 000000000..53941fb51
+--- /dev/null
++++ b/test_issue.py
+@@ -0,0 +1,19 @@
++import astropy.coordinates as coord
++
++
++class custom_coord(coord.SkyCoord):
++    @property
++    def prop(self):
++        return self.random_attr
++
++
++c = custom_coord('00h42m30s', '+41d12m00s', frame='icrs')
++print("Created coordinate successfully")
++try:
++    result = c.prop
++    print("Result:", result)
++except Exception as e:
++    print("Exception type:", type(e).__name__)
++    print("Exception message:", str(e))
++    import traceback
++    traceback.print_exc()
+diff --git a/test_reproduce.py b/test_reproduce.py
+new file mode 100644
+index 000000000..b7dc0aa0a
+--- /dev/null
++++ b/test_reproduce.py
+@@ -0,0 +1,22 @@
++import astropy.coordinates as coord
++
++
++class custom_coord(coord.SkyCoord):
++    @property
++    def prop(self):
++        return self.random_attr
++
++
++print("Creating coordinate...")
++c = custom_coord('00h42m30s', '+41d12m00s', frame='icrs')
++print("Coordinate created successfully")
++
++print("Testing property access...")
++try:
++    result = c.prop
++    print(f"Result: {result}")
++except Exception as e:
++    print(f"Exception type: {type(e).__name__}")
++    print(f"Exception message: {e}")
++    import traceback
++    traceback.print_exc()

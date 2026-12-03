@@ -1,0 +1,7 @@
+{
+  "fingerprint": "3fdf08d880eddd13fccca58a1cd98d1bff8790abc649ba075008fedd4454de74",
+  "model": "qwen3-coder-flash-2025-07-28",
+  "reply": "Based on the issue and code files, here are 5-8 concrete, independently verifiable requirements that a correct fix must satisfy:\n\n- Handles empty or None filepath parameter without IndexError\n- Returns False instead of raising IndexError when filepath is a string without FITS extension\n- Properly checks if args tuple has sufficient elements before accessing args[0]\n- Maintains backward compatibility with existing behavior for valid FITS files\n- Correctly identifies FITS files by extension when filepath is provided\n- Does not change behavior for fileobj parameter handling\n- Preserves existing functionality for actual FITS file detection via file signature\n- Works correctly with all supported FITS extensions (.fits, .fits.gz, .fit, .fit.gz, .fts, .fts.gz)",
+  "input_tokens": 3510,
+  "output_tokens": 154
+}

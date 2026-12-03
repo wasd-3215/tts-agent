@@ -1,0 +1,17 @@
+F.......                                                                 [100%]
+=================================== FAILURES ===================================
+______________ test_identify_format_write_without_positional_args ______________
+/tmp/tmpe6a9enqi/test_generated.py:10: in test_identify_format_write_without_positional_args
+    assert identify_format("write", Table, "bububu.ecsv", None, [], {}) == [
+astropy/io/registry/compat.py:52: in wrapper
+    return getattr(registry, method_name)(*args, **kwargs)
+astropy/io/registry/base.py:313: in identify_format
+    if self._identifiers[(data_format, data_class)](
+astropy/io/fits/connect.py:72: in is_fits
+    return isinstance(args[0], (HDUList, TableHDU, BinTableHDU, GroupsHDU))
+E   IndexError: tuple index out of range
+--------------- generated xml file: /tmp/tmpe6a9enqi/report.xml ----------------
+=========================== short test summary info ============================
+FAILED ../tmp/tmpe6a9enqi/test_generated.py::test_identify_format_write_without_positional_args
+1 failed, 7 passed in 0.59s
+VERDICT {"score": 0.875, "passed": 7, "cases": 8, "exit": 1}

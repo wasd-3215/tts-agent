@@ -1,0 +1,40 @@
+FFFF                                                                     [100%]
+=================================== FAILURES ===================================
+_____________ test_world_to_pixel_on_first_slice_matches_full_wcs ______________
+/tmp/tmpvxbsk02h/test_generated.py:53: in test_world_to_pixel_on_first_slice_matches_full_wcs
+    point = make_spatial_point(wcs)
+/tmp/tmpvxbsk02h/test_generated.py:43: in make_spatial_point
+    frame=wcs_to_celestial_frame(wcs),
+astropy/wcs/utils.py:219: in wcs_to_celestial_frame
+    raise ValueError("Could not determine celestial frame corresponding to "
+E   ValueError: Could not determine celestial frame corresponding to the specified WCS object
+____________ test_world_to_pixel_on_nonzero_slice_matches_full_wcs _____________
+/tmp/tmpvxbsk02h/test_generated.py:65: in test_world_to_pixel_on_nonzero_slice_matches_full_wcs
+    point = make_spatial_point(wcs, tx=2.5, ty=-1.0)
+/tmp/tmpvxbsk02h/test_generated.py:43: in make_spatial_point
+    frame=wcs_to_celestial_frame(wcs),
+astropy/wcs/utils.py:219: in wcs_to_celestial_frame
+    raise ValueError("Could not determine celestial frame corresponding to "
+E   ValueError: Could not determine celestial frame corresponding to the specified WCS object
+___________ test_world_to_pixel_on_slice_supports_array_coordinates ____________
+/tmp/tmpvxbsk02h/test_generated.py:80: in test_world_to_pixel_on_slice_supports_array_coordinates
+    frame=wcs_to_celestial_frame(wcs),
+astropy/wcs/utils.py:219: in wcs_to_celestial_frame
+    raise ValueError("Could not determine celestial frame corresponding to "
+E   ValueError: Could not determine celestial frame corresponding to the specified WCS object
+____________________ test_sliced_wcs_world_pixel_round_trip ____________________
+/tmp/tmpvxbsk02h/test_generated.py:97: in test_sliced_wcs_world_pixel_round_trip
+    round_trip_pixel = sliced_wcs.world_to_pixel(world)
+astropy/wcs/wcsapi/high_level_api.py:309: in world_to_pixel
+    world_values = high_level_objects_to_values(*world_objects, low_level_wcs=self.low_level_wcs)
+astropy/wcs/wcsapi/high_level_api.py:154: in high_level_objects_to_values
+    raise ValueError("Number of world inputs ({}) does not match "
+E   ValueError: Number of world inputs (1) does not match expected (2)
+--------------- generated xml file: /tmp/tmpvxbsk02h/report.xml ----------------
+=========================== short test summary info ============================
+FAILED ../tmp/tmpvxbsk02h/test_generated.py::test_world_to_pixel_on_first_slice_matches_full_wcs
+FAILED ../tmp/tmpvxbsk02h/test_generated.py::test_world_to_pixel_on_nonzero_slice_matches_full_wcs
+FAILED ../tmp/tmpvxbsk02h/test_generated.py::test_world_to_pixel_on_slice_supports_array_coordinates
+FAILED ../tmp/tmpvxbsk02h/test_generated.py::test_sliced_wcs_world_pixel_round_trip
+4 failed in 0.77s
+VERDICT {"score": 0.0, "passed": 0, "cases": 4, "exit": 1}

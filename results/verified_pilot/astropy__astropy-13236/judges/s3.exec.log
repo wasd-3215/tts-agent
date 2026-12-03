@@ -1,0 +1,38 @@
+<stdin>:11: trailing whitespace.
+        "Automatic conversion of structured ndarray to NdarrayMixin is 
+<stdin>:12: trailing whitespace.
+        deprecated and will be removed in astropy 5.2. To retain the 
+warning: 2 lines add whitespace errors.
+
+==================================== ERRORS ====================================
+______________________ ERROR collecting test_generated.py ______________________
+/opt/miniconda3/envs/testbed/lib/python3.9/site-packages/_pytest/python.py:617: in _importtestmodule
+    mod = import_path(self.path, mode=importmode, root=self.config.rootpath)
+/opt/miniconda3/envs/testbed/lib/python3.9/site-packages/_pytest/pathlib.py:565: in import_path
+    importlib.import_module(module_name)
+/opt/miniconda3/envs/testbed/lib/python3.9/importlib/__init__.py:127: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+<frozen importlib._bootstrap>:1030: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1007: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:986: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:680: in _load_unlocked
+    ???
+/opt/miniconda3/envs/testbed/lib/python3.9/site-packages/_pytest/assertion/rewrite.py:178: in exec_module
+    exec(co, module.__dict__)
+/tmp/tmp5si4jtb5/test_generated.py:3: in <module>
+    from astropy.table import Table
+astropy/table/__init__.py:51: in <module>
+    from .table import (Table, QTable, TableColumns, Row, TableFormatter,
+E     File "/testbed/astropy/table/table.py", line 1247
+E       "Automatic conversion of structured ndarray to NdarrayMixin is 
+E                                                                      ^
+E   SyntaxError: EOL while scanning string literal
+--------------- generated xml file: /tmp/tmp5si4jtb5/report.xml ----------------
+=========================== short test summary info ============================
+ERROR ../tmp/tmp5si4jtb5/test_generated.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.34s
+VERDICT {"score": 0.0, "passed": 0, "cases": 1, "exit": 2}

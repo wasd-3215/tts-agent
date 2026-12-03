@@ -1,0 +1,25 @@
+{
+  "status": "evaluated",
+  "pytest_exit": 1,
+  "node_aliases": {},
+  "ftp": {
+    "astropy/io/ascii/tests/test_qdp.py::test_roundtrip[True]": "failed"
+  },
+  "ptp": {
+    "astropy/io/ascii/tests/test_qdp.py::test_get_tables_from_qdp_file": "passed",
+    "astropy/io/ascii/tests/test_qdp.py::test_roundtrip[False]": "passed",
+    "astropy/io/ascii/tests/test_qdp.py::test_read_example": "passed",
+    "astropy/io/ascii/tests/test_qdp.py::test_roundtrip_example": "passed",
+    "astropy/io/ascii/tests/test_qdp.py::test_roundtrip_example_comma": "passed",
+    "astropy/io/ascii/tests/test_qdp.py::test_read_write_simple": "passed",
+    "astropy/io/ascii/tests/test_qdp.py::test_read_write_simple_specify_name": "passed",
+    "astropy/io/ascii/tests/test_qdp.py::test_get_lines_from_qdp": "passed"
+  },
+  "resolved": false,
+  "instance_id": "astropy__astropy-14365",
+  "control": "astropy__astropy-14365__s4_oracle",
+  "base_commit": "7269fa3e33e8d02485a647da91a5a2a60a06af61",
+  "image": "swebench/sweb.eval.x86_64.astropy_1776_astropy-14365:latest",
+  "container_exit": 0,
+  "image_id": "sha256:70da5c0d4fcbbc2cbc46bbccf8d9ac2dfd4453cf7a19f9fa150b30bb7346f2f4"
+}

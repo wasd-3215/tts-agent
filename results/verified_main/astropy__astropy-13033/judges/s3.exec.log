@@ -1,0 +1,23 @@
+FFF..                                                                    [100%]
+=================================== FAILURES ===================================
+_____________ test_removing_required_column_reports_missing_column _____________
+/tmp/tmpbflyxi0j/test_generated.py:31: in test_removing_required_column_reports_missing_column
+    assert "flux" in message
+E   assert 'flux' in "FluxTimeSeries object is invalid - expected 'time' as the first columns but found 'time'"
+___________ test_removing_time_reports_it_as_missing_required_column ___________
+/tmp/tmpbflyxi0j/test_generated.py:45: in test_removing_time_reports_it_as_missing_required_column
+    assert "missing" in message
+E   assert 'missing' in "fluxtimeseries object is invalid - expected 'time' as the first columns but found 'flux'"
+_______________ test_all_missing_required_columns_are_identified _______________
+/tmp/tmpbflyxi0j/test_generated.py:56: in test_all_missing_required_columns_are_identified
+    assert "missing" in message.lower()
+E   assert 'missing' in "multicolumntimeseries object is invalid - expected 'time' as the first columns but found 'time'"
+E    +  where "multicolumntimeseries object is invalid - expected 'time' as the first columns but found 'time'" = <built-in method lower of str object at 0x7ae5dfe52030>()
+E    +    where <built-in method lower of str object at 0x7ae5dfe52030> = "MultiColumnTimeSeries object is invalid - expected 'time' as the first columns but found 'time'".lower
+--------------- generated xml file: /tmp/tmpbflyxi0j/report.xml ----------------
+=========================== short test summary info ============================
+FAILED ../tmp/tmpbflyxi0j/test_generated.py::test_removing_required_column_reports_missing_column
+FAILED ../tmp/tmpbflyxi0j/test_generated.py::test_removing_time_reports_it_as_missing_required_column
+FAILED ../tmp/tmpbflyxi0j/test_generated.py::test_all_missing_required_columns_are_identified
+3 failed, 2 passed in 0.65s
+VERDICT {"score": 0.4, "passed": 2, "cases": 5, "exit": 1}

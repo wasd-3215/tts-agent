@@ -1,0 +1,24 @@
+FFF.                                                                     [100%]
+=================================== FAILURES ===================================
+______________ test_structured_ndarray_becomes_structured_column _______________
+/tmp/tmpz4yjs3yf/test_generated.py:15: in test_structured_ndarray_becomes_structured_column
+    assert isinstance(table["data"], Column)
+E   AssertionError: assert False
+E    +  where False = isinstance(NdarrayMixin([(1, 2.5), (3, 4.5)], dtype=[('x', '<i4'), ('y', '<f8')]), Column)
+___________ test_single_field_and_multidimensional_structured_arrays ___________
+/tmp/tmpz4yjs3yf/test_generated.py:38: in test_single_field_and_multidimensional_structured_arrays
+    assert isinstance(table["multi"], Column)
+E   AssertionError: assert False
+E    +  where False = isinstance(NdarrayMixin([[(1, 'a'), (2, 'b')],\n              [(3, 'c'), (4, 'd')]],\n             dtype=[('number', '<i4'), ('label', '<U1')]), Column)
+__________ test_structured_column_behavior_survives_table_operations ___________
+/tmp/tmpz4yjs3yf/test_generated.py:57: in test_structured_column_behavior_survives_table_operations
+    assert isinstance(selected["data"], Column)
+E   AssertionError: assert False
+E    +  where False = isinstance(NdarrayMixin([(2, 20.), (3, 30.)],\n             dtype=[('index', '<i4'), ('value', '<f8')]), Column)
+--------------- generated xml file: /tmp/tmpz4yjs3yf/report.xml ----------------
+=========================== short test summary info ============================
+FAILED ../tmp/tmpz4yjs3yf/test_generated.py::test_structured_ndarray_becomes_structured_column
+FAILED ../tmp/tmpz4yjs3yf/test_generated.py::test_single_field_and_multidimensional_structured_arrays
+FAILED ../tmp/tmpz4yjs3yf/test_generated.py::test_structured_column_behavior_survives_table_operations
+3 failed, 1 passed in 0.60s
+VERDICT {"score": 0.25, "passed": 1, "cases": 4, "exit": 1}

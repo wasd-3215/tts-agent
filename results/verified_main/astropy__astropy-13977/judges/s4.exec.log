@@ -1,0 +1,28 @@
+F.F..                                                                    [100%]
+=================================== FAILURES ===================================
+_ test_quantity_add_duck_array_with_convertible_units_uses_reflected_operator __
+/tmp/tmpujo_8smt/test_generated.py:31: in test_quantity_add_duck_array_with_convertible_units_uses_reflected_operator
+    result = (1 * u.m) + DuckArray(1 * u.mm)
+astropy/units/quantity.py:670: in __array_ufunc__
+    arrays.append(converter(input_) if converter else input_)
+astropy/units/core.py:1073: in <lambda>
+    return lambda val: scale * _condition_arg(val)
+astropy/units/core.py:2629: in _condition_arg
+    raise ValueError(
+E   ValueError: Value not scalar compatible or convertible to an int, float, or complex array
+_ test_quantity_subtract_duck_array_uses_reflected_operator_and_preserves_order _
+/tmp/tmpujo_8smt/test_generated.py:45: in test_quantity_subtract_duck_array_uses_reflected_operator_and_preserves_order
+    result = (1 * u.m) - DuckArray(1 * u.mm)
+astropy/units/quantity.py:670: in __array_ufunc__
+    arrays.append(converter(input_) if converter else input_)
+astropy/units/core.py:1073: in <lambda>
+    return lambda val: scale * _condition_arg(val)
+astropy/units/core.py:2629: in _condition_arg
+    raise ValueError(
+E   ValueError: Value not scalar compatible or convertible to an int, float, or complex array
+--------------- generated xml file: /tmp/tmpujo_8smt/report.xml ----------------
+=========================== short test summary info ============================
+FAILED ../tmp/tmpujo_8smt/test_generated.py::test_quantity_add_duck_array_with_convertible_units_uses_reflected_operator
+FAILED ../tmp/tmpujo_8smt/test_generated.py::test_quantity_subtract_duck_array_uses_reflected_operator_and_preserves_order
+2 failed, 3 passed in 0.43s
+VERDICT {"score": 0.6, "passed": 3, "cases": 5, "exit": 1}

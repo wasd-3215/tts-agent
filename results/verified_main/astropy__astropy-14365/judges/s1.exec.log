@@ -1,0 +1,38 @@
+...FF.                                                                   [100%]
+=================================== FAILURES ===================================
+______________________ test_read_mixed_case_terr_command _______________________
+/tmp/tmpi9v2_yaa/test_generated.py:34: in test_read_mixed_case_terr_command
+    assert table.colnames == ["col1", "col1_terr", "col2", "col2_terr"]
+E   AssertionError: assert ['col1', 'col..., 'col2_nerr'] == ['col1', 'col..., 'col2_terr']
+E     At index 1 diff: 'col1_perr' != 'col1_terr'
+E     Left contains 2 more items, first extra item: 'col2_perr'
+E     Use -v to get more diff
+____________ test_read_multiple_tables_with_different_command_case _____________
+/tmp/tmpi9v2_yaa/test_generated.py:51: in test_read_multiple_tables_with_different_command_case
+    second = Table.read(path, format="ascii.qdp", table_id=1)
+astropy/table/connect.py:62: in __call__
+    out = self.registry.read(cls, *args, **kwargs)
+astropy/io/registry/core.py:218: in read
+    data = reader(*args, **kwargs)
+astropy/io/ascii/connect.py:19: in io_read
+    return read(filename, **kwargs)
+astropy/io/ascii/ui.py:426: in read
+    dat = reader.read(table)
+astropy/io/ascii/qdp.py:636: in read
+    return _read_table_qdp(
+astropy/io/ascii/qdp.py:426: in _read_table_qdp
+    return tables[table_id]
+E   IndexError: list index out of range
+=============================== warnings summary ===============================
+test_generated.py::test_read_multiple_tables_with_different_command_case
+test_generated.py::test_read_multiple_tables_with_different_command_case
+  /testbed/astropy/io/ascii/qdp.py:289: AstropyUserWarning: This file contains multiple command blocks. Please verify
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+--------------- generated xml file: /tmp/tmpi9v2_yaa/report.xml ----------------
+=========================== short test summary info ============================
+FAILED ../tmp/tmpi9v2_yaa/test_generated.py::test_read_mixed_case_terr_command
+FAILED ../tmp/tmpi9v2_yaa/test_generated.py::test_read_multiple_tables_with_different_command_case
+2 failed, 4 passed, 2 warnings in 0.66s
+VERDICT {"score": 0.6666666666666666, "passed": 4, "cases": 6, "exit": 1}

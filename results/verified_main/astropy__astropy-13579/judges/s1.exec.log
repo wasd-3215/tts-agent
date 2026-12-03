@@ -1,0 +1,69 @@
+FFFFF.                                                                   [100%]
+=================================== FAILURES ===================================
+__________ test_sliced_world_to_pixel_values_matches_full_wcs[0-1.05] __________
+/tmp/tmpmr3prc8n/test_generated.py:46: in test_sliced_world_to_pixel_values_matches_full_wcs
+    np.testing.assert_allclose(full_pixels[:2], [49.5, 12.0], atol=1e-10)
+/opt/miniconda3/envs/testbed/lib/python3.9/contextlib.py:79: in inner
+    return func(*args, **kwds)
+E   AssertionError: 
+E   Not equal to tolerance rtol=1e-07, atol=1e-10
+E   
+E   Mismatched elements: 1 / 2 (50%)
+E   Max absolute difference: 1.90909091e+11
+E   Max relative difference: 3.85674931e+09
+E    x: array([1.909091e+11, 1.200000e+01])
+E    y: array([49.5, 12. ])
+_________ test_sliced_world_to_pixel_values_matches_full_wcs[1-1.105] __________
+/tmp/tmpmr3prc8n/test_generated.py:46: in test_sliced_world_to_pixel_values_matches_full_wcs
+    np.testing.assert_allclose(full_pixels[:2], [49.5, 12.0], atol=1e-10)
+/opt/miniconda3/envs/testbed/lib/python3.9/contextlib.py:79: in inner
+    return func(*args, **kwds)
+E   AssertionError: 
+E   Not equal to tolerance rtol=1e-07, atol=1e-10
+E   
+E   Mismatched elements: 1 / 2 (50%)
+E   Max absolute difference: 2.00909091e+11
+E   Max relative difference: 4.05876951e+09
+E    x: array([2.009091e+11, 1.200000e+01])
+E    y: array([49.5, 12. ])
+_____________ test_sliced_world_to_pixel_values_with_array_inputs ______________
+/tmp/tmpmr3prc8n/test_generated.py:63: in test_sliced_world_to_pixel_values_with_array_inputs
+    np.testing.assert_allclose(sliced_pixels[0], full_pixels[0], rtol=1e-12, atol=1e-10)
+/opt/miniconda3/envs/testbed/lib/python3.9/contextlib.py:79: in inner
+    return func(*args, **kwds)
+E   AssertionError: 
+E   Not equal to tolerance rtol=1e-12, atol=1e-10
+E   
+E   Mismatched elements: 3 / 3 (100%)
+E   Max absolute difference: 9.09090909e+09
+E   Max relative difference: 0.04761905
+E    x: array([1.818182e+11, 1.818182e+11, 1.818182e+11])
+E    y: array([1.909091e+11, 1.909091e+11, 1.909091e+11])
+____________ test_high_level_sliced_world_to_pixel_matches_full_wcs ____________
+/tmp/tmpmr3prc8n/test_generated.py:74: in test_high_level_sliced_world_to_pixel_matches_full_wcs
+    frame=wcs_to_celestial_frame(full_wcs),
+astropy/wcs/utils.py:219: in wcs_to_celestial_frame
+    raise ValueError("Could not determine celestial frame corresponding to "
+E   ValueError: Could not determine celestial frame corresponding to the specified WCS object
+___________________ test_sliced_pixel_world_pixel_roundtrip ____________________
+/tmp/tmpmr3prc8n/test_generated.py:93: in test_sliced_pixel_world_pixel_roundtrip
+    np.testing.assert_allclose(roundtrip_pixels[0], pixel_x, rtol=1e-12, atol=1e-10)
+/opt/miniconda3/envs/testbed/lib/python3.9/contextlib.py:79: in inner
+    return func(*args, **kwds)
+E   AssertionError: 
+E   Not equal to tolerance rtol=1e-12, atol=1e-10
+E   
+E   Mismatched elements: 3 / 3 (100%)
+E   Max absolute difference: 1.81818182e+11
+E   Max relative difference: 1.81818182e+10
+E    x: array([1.818182e+11, 1.818182e+11, 1.818182e+11])
+E    y: array([10. , 49.5, 80. ])
+--------------- generated xml file: /tmp/tmpmr3prc8n/report.xml ----------------
+=========================== short test summary info ============================
+FAILED ../tmp/tmpmr3prc8n/test_generated.py::test_sliced_world_to_pixel_values_matches_full_wcs[0-1.05]
+FAILED ../tmp/tmpmr3prc8n/test_generated.py::test_sliced_world_to_pixel_values_matches_full_wcs[1-1.105]
+FAILED ../tmp/tmpmr3prc8n/test_generated.py::test_sliced_world_to_pixel_values_with_array_inputs
+FAILED ../tmp/tmpmr3prc8n/test_generated.py::test_high_level_sliced_world_to_pixel_matches_full_wcs
+FAILED ../tmp/tmpmr3prc8n/test_generated.py::test_sliced_pixel_world_pixel_roundtrip
+5 failed, 1 passed in 0.91s
+VERDICT {"score": 0.16666666666666666, "passed": 1, "cases": 6, "exit": 1}

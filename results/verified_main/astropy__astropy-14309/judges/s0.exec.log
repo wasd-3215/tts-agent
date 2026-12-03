@@ -1,0 +1,13 @@
+....F                                                                    [100%]
+=================================== FAILURES ===================================
+_________ test_identify_votable_write_still_recognizes_votable_object __________
+/tmp/tmpd0k_vj8o/test_generated.py:27: in test_identify_votable_write_still_recognizes_votable_object
+    assert identify_format(
+E   AssertionError: assert [] == ['votable']
+E     Right contains one more item: 'votable'
+E     Use -v to get more diff
+--------------- generated xml file: /tmp/tmpd0k_vj8o/report.xml ----------------
+=========================== short test summary info ============================
+FAILED ../tmp/tmpd0k_vj8o/test_generated.py::test_identify_votable_write_still_recognizes_votable_object
+1 failed, 4 passed in 0.61s
+VERDICT {"score": 0.8, "passed": 4, "cases": 5, "exit": 1}

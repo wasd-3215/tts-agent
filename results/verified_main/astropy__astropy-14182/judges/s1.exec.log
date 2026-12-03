@@ -1,0 +1,74 @@
+.FFFF                                                                    [100%]
+=================================== FAILURES ===================================
+_________________ test_rst_supports_name_and_unit_header_rows __________________
+/tmp/tmp8oa0ym56/test_generated.py:29: in test_rst_supports_name_and_unit_header_rows
+    table.write(output, format="ascii.rst", header_rows=["name", "unit"])
+astropy/table/connect.py:130: in __call__
+    self.registry.write(instance, *args, **kwargs)
+astropy/io/registry/core.py:385: in write
+    return writer(data, *args, **kwargs)
+astropy/io/ascii/connect.py:28: in io_write
+    return write(table, filename, **kwargs)
+astropy/io/ascii/ui.py:975: in write
+    writer = get_writer(Writer=Writer, fast_writer=fast_writer, **kwargs)
+astropy/io/ascii/ui.py:901: in get_writer
+    writer = core._get_writer(Writer, fast_writer, **kwargs)
+astropy/io/ascii/core.py:1815: in _get_writer
+    writer = Writer(**writer_kwargs)
+E   TypeError: __init__() got an unexpected keyword argument 'header_rows'
+___________________ test_rst_supports_individual_header_rows ___________________
+/tmp/tmp8oa0ym56/test_generated.py:46: in test_rst_supports_individual_header_rows
+    table.write(names_only, format="ascii.rst", header_rows=["name"])
+astropy/table/connect.py:130: in __call__
+    self.registry.write(instance, *args, **kwargs)
+astropy/io/registry/core.py:385: in write
+    return writer(data, *args, **kwargs)
+astropy/io/ascii/connect.py:28: in io_write
+    return write(table, filename, **kwargs)
+astropy/io/ascii/ui.py:975: in write
+    writer = get_writer(Writer=Writer, fast_writer=fast_writer, **kwargs)
+astropy/io/ascii/ui.py:901: in get_writer
+    writer = core._get_writer(Writer, fast_writer, **kwargs)
+astropy/io/ascii/core.py:1815: in _get_writer
+    writer = Writer(**writer_kwargs)
+E   TypeError: __init__() got an unexpected keyword argument 'header_rows'
+__________________ test_rst_header_rows_work_for_empty_table ___________________
+/tmp/tmp8oa0ym56/test_generated.py:71: in test_rst_header_rows_work_for_empty_table
+    empty.write(output, format="ascii.rst", header_rows=["name", "unit"])
+astropy/table/connect.py:130: in __call__
+    self.registry.write(instance, *args, **kwargs)
+astropy/io/registry/core.py:385: in write
+    return writer(data, *args, **kwargs)
+astropy/io/ascii/connect.py:28: in io_write
+    return write(table, filename, **kwargs)
+astropy/io/ascii/ui.py:975: in write
+    writer = get_writer(Writer=Writer, fast_writer=fast_writer, **kwargs)
+astropy/io/ascii/ui.py:901: in get_writer
+    writer = core._get_writer(Writer, fast_writer, **kwargs)
+astropy/io/ascii/core.py:1815: in _get_writer
+    writer = Writer(**writer_kwargs)
+E   TypeError: __init__() got an unexpected keyword argument 'header_rows'
+_____________________ test_rst_rejects_unknown_header_row ______________________
+/tmp/tmp8oa0ym56/test_generated.py:84: in test_rst_rejects_unknown_header_row
+    table.write(
+astropy/table/connect.py:130: in __call__
+    self.registry.write(instance, *args, **kwargs)
+astropy/io/registry/core.py:385: in write
+    return writer(data, *args, **kwargs)
+astropy/io/ascii/connect.py:28: in io_write
+    return write(table, filename, **kwargs)
+astropy/io/ascii/ui.py:975: in write
+    writer = get_writer(Writer=Writer, fast_writer=fast_writer, **kwargs)
+astropy/io/ascii/ui.py:901: in get_writer
+    writer = core._get_writer(Writer, fast_writer, **kwargs)
+astropy/io/ascii/core.py:1815: in _get_writer
+    writer = Writer(**writer_kwargs)
+E   TypeError: __init__() got an unexpected keyword argument 'header_rows'
+--------------- generated xml file: /tmp/tmp8oa0ym56/report.xml ----------------
+=========================== short test summary info ============================
+FAILED ../tmp/tmp8oa0ym56/test_generated.py::test_rst_supports_name_and_unit_header_rows
+FAILED ../tmp/tmp8oa0ym56/test_generated.py::test_rst_supports_individual_header_rows
+FAILED ../tmp/tmp8oa0ym56/test_generated.py::test_rst_header_rows_work_for_empty_table
+FAILED ../tmp/tmp8oa0ym56/test_generated.py::test_rst_rejects_unknown_header_row
+4 failed, 1 passed in 0.75s
+VERDICT {"score": 0.2, "passed": 1, "cases": 5, "exit": 1}

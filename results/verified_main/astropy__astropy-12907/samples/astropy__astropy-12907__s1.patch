@@ -1,0 +1,51 @@
+diff --git a/astropy/modeling/separable.py b/astropy/modeling/separable.py
+index a308e2729..45bea3608 100644
+--- a/astropy/modeling/separable.py
++++ b/astropy/modeling/separable.py
+@@ -242,7 +242,7 @@ def _cstack(left, right):
+         cright = _coord_matrix(right, 'right', noutp)
+     else:
+         cright = np.zeros((noutp, right.shape[1]))
+-        cright[-right.shape[0]:, -right.shape[1]:] = 1
++        cright[-right.shape[0]:, -right.shape[1]:] = right
+ 
+     return np.hstack([cleft, cright])
+ 
+diff --git a/astropy/modeling/tests/test_separable.py b/astropy/modeling/tests/test_separable.py
+index 8dfe5c862..84ff34df3 100644
+--- a/astropy/modeling/tests/test_separable.py
++++ b/astropy/modeling/tests/test_separable.py
+@@ -113,6 +113,16 @@ def test_cstack():
+                     )
+ 
+ 
++def test_cstack_nested_compound_model():
++    nested = models.Linear1D(10) & models.Linear1D(5)
++    result = _cstack(models.Pix2Sky_TAN(), separability_matrix(nested))
++    expected = np.array([[1, 1, 0, 0],
++                         [1, 1, 0, 0],
++                         [0, 0, 1, 0],
++                         [0, 0, 0, 1]])
++    assert_allclose(result, expected)
++
++
+ def test_arith_oper():
+     # Models as inputs
+     result = _arith_oper(sh1, scl1)
+@@ -135,6 +145,16 @@ def test_separable(compound_model, result):
+     assert_allclose(separability_matrix(compound_model), result[1])
+ 
+ 
++def test_separability_matrix_nested_compound_model():
++    linear = models.Linear1D(10) & models.Linear1D(5)
++    compound_model = models.Pix2Sky_TAN() & linear
++    expected = np.array([[True, True, False, False],
++                         [True, True, False, False],
++                         [False, False, True, False],
++                         [False, False, False, True]])
++    assert_allclose(separability_matrix(compound_model), expected)
++
++
+ def test_custom_model_separable():
+     @custom_model
+     def model_a(x):

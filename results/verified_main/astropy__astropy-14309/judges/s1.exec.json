@@ -1,0 +1,7 @@
+{
+  "fingerprint": "823ccd55fce73be9c96fc333f69c658c64a71db5e1b0a607a5bce2068ea52ee7",
+  "model": "kimi-k3.1-pro",
+  "reply": "```python\nimport pytest\n\nfrom astropy.io.fits import HDUList\nfrom astropy.io.registry import identify_format\nfrom astropy.table import Table\n\n\ndef test_identify_format_write_without_positional_args():\n    \"\"\"A non-FITS suffix must not require an object in args.\"\"\"\n    assert identify_format(\"write\", Table, \"bububu.ecsv\", None, [], {}) == [\n        \"ascii.ecsv\"\n    ]\n    assert identify_format(\"write\", Table, \"bububu.unknown\", None, [], {}) == []\n\n\n@pytest.mark.parametrize(\n    \"filename\",\n    [\"table.fits\", \"table.FITS\", \"table.fits.gz\", \"table.fit\", \"table.fts\"],\n)\ndef test_identify_format_write_fits_suffix_without_positional_args(filename):\n    assert identify_format(\"write\", Table, filename, None, [], {}) == [\"fits\"]\n\n\ndef test_identify_format_write_hdu_argument_without_fits_suffix():\n    with HDUList() as hdul:\n        assert identify_format(\n            \"write\", Table, \"table.unknown\", None, [hdul], {}\n        ) == [\"fits\"]\n\n\ndef test_identify_format_write_non_hdu_argument_without_fits_suffix():\n    assert identify_format(\n        \"write\", Table, \"table.unknown\", None, [object()], {}\n    ) == []\n```",
+  "input_tokens": 1410,
+  "output_tokens": 759
+}

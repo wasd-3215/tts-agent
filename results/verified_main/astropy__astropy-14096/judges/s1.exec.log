@@ -1,0 +1,25 @@
+F..F                                                                     [100%]
+=================================== FAILURES ===================================
+______ test_missing_attribute_inside_property_reports_original_attribute _______
+/tmp/tmpp5jzms0h/test_generated.py:31: in test_missing_attribute_inside_property_reports_original_attribute
+    assert "random_attr" in message
+E   assert 'random_attr' in "'CustomCoord' object has no attribute 'prop'"
+_________ test_explicit_attribute_error_from_property_is_not_replaced __________
+/tmp/tmpp5jzms0h/test_generated.py:56: in test_explicit_attribute_error_from_property_is_not_replaced
+    coord.explicit_error_prop
+astropy/coordinates/sky_coordinate.py:898: in __getattr__
+    raise AttributeError(
+E   AttributeError: 'CustomCoord' object has no attribute 'explicit_error_prop'
+
+During handling of the above exception, another exception occurred:
+/tmp/tmpp5jzms0h/test_generated.py:56: in test_explicit_attribute_error_from_property_is_not_replaced
+    coord.explicit_error_prop
+E   AssertionError: Regex pattern did not match.
+E    Regex: 'custom property failure'
+E    Input: "'CustomCoord' object has no attribute 'explicit_error_prop'"
+--------------- generated xml file: /tmp/tmpp5jzms0h/report.xml ----------------
+=========================== short test summary info ============================
+FAILED ../tmp/tmpp5jzms0h/test_generated.py::test_missing_attribute_inside_property_reports_original_attribute
+FAILED ../tmp/tmpp5jzms0h/test_generated.py::test_explicit_attribute_error_from_property_is_not_replaced
+2 failed, 2 passed in 0.73s
+VERDICT {"score": 0.5, "passed": 2, "cases": 4, "exit": 1}

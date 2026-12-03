@@ -1,0 +1,106 @@
+<frozen importlib._bootstrap>:228: RuntimeWarning: numpy.ndarray size changed, may indicate binary incompatibility. Expected 80 from C header, got 96 from PyObject
+Internet access disabled
+============================= test session starts ==============================
+platform linux -- Python 3.9.20, pytest-7.4.0, pluggy-1.3.0 -- /opt/miniconda3/envs/testbed/bin/python
+cachedir: .pytest_cache
+
+Running tests with Astropy version 5.1.dev761+g298ccb478.d20260813.
+Running tests in astropy/timeseries/tests/test_sampled.py.
+
+Date: 2026-11-22T07:27:16
+
+Platform: Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35
+
+Executable: /opt/miniconda3/envs/testbed/bin/python
+
+Full Python Version: 
+3.9.20 (main, Oct  3 2024, 07:27:41) 
+[GCC 11.2.0]
+
+encodings: sys: utf-8, locale: UTF-8, filesystem: utf-8
+byteorder: little
+float info: dig: 15, mant_dig: 15
+
+Package versions: 
+Numpy: 1.25.2
+Scipy: not available
+Matplotlib: not available
+h5py: not available
+Pandas: not available
+PyERFA: 2.0.0.3
+Cython: not available
+Scikit-image: not available
+asdf: not available
+pyarrow: not available
+
+Using Astropy options: remote_data: none.
+
+hypothesis profile 'ci' -> database=None, deadline=None, print_blob=True, derandomize=True
+ARCH_ON_CI: undefined
+IS_CRON: undefined
+
+rootdir: /testbed
+configfile: setup.cfg
+plugins: arraydiff-0.5.0, astropy-header-0.2.2, openfiles-0.5.0, mock-3.11.1, remotedata-0.4.0, astropy-0.10.0, hypothesis-6.82.6, cov-4.1.0, xdist-3.3.1, doctestplus-1.0.0, filter-subpackage-0.1.2
+collecting ... collected 25 items
+
+astropy/timeseries/tests/test_sampled.py::test_empty_initialization PASSED [  4%]
+astropy/timeseries/tests/test_sampled.py::test_empty_initialization_invalid PASSED [  8%]
+astropy/timeseries/tests/test_sampled.py::test_initialize_only_time PASSED [ 12%]
+astropy/timeseries/tests/test_sampled.py::test_initialization_with_data PASSED [ 16%]
+astropy/timeseries/tests/test_sampled.py::test_initialize_only_data PASSED [ 20%]
+astropy/timeseries/tests/test_sampled.py::test_initialization_with_table PASSED [ 24%]
+astropy/timeseries/tests/test_sampled.py::test_initialization_with_time_delta FAILED [ 28%]
+astropy/timeseries/tests/test_sampled.py::test_initialization_missing_time_delta PASSED [ 32%]
+astropy/timeseries/tests/test_sampled.py::test_initialization_invalid_time_and_time_start PASSED [ 36%]
+astropy/timeseries/tests/test_sampled.py::test_initialization_invalid_time_delta PASSED [ 40%]
+astropy/timeseries/tests/test_sampled.py::test_initialization_with_time_in_data PASSED [ 44%]
+astropy/timeseries/tests/test_sampled.py::test_initialization_n_samples PASSED [ 48%]
+astropy/timeseries/tests/test_sampled.py::test_initialization_length_mismatch PASSED [ 52%]
+astropy/timeseries/tests/test_sampled.py::test_initialization_invalid_both_time_and_time_delta PASSED [ 56%]
+astropy/timeseries/tests/test_sampled.py::test_fold PASSED               [ 60%]
+astropy/timeseries/tests/test_sampled.py::test_fold_invalid_options PASSED [ 64%]
+astropy/timeseries/tests/test_sampled.py::test_pandas SKIPPED (could...) [ 68%]
+astropy/timeseries/tests/test_sampled.py::test_read_time_missing PASSED  [ 72%]
+astropy/timeseries/tests/test_sampled.py::test_read_time_wrong PASSED    [ 76%]
+astropy/timeseries/tests/test_sampled.py::test_read PASSED               [ 80%]
+astropy/timeseries/tests/test_sampled.py::test_kepler_astropy SKIPPED    [ 84%]
+astropy/timeseries/tests/test_sampled.py::test_tess_astropy SKIPPED      [ 88%]
+astropy/timeseries/tests/test_sampled.py::test_required_columns FAILED   [ 92%]
+astropy/timeseries/tests/test_sampled.py::test_periodogram[BoxLeastSquares] PASSED [ 96%]
+astropy/timeseries/tests/test_sampled.py::test_periodogram[LombScargle] PASSED [100%]
+
+=================================== FAILURES ===================================
+_____________________ test_initialization_with_time_delta ______________________
+astropy/time/core.py:2824: in update_leap_seconds
+    table = iers.LeapSeconds.auto_open(files)
+astropy/utils/iers/iers.py:1032: in auto_open
+    warn('leap-second file is expired.', IERSStaleWarning)
+E   astropy.utils.iers.iers.IERSStaleWarning: leap-second file is expired.
+
+During handling of the above exception, another exception occurred:
+astropy/timeseries/tests/test_sampled.py:67: in test_initialization_with_time_delta
+    ts = TimeSeries(time_start=datetime(2018, 7, 1, 10, 10, 10),
+astropy/timeseries/sampled.py:122: in __init__
+    time = time_start + time_delta
+astropy/time/core.py:2208: in __add__
+    out._set_scale('tai')
+astropy/time/core.py:554: in _set_scale
+    _check_leapsec()
+astropy/time/core.py:2795: in _check_leapsec
+    update_leap_seconds()
+astropy/time/core.py:2828: in update_leap_seconds
+    warn("leap-second auto-update failed due to the following "
+E   astropy.utils.exceptions.AstropyWarning: leap-second auto-update failed due to the following exception: IERSStaleWarning('leap-second file is expired.')
+____________________________ test_required_columns _____________________________
+astropy/timeseries/tests/test_sampled.py:403: in test_required_columns
+    assert exc.value.args[0] == ("TimeSeries object is invalid - expected "
+E   assert "TimeSeries o... found 'time'" == "TimeSeries o...['time', 'b']"
+E     - TimeSeries object is invalid - expected ['time', 'a'] as the first columns but found ['time', 'b']
+E     ?                                         -      ------                                -      ------
+E     + TimeSeries object is invalid - expected 'time' as the first columns but found 'time'
+=========================== short test summary info ============================
+FAILED astropy/timeseries/tests/test_sampled.py::test_initialization_with_time_delta
+FAILED astropy/timeseries/tests/test_sampled.py::test_required_columns - asse...
+=================== 2 failed, 20 passed, 3 skipped in 0.36s ====================
+RESULT {"status": "evaluated", "pytest_exit": 1, "node_aliases": {}, "ftp": {"astropy/timeseries/tests/test_sampled.py::test_required_columns": "failed"}, "ptp": {"astropy/timeseries/tests/test_sampled.py::test_empty_initialization": "passed", "astropy/timeseries/tests/test_sampled.py::test_empty_initialization_invalid": "passed", "astropy/timeseries/tests/test_sampled.py::test_initialize_only_time": "passed", "astropy/timeseries/tests/test_sampled.py::test_initialization_with_data": "passed", "astropy/timeseries/tests/test_sampled.py::test_initialize_only_data": "passed", "astropy/timeseries/tests/test_sampled.py::test_initialization_with_table": "passed", "astropy/timeseries/tests/test_sampled.py::test_initialization_missing_time_delta": "passed", "astropy/timeseries/tests/test_sampled.py::test_initialization_invalid_time_and_time_start": "passed", "astropy/timeseries/tests/test_sampled.py::test_initialization_invalid_time_delta": "passed", "astropy/timeseries/tests/test_sampled.py::test_initialization_with_time_in_data": "passed", "astropy/timeseries/tests/test_sampled.py::test_initialization_n_samples": "passed", "astropy/timeseries/tests/test_sampled.py::test_initialization_length_mismatch": "passed", "astropy/timeseries/tests/test_sampled.py::test_initialization_invalid_both_time_and_time_delta": "passed", "astropy/timeseries/tests/test_sampled.py::test_fold": "passed", "astropy/timeseries/tests/test_sampled.py::test_fold_invalid_options": "passed", "astropy/timeseries/tests/test_sampled.py::test_read_time_missing": "passed", "astropy/timeseries/tests/test_sampled.py::test_read_time_wrong": "passed", "astropy/timeseries/tests/test_sampled.py::test_read": "passed", "astropy/timeseries/tests/test_sampled.py::test_periodogram[BoxLeastSquares]": "passed", "astropy/timeseries/tests/test_sampled.py::test_periodogram[LombScargle]": "passed"}, "resolved": false}

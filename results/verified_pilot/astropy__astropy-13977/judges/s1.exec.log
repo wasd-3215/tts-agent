@@ -1,0 +1,32 @@
+
+==================================== ERRORS ====================================
+______________________ ERROR collecting test_generated.py ______________________
+/opt/miniconda3/envs/testbed/lib/python3.9/site-packages/_pytest/python.py:617: in _importtestmodule
+    mod = import_path(self.path, mode=importmode, root=self.config.rootpath)
+/opt/miniconda3/envs/testbed/lib/python3.9/site-packages/_pytest/pathlib.py:565: in import_path
+    importlib.import_module(module_name)
+/opt/miniconda3/envs/testbed/lib/python3.9/importlib/__init__.py:127: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+<frozen importlib._bootstrap>:1030: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1007: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:986: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:680: in _load_unlocked
+    ???
+/opt/miniconda3/envs/testbed/lib/python3.9/site-packages/_pytest/assertion/rewrite.py:178: in exec_module
+    exec(co, module.__dict__)
+/tmp/tmp2nb8ub7n/test_generated.py:2: in <module>
+    import astropy.units as u
+astropy/units/__init__.py:23: in <module>
+    from .quantity import *
+E     File "/testbed/astropy/units/quantity.py", line 672
+E       try:
+E   IndentationError: unexpected indent
+--------------- generated xml file: /tmp/tmp2nb8ub7n/report.xml ----------------
+=========================== short test summary info ============================
+ERROR ../tmp/tmp2nb8ub7n/test_generated.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.17s
+VERDICT {"score": 0.0, "passed": 0, "cases": 1, "exit": 2}

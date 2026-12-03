@@ -1,0 +1,279 @@
+# astropy/io/ascii/connect.py
+# Licensed under a 3-clause BSD style license - see LICENSE.rst
+# This file connects the readers/writers to the astropy.table.Table class
+
+
+import re
+
+from astropy.io import registry as io_registry  # noqa: F401
+from astropy.table import Table
+
+__all__ = []
+
+
+def io_read(format, filename, **kwargs):
+    from .ui import read
+
+    if format != "ascii":
+        format = re.sub(r"^ascii\.", "", format)
+        kwargs["format"] = format
+    return read(filename, **kwargs)
+
+
+def io_write(format, table, filename, **kwargs):
+    from .ui import write
+
+    if format != "ascii":
+        format = re.sub(r"^ascii\.", "", format)
+        kwargs["format"] = format
+    return write(table, filename, **kwargs)
+
+
+def io_identify(suffix, origin, filepath, fileobj, *args, **kwargs):
+    return filepath is not None and filepath.endswith(suffix)
+
+
+def _get_connectors_table():
+    from .core import FORMAT_CLASSES
+
+    rows = []
+    rows.append(
+        ("ascii", "", "Yes", "ASCII table in any supported format (uses guessing)")
+    )
+    for format in sorted(FORMAT_CLASSES):
+        cls = FORMAT_CLASSES[format]
+
+        io_format = "ascii." + cls._format_name
+        description = getattr(cls, "_description", "")
+        class_link = f":class:`~{cls.__module__}.{cls.__name__}`"
+        suffix = getattr(cls, "_io_registry_suffix", "")
+        can_write = "Yes" if getattr(cls, "_io_registry_can_write", True) else ""
+
+        rows.append((io_format, suffix, can_write, f"{class_link}: {description}"))
+    out = Table(list(zip(*rows)), names=("Format", "Suffix", "Write", "Description"))
+    for colname in ("Format", "Description"):
+        width = max(len(x) for x in out[colname])
+        out[colname].format = f"%-{width}s"
+
+    return out
+
+# astropy/io/ascii/core.py
+# Licensed under a 3-clause BSD style license - see LICENSE.rst
+""" An extensible ASCII table reader and writer.
+
+core.py:
+  Core base classes and functions for reading and writing tables.
+
+:Copyright: Smithsonian Astrophysical Observatory (2010)
+:Author: Tom Aldcroft (aldcroft@head.cfa.harvard.edu)
+"""
+
+
+import copy
+import csv
+import fnmatch
+import functools
+import inspect
+import itertools
+import operator
+import os
+import re
+import warnings
+from collections import OrderedDict
+from contextlib import suppress
+from io import StringIO
+
+import numpy
+
+from astropy.table import Table
+from astropy.utils.data import get_readable_fileobj
+from astropy.utils.exceptions import AstropyWarning
+
+from . import connect
+from .docs import READ_DOCSTRING, WRITE_DOCSTRING
+
+# Global dictionary mapping format arg to the corresponding Reader class
+FORMAT_CLASSES = {}
+
+# Similar dictionary for fast readers
+FAST_CLASSES = {}
+
+
+def _check_multidim_table(table, max_ndim):
+    """Check that ``table`` has only columns with ndim <= ``max_ndim``
+
+    Currently ECSV is the only built-in format that supports output of arbitrary
+    N-d columns, but HTML supports 2-d.
+    """
+    # No limit?
+    if max_ndim is None:
+        return
+
+    # Check for N-d columns
+    nd_names = [col.info.name for col in table.itercols() if len(col.shape) > max_ndim]
+    if nd_names:
+        raise ValueError(
+            f"column(s) with dimension > {max_ndim} "
+            "cannot be be written with this format, try using 'ecsv' "
+            "(Enhanced CSV) format"
+        )
+
+
+class CsvWriter:
+    """
+    Internal class to replace the csv writer ``writerow`` and ``writerows``
+    functions so that in the case of ``delimiter=' '`` and
+    ``quoting=csv.QUOTE_MINIMAL``, the output field value is quoted for empty
+    fields (when value == '').
+
+    This changes the API slightly in that the writerow() and writerows()
+    meth
+# astropy/io/ascii/rst.py
+# Licensed under a 3-clause BSD style license
+"""
+:Author: Simon Gibbons (simongibbons@gmail.com)
+"""
+
+
+from .core import DefaultSplitter
+from .fixedwidth import (
+    FixedWidth,
+    FixedWidthData,
+    FixedWidthHeader,
+    FixedWidthTwoLineDataSplitter,
+)
+
+
+class SimpleRSTHeader(FixedWidthHeader):
+    position_line = 0
+    start_line = 1
+    splitter_class = DefaultSplitter
+    position_char = "="
+
+    def get_fixedwidth_params(self, line):
+        vals, starts, ends = super().get_fixedwidth_params(line)
+        # The right hand column can be unbounded
+        ends[-1] = None
+        return vals, starts, ends
+
+
+class SimpleRSTData(FixedWidthData):
+    start_line = 3
+    end_line = -1
+    splitter_class = FixedWidthTwoLineDataSplitter
+
+
+class RST(FixedWidth):
+    """reStructuredText simple format table.
+
+    See: https://docutils.sourceforge.io/docs/ref/rst/restructuredtext.html#simple-tables
+
+    Example::
+
+        ==== ===== ======
+        Col1  Col2  Col3
+        ==== ===== ======
+          1    2.3  Hello
+          2    4.5  Worlds
+        ==== ===== ======
+
+    Currently there is no support for reading tables which utilize continuation lines,
+    or for ones which define column spans through the use of an additional
+    line of dashes in the header.
+
+    """
+
+    _format_name = "rst"
+    _description = "reStructuredText simple table"
+    data_class = SimpleRSTData
+    header_class = SimpleRSTHeader
+
+    def __init__(self):
+        super().__init__(delimiter_pad=None, bookend=False)
+
+    def write(self, lines):
+        lines = super().write(lines)
+        lines = [lines[1]] + lines + [lines[1]]
+        return lines
+
+# astropy/io/ascii/ui.py
+# Licensed under a 3-clause BSD style license - see LICENSE.rst
+"""An extensible ASCII table reader and writer.
+
+ui.py:
+  Provides the main user functions for reading and writing tables.
+
+:Copyright: Smithsonian Astrophysical Observatory (2010)
+:Author: Tom Aldcroft (aldcroft@head.cfa.harvard.edu)
+"""
+
+
+import collections
+import contextlib
+import copy
+import os
+import re
+import sys
+import time
+import warnings
+from io import StringIO
+
+import numpy as np
+
+from astropy.table import Table
+from astropy.utils.data import get_readable_fileobj
+from astropy.utils.exceptions import AstropyWarning
+from astropy.utils.misc import NOT_OVERWRITING_MSG
+
+from . import (
+    basic,
+    cds,
+    core,
+    cparser,
+    daophot,
+    ecsv,
+    fastbasic,
+    fixedwidth,
+    html,
+    ipac,
+    latex,
+    mrt,
+    rst,
+    sextractor,
+)
+from .docs import READ_KWARG_TYPES, WRITE_KWARG_TYPES
+
+_read_trace = []
+
+# Default setting for guess parameter in read()
+_GUESS = True
+
+
+def _probably_html(table, maxchars=100000):
+    """
+    Determine if ``table`` probably contains HTML content.  See PR #3693 and issue
+    #3691 for context.
+    """
+    if not isinstance(table, str):
+        try:
+            # If table is an iterable (list of strings) then take the first
+            # maxchars of these.  Make sure this is something with random
+            # access to exclude a file-like object
+            table[0]
+            table[:1]
+            size = 0
+            for i, line in enumerate(table):
+                size += len(line)
+                if size > maxchars:
+                    table = table[: i + 1]
+                    break
+            table = os.linesep.join(table)
+        except Exception:
+            pass
+
+    if isinstance(table, str):
+        # Look for signs of an HTML table in the first maxchars characters
+        table = table[:maxchars]
+
+        # URL ending in .htm or .html
+        i

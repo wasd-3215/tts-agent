@@ -1,0 +1,38 @@
+FFFF.                                                                    [100%]
+=================================== FAILURES ===================================
+_______ test_missing_attribute_inside_property_reports_actual_attribute ________
+/tmp/tmpky2mq_3n/test_generated.py:34: in test_missing_attribute_inside_property_reports_actual_attribute
+    assert "random_attr" in message
+E   assert 'random_attr' in "'CustomCoord' object has no attribute 'prop'"
+___________ test_nested_property_reports_original_missing_attribute ____________
+/tmp/tmpky2mq_3n/test_generated.py:45: in test_nested_property_reports_original_missing_attribute
+    assert "random_attr" in message
+E   assert 'random_attr' in "'CustomCoord' object has no attribute 'outer_prop'"
+_______ test_attribute_error_raised_explicitly_by_property_is_preserved ________
+/tmp/tmpky2mq_3n/test_generated.py:54: in test_attribute_error_raised_explicitly_by_property_is_preserved
+    coord.explicit_error_prop
+astropy/coordinates/sky_coordinate.py:898: in __getattr__
+    raise AttributeError(
+E   AttributeError: 'CustomCoord' object has no attribute 'explicit_error_prop'
+
+During handling of the above exception, another exception occurred:
+/tmp/tmpky2mq_3n/test_generated.py:54: in test_attribute_error_raised_explicitly_by_property_is_preserved
+    coord.explicit_error_prop
+E   AssertionError: Regex pattern did not match.
+E    Regex: 'custom property failure'
+E    Input: "'CustomCoord' object has no attribute 'explicit_error_prop'"
+____________________ test_valid_custom_property_still_works ____________________
+/tmp/tmpky2mq_3n/test_generated.py:60: in test_valid_custom_property_still_works
+    assert coord.working_prop == pytest.approx(42.5)
+E   assert 10.624999999999998 == 42.5 ± 4.2e-05
+E     comparison failed
+E     Obtained: 10.624999999999998
+E     Expected: 42.5 ± 4.2e-05
+--------------- generated xml file: /tmp/tmpky2mq_3n/report.xml ----------------
+=========================== short test summary info ============================
+FAILED ../tmp/tmpky2mq_3n/test_generated.py::test_missing_attribute_inside_property_reports_actual_attribute
+FAILED ../tmp/tmpky2mq_3n/test_generated.py::test_nested_property_reports_original_missing_attribute
+FAILED ../tmp/tmpky2mq_3n/test_generated.py::test_attribute_error_raised_explicitly_by_property_is_preserved
+FAILED ../tmp/tmpky2mq_3n/test_generated.py::test_valid_custom_property_still_works
+4 failed, 1 passed in 0.86s
+VERDICT {"score": 0.2, "passed": 1, "cases": 5, "exit": 1}

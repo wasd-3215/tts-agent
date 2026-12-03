@@ -1,0 +1,173 @@
+FFFFFFFF                                                                 [100%]
+=================================== FAILURES ===================================
+________________ test_itrs_to_observed_straight_overhead[AltAz] ________________
+/tmp/tmp_3s5r5wq/test_generated.py:24: in test_itrs_to_observed_straight_overhead
+    assert observed.distance.to_value(u.m) == pytest.approx(2000, abs=1e-6)
+E   assert 2029.8418603046036 == 2000 ± 1.0e-06
+E     comparison failed
+E     Obtained: 2029.8418603046036
+E     Expected: 2000 ± 1.0e-06
+________________ test_itrs_to_observed_straight_overhead[HADec] ________________
+/tmp/tmp_3s5r5wq/test_generated.py:24: in test_itrs_to_observed_straight_overhead
+    assert observed.distance.to_value(u.m) == pytest.approx(2000, abs=1e-6)
+E   assert 2029.8418603046036 == 2000 ± 1.0e-06
+E     comparison failed
+E     Obtained: 2029.8418603046036
+E     Expected: 2000 ± 1.0e-06
+_________ test_itrs_obstime_does_not_move_earth_fixed_position[AltAz] __________
+/tmp/tmp_3s5r5wq/test_generated.py:51: in test_itrs_obstime_does_not_move_earth_fixed_position
+    np.testing.assert_allclose(
+/opt/miniconda3/envs/testbed/lib/python3.9/contextlib.py:79: in inner
+    return func(*args, **kwds)
+E   AssertionError: 
+E   Not equal to tolerance rtol=0, atol=1e-08
+E   
+E   Mismatched elements: 3 / 3 (100%)
+E   Max absolute difference: 2.27274954e+11
+E   Max relative difference: 2.27393886e+08
+E    x: array([ 1.804518e+11, -2.509074e+10,  2.272750e+11])
+E    y: array([1234.562972, 1664.980792,  999.476976])
+_________ test_itrs_obstime_does_not_move_earth_fixed_position[HADec] __________
+/tmp/tmp_3s5r5wq/test_generated.py:51: in test_itrs_obstime_does_not_move_earth_fixed_position
+    np.testing.assert_allclose(
+/opt/miniconda3/envs/testbed/lib/python3.9/contextlib.py:79: in inner
+    return func(*args, **kwds)
+E   AssertionError: 
+E   Not equal to tolerance rtol=0, atol=1e-08
+E   
+E   Mismatched elements: 3 / 3 (100%)
+E   Max absolute difference: 2.66235111e+11
+E   Max relative difference: 2.07195075e+08
+E    x: array([2.662351e+11, 2.509074e+10, 1.154800e+11])
+E    y: array([ 1284.949033, -1664.980792,   933.812582])
+_____________ test_itrs_to_observed_without_output_obstime[AltAz] ______________
+/tmp/tmp_3s5r5wq/test_generated.py:69: in test_itrs_to_observed_without_output_obstime
+    result = target.transform_to(observed_cls(location=observer))
+astropy/coordinates/baseframe.py:1202: in transform_to
+    return trans(self, new_frame)
+astropy/coordinates/transformations.py:1478: in __call__
+    curr_coord = t(curr_coord, curr_toframe)
+astropy/coordinates/transformations.py:1079: in __call__
+    return supcall(fromcoord, toframe)
+astropy/coordinates/builtin_frames/cirs_observed_transforms.py:40: in cirs_to_observed
+    astrom = erfa_astrom.get().apio(observed_frame)
+astropy/coordinates/erfa_astrom.py:114: in apio
+    sp = erfa.sp00(*get_jd12(frame_or_coord.obstime, 'tt'))
+astropy/coordinates/builtin_frames/utils.py:113: in get_jd12
+    if time.scale == scale:
+E   AttributeError: 'NoneType' object has no attribute 'scale'
+_____________ test_itrs_to_observed_without_output_obstime[HADec] ______________
+/tmp/tmp_3s5r5wq/test_generated.py:69: in test_itrs_to_observed_without_output_obstime
+    result = target.transform_to(observed_cls(location=observer))
+astropy/coordinates/baseframe.py:1202: in transform_to
+    return trans(self, new_frame)
+astropy/coordinates/transformations.py:1478: in __call__
+    curr_coord = t(curr_coord, curr_toframe)
+astropy/coordinates/transformations.py:1079: in __call__
+    return supcall(fromcoord, toframe)
+astropy/coordinates/builtin_frames/cirs_observed_transforms.py:40: in cirs_to_observed
+    astrom = erfa_astrom.get().apio(observed_frame)
+astropy/coordinates/erfa_astrom.py:114: in apio
+    sp = erfa.sp00(*get_jd12(frame_or_coord.obstime, 'tt'))
+astropy/coordinates/builtin_frames/utils.py:113: in get_jd12
+    if time.scale == scale:
+E   AttributeError: 'NoneType' object has no attribute 'scale'
+_____________________ test_observed_itrs_round_trip[AltAz] _____________________
+/tmp/tmp_3s5r5wq/test_generated.py:92: in test_observed_itrs_round_trip
+    np.testing.assert_allclose(
+/opt/miniconda3/envs/testbed/lib/python3.9/contextlib.py:79: in inner
+    return func(*args, **kwds)
+E   AssertionError: 
+E   Not equal to tolerance rtol=0, atol=1e-06
+E   
+E   Mismatched elements: 3 / 3 (100%)
+E   Max absolute difference: 4.94401902e-05
+E   Max relative difference: 1.15264285e-11
+E    x: array([-4289289.638171,  3001162.153888, -3638342.308189])
+E    y: array([-4289289.638122,  3001162.15388 , -3638342.30818 ])
+_____________________ test_observed_itrs_round_trip[HADec] _____________________
+/tmp/tmp_3s5r5wq/test_generated.py:92: in test_observed_itrs_round_trip
+    np.testing.assert_allclose(
+/opt/miniconda3/envs/testbed/lib/python3.9/contextlib.py:79: in inner
+    return func(*args, **kwds)
+E   AssertionError: 
+E   Not equal to tolerance rtol=0, atol=1e-06
+E   
+E   Mismatched elements: 3 / 3 (100%)
+E   Max absolute difference: 4.94401902e-05
+E   Max relative difference: 1.15264285e-11
+E    x: array([-4289289.638171,  3001162.153888, -3638342.308189])
+E    y: array([-4289289.638122,  3001162.15388 , -3638342.30818 ])
+=============================== warnings summary ===============================
+test_generated.py::test_itrs_to_observed_straight_overhead[AltAz]
+test_generated.py::test_itrs_to_observed_straight_overhead[HADec]
+test_generated.py::test_itrs_obstime_does_not_move_earth_fixed_position[AltAz]
+test_generated.py::test_itrs_obstime_does_not_move_earth_fixed_position[HADec]
+test_generated.py::test_itrs_to_observed_without_output_obstime[AltAz]
+test_generated.py::test_itrs_to_observed_without_output_obstime[HADec]
+test_generated.py::test_observed_itrs_round_trip[AltAz]
+test_generated.py::test_observed_itrs_round_trip[HADec]
+  /testbed/astropy/utils/iers/iers.py:720: IERSWarning: failed to download https://datacenter.iers.org/data/9/finals2000A.all: <urlopen error [Errno -3] Temporary failure in name resolution>
+    warn(f'failed to download {url}: {err}', IERSWarning)
+
+test_generated.py::test_itrs_to_observed_straight_overhead[AltAz]
+test_generated.py::test_itrs_to_observed_straight_overhead[HADec]
+test_generated.py::test_itrs_obstime_does_not_move_earth_fixed_position[AltAz]
+test_generated.py::test_itrs_obstime_does_not_move_earth_fixed_position[HADec]
+test_generated.py::test_itrs_to_observed_without_output_obstime[AltAz]
+test_generated.py::test_itrs_to_observed_without_output_obstime[HADec]
+test_generated.py::test_observed_itrs_round_trip[AltAz]
+test_generated.py::test_observed_itrs_round_trip[HADec]
+  /testbed/astropy/utils/iers/iers.py:720: IERSWarning: failed to download https://maia.usno.navy.mil/ser7/finals2000A.all: <urlopen error [Errno -3] Temporary failure in name resolution>
+    warn(f'failed to download {url}: {err}', IERSWarning)
+
+test_generated.py::test_itrs_to_observed_straight_overhead[AltAz]
+test_generated.py::test_itrs_to_observed_straight_overhead[HADec]
+test_generated.py::test_itrs_obstime_does_not_move_earth_fixed_position[AltAz]
+test_generated.py::test_itrs_obstime_does_not_move_earth_fixed_position[HADec]
+test_generated.py::test_itrs_to_observed_without_output_obstime[AltAz]
+test_generated.py::test_itrs_to_observed_without_output_obstime[HADec]
+test_generated.py::test_observed_itrs_round_trip[AltAz]
+test_generated.py::test_observed_itrs_round_trip[HADec]
+  /testbed/astropy/utils/iers/iers.py:735: IERSWarning: unable to download valid IERS file, using local IERS-B
+    warn('unable to download valid IERS file, using local IERS-B',
+
+test_generated.py::test_itrs_to_observed_straight_overhead[AltAz]
+test_generated.py::test_itrs_to_observed_straight_overhead[HADec]
+test_generated.py::test_itrs_obstime_does_not_move_earth_fixed_position[AltAz]
+test_generated.py::test_itrs_obstime_does_not_move_earth_fixed_position[HADec]
+test_generated.py::test_itrs_to_observed_without_output_obstime[AltAz]
+test_generated.py::test_itrs_to_observed_without_output_obstime[HADec]
+test_generated.py::test_observed_itrs_round_trip[AltAz]
+test_generated.py::test_observed_itrs_round_trip[HADec]
+  /testbed/astropy/coordinates/builtin_frames/utils.py:67: AstropyWarning: Tried to get polar motions for times after IERS data is valid. Defaulting to polar motion from the 50-yr mean for those. This may affect precision at the arcsec level. Please check your astropy.utils.iers.conf.iers_auto_url and point it to a newer version if necessary.
+    warnings.warn(wmsg.format('after'), AstropyWarning)
+
+test_generated.py::test_itrs_to_observed_straight_overhead[AltAz]
+  /testbed/astropy/utils/iers/iers.py:1074: IERSStaleWarning: leap-second file is expired.
+    warn('leap-second file is expired.', IERSStaleWarning)
+
+test_generated.py::test_itrs_to_observed_straight_overhead[AltAz]
+test_generated.py::test_itrs_to_observed_straight_overhead[HADec]
+test_generated.py::test_itrs_obstime_does_not_move_earth_fixed_position[AltAz]
+test_generated.py::test_itrs_obstime_does_not_move_earth_fixed_position[HADec]
+test_generated.py::test_itrs_to_observed_without_output_obstime[AltAz]
+test_generated.py::test_itrs_to_observed_without_output_obstime[HADec]
+test_generated.py::test_observed_itrs_round_trip[AltAz]
+test_generated.py::test_observed_itrs_round_trip[HADec]
+  /testbed/astropy/coordinates/builtin_frames/utils.py:81: AstropyWarning: (some) times are outside of range covered by IERS table. Cannot convert with full accuracy. To allow conversion with degraded accuracy set astropy.utils.iers.conf.iers_degraded_accuracy to "warn" or "silent". For more information about setting this configuration parameter or controlling its value globally, see the Astropy configuration system documentation https://docs.astropy.org/en/stable/config/index.html. Assuming UT1-UTC=0 for coordinate transformations.
+    warnings.warn(msg.format(ierserr.args[0]), AstropyWarning)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+--------------- generated xml file: /tmp/tmp_3s5r5wq/report.xml ----------------
+=========================== short test summary info ============================
+FAILED ../tmp/tmp_3s5r5wq/test_generated.py::test_itrs_to_observed_straight_overhead[AltAz]
+FAILED ../tmp/tmp_3s5r5wq/test_generated.py::test_itrs_to_observed_straight_overhead[HADec]
+FAILED ../tmp/tmp_3s5r5wq/test_generated.py::test_itrs_obstime_does_not_move_earth_fixed_position[AltAz]
+FAILED ../tmp/tmp_3s5r5wq/test_generated.py::test_itrs_obstime_does_not_move_earth_fixed_position[HADec]
+FAILED ../tmp/tmp_3s5r5wq/test_generated.py::test_itrs_to_observed_without_output_obstime[AltAz]
+FAILED ../tmp/tmp_3s5r5wq/test_generated.py::test_itrs_to_observed_without_output_obstime[HADec]
+FAILED ../tmp/tmp_3s5r5wq/test_generated.py::test_observed_itrs_round_trip[AltAz]
+FAILED ../tmp/tmp_3s5r5wq/test_generated.py::test_observed_itrs_round_trip[HADec]
+8 failed, 41 warnings in 1.59s
+VERDICT {"score": 0.0, "passed": 0, "cases": 8, "exit": 1}

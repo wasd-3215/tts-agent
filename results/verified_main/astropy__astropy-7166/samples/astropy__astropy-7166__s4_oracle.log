@@ -1,0 +1,4 @@
+error: patch failed: astropy/utils/tests/test_misc.py:80
+error: astropy/utils/tests/test_misc.py: patch does not apply
+
+RESULT {"status": "tests_apply_failed"}

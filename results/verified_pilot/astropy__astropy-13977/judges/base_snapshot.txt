@@ -1,0 +1,233 @@
+# astropy/units/function/core.py
+# Licensed under a 3-clause BSD style license - see LICENSE.rst
+"""Function Units and Quantities."""
+
+from abc import ABCMeta, abstractmethod
+
+import numpy as np
+
+from astropy.units import (
+    Quantity,
+    Unit,
+    UnitBase,
+    UnitConversionError,
+    UnitsError,
+    UnitTypeError,
+    dimensionless_unscaled,
+)
+
+__all__ = ["FunctionUnitBase", "FunctionQuantity"]
+
+SUPPORTED_UFUNCS = {
+    getattr(np.core.umath, ufunc)
+    for ufunc in (
+        "isfinite",
+        "isinf",
+        "isnan",
+        "sign",
+        "signbit",
+        "rint",
+        "floor",
+        "ceil",
+        "trunc",
+        "_ones_like",
+        "ones_like",
+        "positive",
+    )
+    if hasattr(np.core.umath, ufunc)
+}
+
+# TODO: the following could work if helper changed relative to Quantity:
+# - spacing should return dimensionless, not same unit
+# - negative should negate unit too,
+# - add, subtract, comparisons can work if units added/subtracted
+
+SUPPORTED_FUNCTIONS = {
+    getattr(np, function)
+    for function in ("clip", "trace", "mean", "min", "max", "round")
+}
+
+
+# subclassing UnitBase or CompositeUnit was found to be problematic, requiring
+# a large number of overrides. Hence, define new class.
+class FunctionUnitBase(metaclass=ABCMeta):
+    """Abstract base class for function units.
+
+    Function units are functions containing a physical unit, such as dB(mW).
+    Most of the arithmetic operations on function units are defined in this
+    base class.
+
+    While instantiation is defined, this class should not be used directly.
+    Rather, subclasses should be used that override the abstract properties
+    `_default_function_unit` and `_quantity_class`, and the abstract methods
+    `from_physical`, and `to_physical`.
+
+    Parameters
+    ----------
+    physical_unit : `~astropy.units.Unit` or `string`
+        Unit that is encapsulated within the function unit.
+        If not given, dim
+# astropy/units/quantity_helper/function_helpers.py
+# Licensed under a 3-clause BSD style license. See LICENSE.rst except
+# for parts explicitly labelled as being (largely) copies of numpy
+# implementations; for those, see licenses/NUMPY_LICENSE.rst.
+"""Helpers for overriding numpy functions.
+
+We override numpy functions in `~astropy.units.Quantity.__array_function__`.
+In this module, the numpy functions are split in four groups, each of
+which has an associated `set` or `dict`:
+
+1. SUBCLASS_SAFE_FUNCTIONS (set), if the numpy implementation
+   supports Quantity; we pass on to ndarray.__array_function__.
+2. FUNCTION_HELPERS (dict), if the numpy implementation is usable
+   after converting quantities to arrays with suitable units,
+   and possibly setting units on the result.
+3. DISPATCHED_FUNCTIONS (dict), if the function makes sense but
+   requires a Quantity-specific implementation
+4. UNSUPPORTED_FUNCTIONS (set), if the function does not make sense.
+
+For the FUNCTION_HELPERS `dict`, the value is a function that does the
+unit conversion.  It should take the same arguments as the numpy
+function would (though one can use ``*args`` and ``**kwargs``) and
+return a tuple of ``args, kwargs, unit, out``, where ``args`` and
+``kwargs`` will be will be passed on to the numpy implementation,
+``unit`` is a possible unit of the result (`None` if it should not be
+converted to Quantity), and ``out`` is a possible output Quantity passed
+in, which will be filled in-place.
+
+For the DISPATCHED_FUNCTIONS `dict`, the value is a function that
+implements the numpy functionality for Quantity input. It should
+return a tuple of ``result, unit, out``, where ``result`` is generally
+a plain array with the result, and ``unit`` and ``out`` are as above.
+If unit is `None`, result gets returned directly, so one can also
+return a Quantity directly using ``quantity_result, None, None``.
+
+"""
+
+import functools
+import operator
+
+import numpy as np
+from numpy.
+# astropy/io/misc/asdf/tags/unit/quantity.py
+# Licensed under a 3-clause BSD style license - see LICENSE.rst
+from asdf.tags.core import NDArrayType
+
+from astropy.io.misc.asdf.types import AstropyAsdfType
+from astropy.units import Quantity
+
+
+class QuantityType(AstropyAsdfType):
+    name = "unit/quantity"
+    types = ["astropy.units.Quantity"]
+    requires = ["astropy"]
+    version = "1.1.0"
+
+    @classmethod
+    def to_tree(cls, quantity, ctx):
+        node = {}
+        if isinstance(quantity, Quantity):
+            node["value"] = quantity.value
+            node["unit"] = quantity.unit
+            return node
+        raise TypeError(f"'{quantity}' is not a valid Quantity")
+
+    @classmethod
+    def from_tree(cls, node, ctx):
+        if isinstance(node, Quantity):
+            return node
+
+        unit = node["unit"]
+        value = node["value"]
+        if isinstance(value, NDArrayType):
+            value = value._make_array()
+        return Quantity(value, unit=unit)
+
+# astropy/units/core.py
+# Licensed under a 3-clause BSD style license - see LICENSE.rst
+
+"""
+Core units classes and functions
+"""
+
+
+import inspect
+import operator
+import textwrap
+import warnings
+
+import numpy as np
+
+from astropy.utils.decorators import lazyproperty
+from astropy.utils.exceptions import AstropyWarning
+from astropy.utils.misc import isiterable
+
+from . import format as unit_format
+from .utils import (
+    is_effectively_unity,
+    resolve_fractions,
+    sanitize_scale,
+    validate_power,
+)
+
+__all__ = [
+    "UnitsError",
+    "UnitsWarning",
+    "UnitConversionError",
+    "UnitTypeError",
+    "UnitBase",
+    "NamedUnit",
+    "IrreducibleUnit",
+    "Unit",
+    "CompositeUnit",
+    "PrefixUnit",
+    "UnrecognizedUnit",
+    "def_unit",
+    "get_current_unit_registry",
+    "set_enabled_units",
+    "add_enabled_units",
+    "set_enabled_equivalencies",
+    "add_enabled_equivalencies",
+    "set_enabled_aliases",
+    "add_enabled_aliases",
+    "dimensionless_unscaled",
+    "one",
+]
+
+UNITY = 1.0
+
+
+def _flatten_units_collection(items):
+    """
+    Given a list of sequences, modules or dictionaries of units, or
+    single units, return a flat set of all the units found.
+    """
+    if not isinstance(items, list):
+        items = [items]
+
+    result = set()
+    for item in items:
+        if isinstance(item, UnitBase):
+            result.add(item)
+        else:
+            if isinstance(item, dict):
+                units = item.values()
+            elif inspect.ismodule(item):
+                units = vars(item).values()
+            elif isiterable(item):
+                units = item
+            else:
+                continue
+
+            for unit in units:
+                if isinstance(unit, UnitBase):
+                    result.add(unit)
+
+    return result
+
+
+def _normalize_equivalencies(equivalencies):
+    """
+    Normalizes equivalencies, ensuring each is a 4-tuple of the form::
+
+    (from_

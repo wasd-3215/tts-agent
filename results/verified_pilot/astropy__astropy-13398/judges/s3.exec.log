@@ -1,0 +1,62 @@
+FF.FF                                                                    [100%]
+=================================== FAILURES ===================================
+_________________________ test_itrs_to_altaz_roundtrip _________________________
+/tmp/tmpbwfo3gir/test_generated.py:24: in test_itrs_to_altaz_roundtrip
+    assert_quantity_allclose(itrs_pos.xyz, itrs_back.xyz, atol=100*u.m)
+astropy/coordinates/baseframe.py:1632: in __getattr__
+    return self.__getattribute__(attr)  # Raise AttributeError.
+E   AttributeError: 'ITRS' object has no attribute 'xyz'
+_________________________ test_itrs_to_hadec_roundtrip _________________________
+/tmp/tmpbwfo3gir/test_generated.py:42: in test_itrs_to_hadec_roundtrip
+    assert_quantity_allclose(itrs_pos.xyz, itrs_back.xyz, atol=100*u.m)
+astropy/coordinates/baseframe.py:1632: in __getattr__
+    return self.__getattribute__(attr)  # Raise AttributeError.
+E   AttributeError: 'ITRS' object has no attribute 'xyz'
+______________________ test_altaz_to_itrs_with_refraction ______________________
+/tmp/tmpbwfo3gir/test_generated.py:80: in test_altaz_to_itrs_with_refraction
+    assert hasattr(itrs, 'xyz')
+E   AssertionError: assert False
+E    +  where False = hasattr(<ITRS Coordinate (obstime=2020-01-01T00:00:00.000): (x, y, z) in km\n    (6378.14267867, 0.54861768, 999.95415519)>, 'xyz')
+________________________ test_hadec_to_itrs_consistency ________________________
+/tmp/tmpbwfo3gir/test_generated.py:100: in test_hadec_to_itrs_consistency
+    assert hasattr(itrs, 'xyz')
+E   AssertionError: assert False
+E    +  where False = hasattr(<ITRS Coordinate (obstime=2020-01-01T00:00:00.000): (x, y, z) in km\n    (7085.24454687, 0.61561159, 707.06035014)>, 'xyz')
+=============================== warnings summary ===============================
+test_generated.py::test_itrs_to_altaz_roundtrip
+test_generated.py::test_itrs_to_hadec_roundtrip
+test_generated.py::test_different_obstimes
+test_generated.py::test_altaz_to_itrs_with_refraction
+test_generated.py::test_hadec_to_itrs_consistency
+  /testbed/astropy/utils/iers/iers.py:720: IERSWarning: failed to download https://datacenter.iers.org/data/9/finals2000A.all: <urlopen error [Errno -3] Temporary failure in name resolution>
+    warn(f'failed to download {url}: {err}', IERSWarning)
+
+test_generated.py::test_itrs_to_altaz_roundtrip
+test_generated.py::test_itrs_to_hadec_roundtrip
+test_generated.py::test_different_obstimes
+test_generated.py::test_altaz_to_itrs_with_refraction
+test_generated.py::test_hadec_to_itrs_consistency
+  /testbed/astropy/utils/iers/iers.py:720: IERSWarning: failed to download https://maia.usno.navy.mil/ser7/finals2000A.all: <urlopen error [Errno -3] Temporary failure in name resolution>
+    warn(f'failed to download {url}: {err}', IERSWarning)
+
+test_generated.py::test_itrs_to_altaz_roundtrip
+test_generated.py::test_itrs_to_hadec_roundtrip
+test_generated.py::test_different_obstimes
+test_generated.py::test_altaz_to_itrs_with_refraction
+test_generated.py::test_hadec_to_itrs_consistency
+  /testbed/astropy/utils/iers/iers.py:735: IERSWarning: unable to download valid IERS file, using local IERS-B
+    warn('unable to download valid IERS file, using local IERS-B',
+
+test_generated.py::test_itrs_to_altaz_roundtrip
+  /testbed/astropy/utils/iers/iers.py:1074: IERSStaleWarning: leap-second file is expired.
+    warn('leap-second file is expired.', IERSStaleWarning)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+--------------- generated xml file: /tmp/tmpbwfo3gir/report.xml ----------------
+=========================== short test summary info ============================
+FAILED ../tmp/tmpbwfo3gir/test_generated.py::test_itrs_to_altaz_roundtrip - A...
+FAILED ../tmp/tmpbwfo3gir/test_generated.py::test_itrs_to_hadec_roundtrip - A...
+FAILED ../tmp/tmpbwfo3gir/test_generated.py::test_altaz_to_itrs_with_refraction
+FAILED ../tmp/tmpbwfo3gir/test_generated.py::test_hadec_to_itrs_consistency
+4 failed, 1 passed, 16 warnings in 1.25s
+VERDICT {"score": 0.2, "passed": 1, "cases": 5, "exit": 1}

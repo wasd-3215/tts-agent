@@ -1,0 +1,7 @@
+{
+  "fingerprint": "b612f6a2fe5537f34dbcebb6af6ed7eb68a4734a9e57a3703f81ec14f63304b2",
+  "model": "kimi-k3.1-pro",
+  "reply": "- [YES] Accessing a subclass property whose getter references a missing attribute propagates an `AttributeError` naming the missing attribute (e.g. `random_attr`), not the property name (`prop`).\n- [YES] Accessing a genuinely nonexistent attribute on `SkyCoord` or a subclass still raises `AttributeError` with the existing class-and-attribute error message.\n- [YES] Valid custom properties and other descriptors on `SkyCoord` subclasses continue to return their values normally.\n- [YES] Existing dynamic `SkyCoord` attribute lookup, including frame attributes and coordinate/representation components, continues to work unchanged.\n- [YES] Exceptions other than `AttributeError` raised inside a property getter propagate unchanged and are not replaced by a missing-attribute error.\n- [NO] Regression tests cover both an `AttributeError` raised inside an existing subclass property and access to a truly missing attribute.",
+  "input_tokens": 1027,
+  "output_tokens": 375
+}

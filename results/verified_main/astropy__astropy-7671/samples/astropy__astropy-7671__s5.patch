@@ -1,0 +1,38 @@
+diff --git a/astropy/utils/tests/test_introspection.py b/astropy/utils/tests/test_introspection.py
+index d8262d458..66c6e31ae 100644
+--- a/astropy/utils/tests/test_introspection.py
++++ b/astropy/utils/tests/test_introspection.py
+@@ -63,7 +63,7 @@ def test_find_mod_objs():
+     assert namedtuple not in objs
+ 
+ 
+-def test_minversion():
++def _minversion_test():
+     from types import ModuleType
+     test_module = ModuleType(str("test_module"))
+     test_module.__version__ = '0.12.2'
+@@ -73,3 +73,24 @@ def test_minversion():
+         assert minversion(test_module, version)
+     for version in bad_versions:
+         assert not minversion(test_module, version)
++
++
++def test_minversion():
++    import sys
++    if 'pkg_resources' in sys.modules:
++        pkg_resources_saved = sys.modules['pkg_resources']
++        # Force ImportError for pkg_resources in minversion()
++        sys.modules['pkg_resources'] = None
++        try:
++            _minversion_test()
++        finally:
++            sys.modules['pkg_resources'] = pkg_resources_saved
++    _minversion_test()
++
++
++def test_minversion_dev():
++    from types import ModuleType
++    test_module = ModuleType(str("test_module"))
++    test_module.__version__ = '1.14.3'
++    assert minversion(test_module, '1.14dev')
++    assert not minversion(test_module, '1.15dev')

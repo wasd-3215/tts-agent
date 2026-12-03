@@ -1,0 +1,4 @@
+error: patch failed: astropy/units/tests/py3_test_quantity_annotations.py:219
+error: astropy/units/tests/py3_test_quantity_annotations.py: patch does not apply
+
+RESULT {"status": "tests_apply_failed"}

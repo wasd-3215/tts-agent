@@ -1,0 +1,7 @@
+{
+  "fingerprint": "292091b57b0a86c9ad3ed5778b0998d294ca9963322998b5f955a5af6fd23717",
+  "model": "kimi-k3.1-pro",
+  "reply": "- An undocumented property defined on a subclass using `InheritDocstrings` inherits the docstring of the same-named property from its base class.\n- The inherited text is visible through the subclass property itself (for example, `Subclass.value.__doc__`), not only through its getter function.\n- A property with an explicitly supplied docstring retains that docstring unchanged.\n- Property inheritance follows the normal method-resolution order, using the nearest ancestor that provides the attribute and its docstring.\n- Private properties remain excluded according to the metaclass’s existing public-member rules.\n- Existing docstring inheritance for ordinary public methods and functions continues to work unchanged.\n- Non-property attributes and properties without a getter do not cause class creation to fail or have their behavior altered.",
+  "input_tokens": 1567,
+  "output_tokens": 1013
+}

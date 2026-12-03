@@ -1,0 +1,20 @@
+F..F.                                                                    [100%]
+=================================== FAILURES ===================================
+______________ test_identify_format_write_without_positional_args ______________
+/tmp/tmpwslm6cv0/test_generated.py:9: in test_identify_format_write_without_positional_args
+    assert identify_format("write", Table, "bububu.ecsv", None, [], {}) == []
+E   AssertionError: assert ['ascii.ecsv'] == []
+E     Left contains one more item: 'ascii.ecsv'
+E     Use -v to get more diff
+____________ test_identify_format_write_votable_object_without_path ____________
+/tmp/tmpwslm6cv0/test_generated.py:28: in test_identify_format_write_votable_object_without_path
+    assert identify_format("write", Table, None, None, [votable], {}) == [
+E   AssertionError: assert [] == ['votable']
+E     Right contains one more item: 'votable'
+E     Use -v to get more diff
+--------------- generated xml file: /tmp/tmpwslm6cv0/report.xml ----------------
+=========================== short test summary info ============================
+FAILED ../tmp/tmpwslm6cv0/test_generated.py::test_identify_format_write_without_positional_args
+FAILED ../tmp/tmpwslm6cv0/test_generated.py::test_identify_format_write_votable_object_without_path
+2 failed, 3 passed in 0.59s
+VERDICT {"score": 0.6, "passed": 3, "cases": 5, "exit": 1}

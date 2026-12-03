@@ -1,0 +1,11 @@
+...............                                                          [100%]
+=============================== warnings summary ===============================
+test_generated.py::test_missing_mask_across_arithmetic_operations[divide-bitwise_or]
+test_generated.py::test_missing_mask_across_arithmetic_operations[divide-logical_or]
+  /testbed/astropy/nddata/mixins/ndarithmetic.py:380: RuntimeWarning: invalid value encountered in divide
+    result = operation(self.data, operand.data)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+--------------- generated xml file: /tmp/tmp0avm49bu/report.xml ----------------
+15 passed, 2 warnings in 0.79s
+VERDICT {"score": 1.0, "passed": 15, "cases": 15, "exit": 0}

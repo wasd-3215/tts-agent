@@ -1,0 +1,40 @@
+FFFFFF                                                                   [100%]
+=================================== FAILURES ===================================
+________ test_sliced_world_to_pixel_matches_full_wcs_at_reference_world ________
+/tmp/tmpg7qxw62t/test_generated.py:50: in test_sliced_world_to_pixel_matches_full_wcs_at_reference_world
+    frame=wcs_to_celestial_frame(wcs),
+astropy/wcs/utils.py:219: in wcs_to_celestial_frame
+    raise ValueError("Could not determine celestial frame corresponding to "
+E   ValueError: Could not determine celestial frame corresponding to the specified WCS object
+_________ test_sliced_world_to_pixel_roundtrip_at_off_center_pixels[0] _________
+/tmp/tmpg7qxw62t/test_generated.py:66: in test_sliced_world_to_pixel_roundtrip_at_off_center_pixels
+    world, _ = wcs.pixel_to_world(*expected, float(slice_index))
+E   ValueError: too many values to unpack (expected 2)
+_________ test_sliced_world_to_pixel_roundtrip_at_off_center_pixels[1] _________
+/tmp/tmpg7qxw62t/test_generated.py:66: in test_sliced_world_to_pixel_roundtrip_at_off_center_pixels
+    world, _ = wcs.pixel_to_world(*expected, float(slice_index))
+E   ValueError: too many values to unpack (expected 2)
+___________ test_sliced_world_to_pixel_supports_array_coordinates[0] ___________
+/tmp/tmpg7qxw62t/test_generated.py:79: in test_sliced_world_to_pixel_supports_array_coordinates
+    world, _ = wcs.pixel_to_world(x, y, z)
+E   ValueError: too many values to unpack (expected 2)
+___________ test_sliced_world_to_pixel_supports_array_coordinates[1] ___________
+/tmp/tmpg7qxw62t/test_generated.py:79: in test_sliced_world_to_pixel_supports_array_coordinates
+    world, _ = wcs.pixel_to_world(x, y, z)
+E   ValueError: too many values to unpack (expected 2)
+_________ test_sliced_world_to_pixel_without_spectral_spatial_coupling _________
+/tmp/tmpg7qxw62t/test_generated.py:94: in test_sliced_world_to_pixel_without_spectral_spatial_coupling
+    frame=wcs_to_celestial_frame(wcs),
+astropy/wcs/utils.py:219: in wcs_to_celestial_frame
+    raise ValueError("Could not determine celestial frame corresponding to "
+E   ValueError: Could not determine celestial frame corresponding to the specified WCS object
+--------------- generated xml file: /tmp/tmpg7qxw62t/report.xml ----------------
+=========================== short test summary info ============================
+FAILED ../tmp/tmpg7qxw62t/test_generated.py::test_sliced_world_to_pixel_matches_full_wcs_at_reference_world
+FAILED ../tmp/tmpg7qxw62t/test_generated.py::test_sliced_world_to_pixel_roundtrip_at_off_center_pixels[0]
+FAILED ../tmp/tmpg7qxw62t/test_generated.py::test_sliced_world_to_pixel_roundtrip_at_off_center_pixels[1]
+FAILED ../tmp/tmpg7qxw62t/test_generated.py::test_sliced_world_to_pixel_supports_array_coordinates[0]
+FAILED ../tmp/tmpg7qxw62t/test_generated.py::test_sliced_world_to_pixel_supports_array_coordinates[1]
+FAILED ../tmp/tmpg7qxw62t/test_generated.py::test_sliced_world_to_pixel_without_spectral_spatial_coupling
+6 failed in 0.82s
+VERDICT {"score": 0.0, "passed": 0, "cases": 6, "exit": 1}

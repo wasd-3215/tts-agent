@@ -1,0 +1,52 @@
+diff --git a/astropy/coordinates/sky_coordinate.py b/astropy/coordinates/sky_coordinate.py
+index ab475f7d0..10792fd70 100644
+--- a/astropy/coordinates/sky_coordinate.py
++++ b/astropy/coordinates/sky_coordinate.py
+@@ -1,4 +1,5 @@
+ import copy
++import inspect
+ import operator
+ import re
+ import warnings
+@@ -894,7 +895,16 @@ class SkyCoord(ShapedLikeNDArray):
+             if frame_cls is not None and self.frame.is_transformable_to(frame_cls):
+                 return self.transform_to(attr)
+ 
+-        # Fail
++        # Fail unless this is an existing attribute whose descriptor raised an
++        # AttributeError.  In that case, retry the normal lookup so that the
++        # original exception is not masked by this fallback method.
++        try:
++            inspect.getattr_static(self, attr)
++        except AttributeError:
++            pass
++        else:
++            return object.__getattribute__(self, attr)
++
+         raise AttributeError(
+             f"'{self.__class__.__name__}' object has no attribute '{attr}'"
+         )
+diff --git a/astropy/coordinates/tests/test_sky_coord.py b/astropy/coordinates/tests/test_sky_coord.py
+index 4dcfba0d4..b880d6a52 100644
+--- a/astropy/coordinates/tests/test_sky_coord.py
++++ b/astropy/coordinates/tests/test_sky_coord.py
+@@ -705,6 +705,19 @@ def test_attr_conflicts():
+     assert "Frame attribute 'obstime' has conflicting" in str(err.value)
+ 
+ 
++def test_subclass_property_attribute_error():
++    """An AttributeError from a subclass property should not be masked."""
++
++    class CustomSkyCoord(SkyCoord):
++        @property
++        def prop(self):
++            return self.random_attr
++
++    coord = CustomSkyCoord(0, 0, unit="deg")
++    with pytest.raises(AttributeError, match="random_attr"):
++        coord.prop
++
++
+ def test_frame_attr_getattr():
+     """
+     When accessing frame attributes like equinox, the value should come

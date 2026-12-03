@@ -1,0 +1,27 @@
+FFF.                                                                     [100%]
+=================================== FAILURES ===================================
+____ test_remove_additional_required_column_reports_missing_required_column ____
+/tmp/tmp23_e4js6/test_generated.py:33: in test_remove_additional_required_column_reports_missing_required_column
+    assert "required" in message.lower()
+E   assert 'required' in "fluxtimeseries object is invalid - expected 'time' as the first columns but found 'time'"
+E    +  where "fluxtimeseries object is invalid - expected 'time' as the first columns but found 'time'" = <built-in method lower of str object at 0x77cce7ef8c90>()
+E    +    where <built-in method lower of str object at 0x77cce7ef8c90> = "FluxTimeSeries object is invalid - expected 'time' as the first columns but found 'time'".lower
+_______________ test_remove_time_reports_missing_required_column _______________
+/tmp/tmp23_e4js6/test_generated.py:45: in test_remove_time_reports_missing_required_column
+    assert "required" in message.lower()
+E   assert 'required' in "fluxtimeseries object is invalid - expected 'time' as the first columns but found 'flux'"
+E    +  where "fluxtimeseries object is invalid - expected 'time' as the first columns but found 'flux'" = <built-in method lower of str object at 0x77cce7ef8c00>()
+E    +    where <built-in method lower of str object at 0x77cce7ef8c00> = "FluxTimeSeries object is invalid - expected 'time' as the first columns but found 'flux'".lower
+______ test_remove_multiple_required_columns_reports_all_missing_columns _______
+/tmp/tmp23_e4js6/test_generated.py:56: in test_remove_multiple_required_columns_reports_all_missing_columns
+    assert "required" in message.lower()
+E   assert 'required' in "multicolumntimeseries object is invalid - expected 'time' as the first columns but found 'time'"
+E    +  where "multicolumntimeseries object is invalid - expected 'time' as the first columns but found 'time'" = <built-in method lower of str object at 0x77cce70ae300>()
+E    +    where <built-in method lower of str object at 0x77cce70ae300> = "MultiColumnTimeSeries object is invalid - expected 'time' as the first columns but found 'time'".lower
+--------------- generated xml file: /tmp/tmp23_e4js6/report.xml ----------------
+=========================== short test summary info ============================
+FAILED ../tmp/tmp23_e4js6/test_generated.py::test_remove_additional_required_column_reports_missing_required_column
+FAILED ../tmp/tmp23_e4js6/test_generated.py::test_remove_time_reports_missing_required_column
+FAILED ../tmp/tmp23_e4js6/test_generated.py::test_remove_multiple_required_columns_reports_all_missing_columns
+3 failed, 1 passed in 0.59s
+VERDICT {"score": 0.25, "passed": 1, "cases": 4, "exit": 1}

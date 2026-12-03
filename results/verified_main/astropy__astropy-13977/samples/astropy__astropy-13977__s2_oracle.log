@@ -1,0 +1,603 @@
+<frozen importlib._bootstrap>:228: RuntimeWarning: numpy.ndarray size changed, may indicate binary incompatibility. Expected 80 from C header, got 96 from PyObject
+Internet access disabled
+============================= test session starts ==============================
+platform linux -- Python 3.9.20, pytest-7.4.0, pluggy-1.3.0 -- /opt/miniconda3/envs/testbed/bin/python
+cachedir: .pytest_cache
+
+Running tests with Astropy version 5.3.dev125+g5250b2442.d20260813.
+Running tests in astropy/units/tests/test_quantity.py astropy/units/tests/test_quantity_ufuncs.py.
+
+Date: 2026-12-02T10:23:36
+
+Platform: Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35
+
+Executable: /opt/miniconda3/envs/testbed/bin/python
+
+Full Python Version: 
+3.9.20 (main, Oct  3 2024, 07:27:41) 
+[GCC 11.2.0]
+
+encodings: sys: utf-8, locale: UTF-8, filesystem: utf-8
+byteorder: little
+float info: dig: 15, mant_dig: 15
+
+Package versions: 
+Numpy: 1.25.2
+Scipy: not available
+Matplotlib: not available
+h5py: not available
+Pandas: not available
+PyERFA: 2.0.0.3
+Cython: not available
+Scikit-image: not available
+asdf: not available
+pyarrow: not available
+
+Using Astropy options: remote_data: none.
+
+hypothesis profile 'ci' -> database=None, deadline=None, print_blob=True, derandomize=True
+CI: undefined
+ARCH_ON_CI: undefined
+IS_CRON: undefined
+
+rootdir: /testbed
+configfile: setup.cfg
+plugins: arraydiff-0.5.0, astropy-header-0.2.2, openfiles-0.5.0, mock-3.11.1, remotedata-0.4.0, astropy-0.10.0, hypothesis-6.82.6, cov-4.1.0, xdist-3.3.1, doctestplus-1.0.0, filter-subpackage-0.1.2
+collecting ... collected 347 items
+
+astropy/units/tests/test_quantity.py::TestQuantityCreation::test_1 PASSED [  0%]
+astropy/units/tests/test_quantity.py::TestQuantityCreation::test_2 PASSED [  0%]
+astropy/units/tests/test_quantity.py::TestQuantityCreation::test_3 PASSED [  0%]
+astropy/units/tests/test_quantity.py::TestQuantityCreation::test_nan_inf PASSED [  1%]
+astropy/units/tests/test_quantity.py::TestQuantityCreation::test_unit_property PASSED [  1%]
+astropy/units/tests/test_quantity.py::TestQuantityCreation::test_preserve_dtype PASSED [  1%]
+astropy/units/tests/test_quantity.py::TestQuantityCreation::test_numpy_style_dtype_inspect PASSED [  2%]
+astropy/units/tests/test_quantity.py::TestQuantityCreation::test_float_dtype_promotion PASSED [  2%]
+astropy/units/tests/test_quantity.py::TestQuantityCreation::test_copy PASSED [  2%]
+astropy/units/tests/test_quantity.py::TestQuantityCreation::test_subok PASSED [  2%]
+astropy/units/tests/test_quantity.py::TestQuantityCreation::test_order PASSED [  3%]
+astropy/units/tests/test_quantity.py::TestQuantityCreation::test_ndmin PASSED [  3%]
+astropy/units/tests/test_quantity.py::TestQuantityCreation::test_non_quantity_with_unit PASSED [  3%]
+astropy/units/tests/test_quantity.py::TestQuantityCreation::test_creation_via_view PASSED [  4%]
+astropy/units/tests/test_quantity.py::TestQuantityCreation::test_rshift_warns PASSED [  4%]
+astropy/units/tests/test_quantity.py::TestQuantityOperations::test_addition PASSED [  4%]
+astropy/units/tests/test_quantity.py::TestQuantityOperations::test_subtraction PASSED [  4%]
+astropy/units/tests/test_quantity.py::TestQuantityOperations::test_multiplication PASSED [  5%]
+astropy/units/tests/test_quantity.py::TestQuantityOperations::test_division PASSED [  5%]
+astropy/units/tests/test_quantity.py::TestQuantityOperations::test_commutativity PASSED [  5%]
+astropy/units/tests/test_quantity.py::TestQuantityOperations::test_power PASSED [  6%]
+astropy/units/tests/test_quantity.py::TestQuantityOperations::test_matrix_multiplication PASSED [  6%]
+astropy/units/tests/test_quantity.py::TestQuantityOperations::test_unary PASSED [  6%]
+astropy/units/tests/test_quantity.py::TestQuantityOperations::test_abs PASSED [  6%]
+astropy/units/tests/test_quantity.py::TestQuantityOperations::test_incompatible_units PASSED [  7%]
+astropy/units/tests/test_quantity.py::TestQuantityOperations::test_non_number_type PASSED [  7%]
+astropy/units/tests/test_quantity.py::TestQuantityOperations::test_dimensionless_operations PASSED [  7%]
+astropy/units/tests/test_quantity.py::TestQuantityOperations::test_complicated_operation PASSED [  8%]
+astropy/units/tests/test_quantity.py::TestQuantityOperations::test_comparison PASSED [  8%]
+astropy/units/tests/test_quantity.py::TestQuantityOperations::test_numeric_converters PASSED [  8%]
+astropy/units/tests/test_quantity.py::TestQuantityOperations::test_numeric_converter_to_index_in_practice XFAIL [  8%]
+astropy/units/tests/test_quantity.py::TestQuantityOperations::test_array_converters PASSED [  9%]
+astropy/units/tests/test_quantity.py::test_quantity_conversion PASSED    [  9%]
+astropy/units/tests/test_quantity.py::test_quantity_ilshift PASSED       [  9%]
+astropy/units/tests/test_quantity.py::test_regression_12964 PASSED       [ 10%]
+astropy/units/tests/test_quantity.py::test_quantity_value_views PASSED   [ 10%]
+astropy/units/tests/test_quantity.py::test_quantity_conversion_with_equiv PASSED [ 10%]
+astropy/units/tests/test_quantity.py::test_quantity_conversion_equivalency_passed_on PASSED [ 10%]
+astropy/units/tests/test_quantity.py::test_self_equivalency PASSED       [ 11%]
+astropy/units/tests/test_quantity.py::test_si PASSED                     [ 11%]
+astropy/units/tests/test_quantity.py::test_cgs PASSED                    [ 11%]
+astropy/units/tests/test_quantity.py::TestQuantityComparison::test_quantity_equality PASSED [ 12%]
+astropy/units/tests/test_quantity.py::TestQuantityComparison::test_quantity_equality_array PASSED [ 12%]
+astropy/units/tests/test_quantity.py::TestQuantityComparison::test_quantity_comparison PASSED [ 12%]
+astropy/units/tests/test_quantity.py::TestQuantityDisplay::test_dimensionless_quantity_repr PASSED [ 12%]
+astropy/units/tests/test_quantity.py::TestQuantityDisplay::test_dimensionless_quantity_str PASSED [ 13%]
+astropy/units/tests/test_quantity.py::TestQuantityDisplay::test_dimensionless_quantity_format PASSED [ 13%]
+astropy/units/tests/test_quantity.py::TestQuantityDisplay::test_scalar_quantity_str PASSED [ 13%]
+astropy/units/tests/test_quantity.py::TestQuantityDisplay::test_scalar_quantity_repr PASSED [ 14%]
+astropy/units/tests/test_quantity.py::TestQuantityDisplay::test_array_quantity_str PASSED [ 14%]
+astropy/units/tests/test_quantity.py::TestQuantityDisplay::test_array_quantity_repr PASSED [ 14%]
+astropy/units/tests/test_quantity.py::TestQuantityDisplay::test_scalar_quantity_format PASSED [ 14%]
+astropy/units/tests/test_quantity.py::TestQuantityDisplay::test_uninitialized_unit_format PASSED [ 15%]
+astropy/units/tests/test_quantity.py::TestQuantityDisplay::test_to_string PASSED [ 15%]
+astropy/units/tests/test_quantity.py::TestQuantityDisplay::test_repr_latex PASSED [ 15%]
+astropy/units/tests/test_quantity.py::test_decompose PASSED              [ 16%]
+astropy/units/tests/test_quantity.py::test_decompose_regression PASSED   [ 16%]
+astropy/units/tests/test_quantity.py::test_arrays PASSED                 [ 16%]
+astropy/units/tests/test_quantity.py::test_array_indexing_slicing PASSED [ 17%]
+astropy/units/tests/test_quantity.py::test_array_setslice PASSED         [ 17%]
+astropy/units/tests/test_quantity.py::test_inverse_quantity PASSED       [ 17%]
+astropy/units/tests/test_quantity.py::test_quantity_mutability PASSED    [ 17%]
+astropy/units/tests/test_quantity.py::test_quantity_initialized_with_quantity PASSED [ 18%]
+astropy/units/tests/test_quantity.py::test_quantity_string_unit PASSED   [ 18%]
+astropy/units/tests/test_quantity.py::test_quantity_invalid_unit_string PASSED [ 18%]
+astropy/units/tests/test_quantity.py::test_implicit_conversion PASSED    [ 19%]
+astropy/units/tests/test_quantity.py::test_implicit_conversion_autocomplete PASSED [ 19%]
+astropy/units/tests/test_quantity.py::test_quantity_iterability PASSED   [ 19%]
+astropy/units/tests/test_quantity.py::test_copy PASSED                   [ 19%]
+astropy/units/tests/test_quantity.py::test_deepcopy PASSED               [ 20%]
+astropy/units/tests/test_quantity.py::test_equality_numpy_scalar PASSED  [ 20%]
+astropy/units/tests/test_quantity.py::test_quantity_pickelability PASSED [ 20%]
+astropy/units/tests/test_quantity.py::test_quantity_initialisation_from_string PASSED [ 21%]
+astropy/units/tests/test_quantity.py::test_unsupported PASSED            [ 21%]
+astropy/units/tests/test_quantity.py::test_unit_identity PASSED          [ 21%]
+astropy/units/tests/test_quantity.py::test_quantity_to_view PASSED       [ 21%]
+astropy/units/tests/test_quantity.py::test_quantity_tuple_power PASSED   [ 22%]
+astropy/units/tests/test_quantity.py::test_quantity_fraction_power PASSED [ 22%]
+astropy/units/tests/test_quantity.py::test_quantity_from_table PASSED    [ 22%]
+astropy/units/tests/test_quantity.py::test_assign_slice_with_quantity_like PASSED [ 23%]
+astropy/units/tests/test_quantity.py::test_insert PASSED                 [ 23%]
+astropy/units/tests/test_quantity.py::test_repr_array_of_quantity PASSED [ 23%]
+astropy/units/tests/test_quantity.py::TestSpecificTypeQuantity::test_creation PASSED [ 23%]
+astropy/units/tests/test_quantity.py::TestSpecificTypeQuantity::test_view PASSED [ 24%]
+astropy/units/tests/test_quantity.py::TestSpecificTypeQuantity::test_operation_precedence_and_fallback PASSED [ 24%]
+astropy/units/tests/test_quantity.py::test_unit_class_override PASSED    [ 24%]
+astropy/units/tests/test_quantity.py::TestQuantityMimics::test_mimic_input[QuantityMimic] PASSED [ 25%]
+astropy/units/tests/test_quantity.py::TestQuantityMimics::test_mimic_input[QuantityMimic2] PASSED [ 25%]
+astropy/units/tests/test_quantity.py::TestQuantityMimics::test_mimic_setting[QuantityMimic] PASSED [ 25%]
+astropy/units/tests/test_quantity.py::TestQuantityMimics::test_mimic_setting[QuantityMimic2] PASSED [ 25%]
+astropy/units/tests/test_quantity.py::TestQuantityMimics::test_mimic_function_unit PASSED [ 26%]
+astropy/units/tests/test_quantity.py::test_masked_quantity_str_repr PASSED [ 26%]
+astropy/units/tests/test_quantity.py::TestQuantitySubclassAboveAndBelow::test_setup PASSED [ 26%]
+astropy/units/tests/test_quantity.py::TestQuantitySubclassAboveAndBelow::test_attr_propagation PASSED [ 27%]
+astropy/units/tests/test_quantity_ufuncs.py::test_testcase SKIPPED (...) [ 27%]
+astropy/units/tests/test_quantity_ufuncs.py::test_testexc SKIPPED (u...) [ 27%]
+astropy/units/tests/test_quantity_ufuncs.py::test_testwarn SKIPPED (...) [ 27%]
+astropy/units/tests/test_quantity_ufuncs.py::TestUfuncHelpers::test_coverage PASSED [ 28%]
+astropy/units/tests/test_quantity_ufuncs.py::TestUfuncHelpers::test_scipy_registered PASSED [ 28%]
+astropy/units/tests/test_quantity_ufuncs.py::TestUfuncHelpers::test_removal_addition PASSED [ 28%]
+astropy/units/tests/test_quantity_ufuncs.py::TestUfuncHelpers::test_thread_safety SKIPPED [ 29%]
+astropy/units/tests/test_quantity_ufuncs.py::TestQuantityTrigonometricFuncs::test_testcases[tc0] PASSED [ 29%]
+astropy/units/tests/test_quantity_ufuncs.py::TestQuantityTrigonometricFuncs::test_testcases[tc1] PASSED [ 29%]
+astropy/units/tests/test_quantity_ufuncs.py::TestQuantityTrigonometricFuncs::test_testcases[tc2] PASSED [ 29%]
+astropy/units/tests/test_quantity_ufuncs.py::TestQuantityTrigonometricFuncs::test_testcases[tc3] PASSED [ 30%]
+astropy/units/tests/test_quantity_ufuncs.py::TestQuantityTrigonometricFuncs::test_testcases[tc4] PASSED [ 30%]
+astropy/units/tests/test_quantity_ufuncs.py::TestQuantityTrigonometricFuncs::test_testcases[tc5] PASSED [ 30%]
+astropy/units/tests/test_quantity_ufuncs.py::TestQuantityTrigonometricFuncs::test_testcases[tc6] PASSED [ 31%]
+astropy/units/tests/test_quantity_ufuncs.py::TestQuantityTrigonometricFuncs::test_testcases[tc7] PASSED [ 31%]
+astropy/units/tests/test_quantity_ufuncs.py::TestQuantityTrigonometricFuncs::test_testcases[tc8] PASSED [ 31%]
+astropy/units/tests/test_quantity_ufuncs.py::TestQuantityTrigonometricFuncs::test_testcases[tc9] PASSED [ 31%]
+astropy/units/tests/test_quantity_ufuncs.py::TestQuantityTrigonometricFuncs::test_testcases[tc10] PASSED [ 32%]
+astropy/units/tests/test_quantity_ufuncs.py::TestQuantityTrigonometricFuncs::test_testcases[tc11] PASSED [ 32%]
+astropy/units/tests/test_quantity_ufuncs.py::TestQuantityTrigonometricFuncs::test_testcases[tc12] PASSED [ 32%]
+astropy/units/tests/test_quantity_ufuncs.py::TestQuantityTrigonometricFuncs::test_testcases[tc13] PASSED [ 33%]
+astropy/units/tests/test_quantity_ufuncs.py::TestQuantityTrigonometricFuncs::test_testcases[tc14] PASSED [ 33%]
+astropy/units/tests/test_quantity_ufuncs.py::TestQuantityTrigonometricFuncs::test_testcases[tc15] PASSED [ 33%]
+astropy/units/tests/test_quantity_ufuncs.py::TestQuantityTrigonometricFuncs::test_testcases[tc16] PASSED [ 34%]
+astropy/units/tests/test_quantity_ufuncs.py::TestQuantityTrigonometricFuncs::test_testcases[tc17] PASSED [ 34%]
+astropy/units/tests/test_quantity_ufuncs.py::TestQuantityTrigonometricFuncs::test_testcases[tc18] PASSED [ 34%]
+astropy/units/tests/test_quantity_ufuncs.py::TestQuantityTrigonometricFuncs::test_testcases[tc19] PASSED [ 34%]
+astropy/units/tests/test_quantity_ufuncs.py::TestQuantityTrigonometricFuncs::test_testcases[tc20] PASSED [ 35%]
+astropy/units/tests/test_quantity_ufuncs.py::TestQuantityTrigonometricFuncs::test_testcases[tc21] PASSED [ 35%]
+astropy/units/tests/test_quantity_ufuncs.py::TestQuantityTrigonometricFuncs::test_testexcs[te0] PASSED [ 35%]
+astropy/units/tests/test_quantity_ufuncs.py::TestQuantityTrigonometricFuncs::test_testexcs[te1] PASSED [ 36%]
+astropy/units/tests/test_quantity_ufuncs.py::TestQuantityTrigonometricFuncs::test_testexcs[te2] PASSED [ 36%]
+astropy/units/tests/test_quantity_ufuncs.py::TestQuantityTrigonometricFuncs::test_testexcs[te3] PASSED [ 36%]
+astropy/units/tests/test_quantity_ufuncs.py::TestQuantityTrigonometricFuncs::test_testexcs[te4] PASSED [ 36%]
+astropy/units/tests/test_quantity_ufuncs.py::TestQuantityTrigonometricFuncs::test_testexcs[te5] PASSED [ 37%]
+astropy/units/tests/test_quantity_ufuncs.py::TestQuantityTrigonometricFuncs::test_testexcs[te6] PASSED [ 37%]
+astropy/units/tests/test_quantity_ufuncs.py::TestQuantityTrigonometricFuncs::test_testexcs[te7] PASSED [ 37%]
+astropy/units/tests/test_quantity_ufuncs.py::TestQuantityTrigonometricFuncs::test_testexcs[te8] PASSED [ 38%]
+astropy/units/tests/test_quantity_ufuncs.py::TestQuantityTrigonometricFuncs::test_testexcs[te9] PASSED [ 38%]
+astropy/units/tests/test_quantity_ufuncs.py::TestQuantityTrigonometricFuncs::test_testexcs[te10] PASSED [ 38%]
+astropy/units/tests/test_quantity_ufuncs.py::TestQuantityTrigonometricFuncs::test_testexcs[te11] PASSED [ 38%]
+astropy/units/tests/test_quantity_ufuncs.py::TestQuantityTrigonometricFuncs::test_testwarns[tw0] PASSED [ 39%]
+astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_multiply_scalar PASSED [ 39%]
+astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_multiply_array PASSED [ 39%]
+astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_matmul PASSED [ 40%]
+astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_divide_scalar[divide0] PASSED [ 40%]
+astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_divide_scalar[divide1] PASSED [ 40%]
+astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_divide_array[divide0] PASSED [ 40%]
+astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_divide_array[divide1] PASSED [ 41%]
+astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_floor_divide_remainder_and_divmod PASSED [ 41%]
+astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_sqrt_scalar PASSED [ 41%]
+astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_sqrt_array PASSED [ 42%]
+astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_square_scalar PASSED [ 42%]
+astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_square_array PASSED [ 42%]
+astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_reciprocal_scalar PASSED [ 42%]
+astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_reciprocal_array PASSED [ 43%]
+astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_heaviside_scalar PASSED [ 43%]
+astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_heaviside_array PASSED [ 43%]
+astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_cbrt_scalar[cbrt] PASSED [ 44%]
+astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_cbrt_array[cbrt] PASSED [ 44%]
+astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_power_scalar PASSED [ 44%]
+astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_power_array PASSED [ 44%]
+astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_float_power_array PASSED [ 45%]
+astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_power_array_array PASSED [ 45%]
+astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_power_array_array2 PASSED [ 45%]
+astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_power_array_array3 PASSED [ 46%]
+astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_power_invalid PASSED [ 46%]
+astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_copysign_scalar PASSED [ 46%]
+astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_copysign_array PASSED [ 46%]
+astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_ldexp_scalar PASSED [ 47%]
+astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_ldexp_array PASSED [ 47%]
+astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_ldexp_invalid PASSED [ 47%]
+astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_exp_scalar[exp] PASSED [ 48%]
+astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_exp_scalar[expm1] PASSED [ 48%]
+astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_exp_scalar[exp2] PASSED [ 48%]
+astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_exp_scalar[log] PASSED [ 48%]
+astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_exp_scalar[log2] PASSED [ 49%]
+astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_exp_scalar[log10] PASSED [ 49%]
+astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_exp_scalar[log1p] PASSED [ 49%]
+astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_exp_array[exp] PASSED [ 50%]
+astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_exp_array[expm1] PASSED [ 50%]
+astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_exp_array[exp2] PASSED [ 50%]
+astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_exp_array[log] PASSED [ 51%]
+astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_exp_array[log2] PASSED [ 51%]
+astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_exp_array[log10] PASSED [ 51%]
+astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_exp_array[log1p] PASSED [ 51%]
+astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_exp_invalid_units[exp] PASSED [ 52%]
+astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_exp_invalid_units[expm1] PASSED [ 52%]
+astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_exp_invalid_units[exp2] PASSED [ 52%]
+astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_exp_invalid_units[log] PASSED [ 53%]
+astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_exp_invalid_units[log2] PASSED [ 53%]
+astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_exp_invalid_units[log10] PASSED [ 53%]
+astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_exp_invalid_units[log1p] PASSED [ 53%]
+astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_modf_scalar PASSED [ 54%]
+astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_modf_array PASSED [ 54%]
+astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_frexp_scalar PASSED [ 54%]
+astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_frexp_array PASSED [ 55%]
+astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_frexp_invalid_units PASSED [ 55%]
+astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_dimensionless_twoarg_array[logaddexp] PASSED [ 55%]
+astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_dimensionless_twoarg_array[logaddexp2] PASSED [ 55%]
+astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_dimensionless_twoarg_invalid_units[logaddexp] PASSED [ 56%]
+astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_dimensionless_twoarg_invalid_units[logaddexp2] PASSED [ 56%]
+astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_scalar[absolute] PASSED [ 56%]
+astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_scalar[fabs] PASSED [ 57%]
+astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_scalar[conjugate0] PASSED [ 57%]
+astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_scalar[conjugate1] PASSED [ 57%]
+astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_scalar[negative] PASSED [ 57%]
+astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_scalar[spacing] PASSED [ 58%]
+astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_scalar[rint] PASSED [ 58%]
+astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_scalar[floor] PASSED [ 58%]
+astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_scalar[ceil] PASSED [ 59%]
+astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_scalar[positive] PASSED [ 59%]
+astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_array[absolute] PASSED [ 59%]
+astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_array[conjugate] PASSED [ 59%]
+astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_array[negative] PASSED [ 60%]
+astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_array[rint] PASSED [ 60%]
+astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_array[floor] PASSED [ 60%]
+astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_array[ceil] PASSED [ 61%]
+astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_twoarg_scalar[add] PASSED [ 61%]
+astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_twoarg_scalar[subtract] PASSED [ 61%]
+astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_twoarg_scalar[hypot] PASSED [ 61%]
+astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_twoarg_scalar[maximum] PASSED [ 62%]
+astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_twoarg_scalar[minimum] PASSED [ 62%]
+astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_twoarg_scalar[nextafter] PASSED [ 62%]
+astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_twoarg_scalar[remainder0] PASSED [ 63%]
+astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_twoarg_scalar[remainder1] PASSED [ 63%]
+astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_twoarg_scalar[fmod] PASSED [ 63%]
+astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_twoarg_array[add] PASSED [ 63%]
+astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_twoarg_array[subtract] PASSED [ 64%]
+astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_twoarg_array[hypot] PASSED [ 64%]
+astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_twoarg_array[maximum] PASSED [ 64%]
+astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_twoarg_array[minimum] PASSED [ 65%]
+astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_twoarg_array[nextafter] PASSED [ 65%]
+astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_twoarg_array[remainder0] PASSED [ 65%]
+astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_twoarg_array[remainder1] PASSED [ 65%]
+astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_twoarg_array[fmod] PASSED [ 66%]
+astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_twoarg_one_arbitrary[add-0.0] PASSED [ 66%]
+astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_twoarg_one_arbitrary[subtract-0.0] PASSED [ 66%]
+astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_twoarg_one_arbitrary[hypot-0.0] PASSED [ 67%]
+astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_twoarg_one_arbitrary[maximum-0.0] PASSED [ 67%]
+astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_twoarg_one_arbitrary[minimum-0.0] PASSED [ 67%]
+astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_twoarg_one_arbitrary[nextafter-0.0] PASSED [ 68%]
+astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_twoarg_one_arbitrary[remainder-inf0] PASSED [ 68%]
+astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_twoarg_one_arbitrary[remainder-inf1] PASSED [ 68%]
+astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_twoarg_one_arbitrary[fmod-inf] PASSED [ 68%]
+astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_twoarg_invalid_units[add] PASSED [ 69%]
+astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_twoarg_invalid_units[subtract] PASSED [ 69%]
+astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_twoarg_invalid_units[hypot] PASSED [ 69%]
+astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_twoarg_invalid_units[maximum] PASSED [ 70%]
+astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_twoarg_invalid_units[minimum] PASSED [ 70%]
+astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_twoarg_invalid_units[nextafter] PASSED [ 70%]
+astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_twoarg_invalid_units[remainder0] PASSED [ 70%]
+astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_twoarg_invalid_units[remainder1] PASSED [ 71%]
+astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_twoarg_invalid_units[fmod] PASSED [ 71%]
+astropy/units/tests/test_quantity_ufuncs.py::TestComparisonUfuncs::test_comparison_valid_units[greater] PASSED [ 71%]
+astropy/units/tests/test_quantity_ufuncs.py::TestComparisonUfuncs::test_comparison_valid_units[greater_equal] PASSED [ 72%]
+astropy/units/tests/test_quantity_ufuncs.py::TestComparisonUfuncs::test_comparison_valid_units[less] PASSED [ 72%]
+astropy/units/tests/test_quantity_ufuncs.py::TestComparisonUfuncs::test_comparison_valid_units[less_equal] PASSED [ 72%]
+astropy/units/tests/test_quantity_ufuncs.py::TestComparisonUfuncs::test_comparison_valid_units[not_equal] PASSED [ 72%]
+astropy/units/tests/test_quantity_ufuncs.py::TestComparisonUfuncs::test_comparison_valid_units[equal] PASSED [ 73%]
+astropy/units/tests/test_quantity_ufuncs.py::TestComparisonUfuncs::test_comparison_invalid_units[greater] PASSED [ 73%]
+astropy/units/tests/test_quantity_ufuncs.py::TestComparisonUfuncs::test_comparison_invalid_units[greater_equal] PASSED [ 73%]
+astropy/units/tests/test_quantity_ufuncs.py::TestComparisonUfuncs::test_comparison_invalid_units[less] PASSED [ 74%]
+astropy/units/tests/test_quantity_ufuncs.py::TestComparisonUfuncs::test_comparison_invalid_units[less_equal] PASSED [ 74%]
+astropy/units/tests/test_quantity_ufuncs.py::TestComparisonUfuncs::test_comparison_invalid_units[not_equal] PASSED [ 74%]
+astropy/units/tests/test_quantity_ufuncs.py::TestComparisonUfuncs::test_comparison_invalid_units[equal] PASSED [ 74%]
+astropy/units/tests/test_quantity_ufuncs.py::TestComparisonUfuncs::test_onearg_test_ufuncs[isfinite] PASSED [ 75%]
+astropy/units/tests/test_quantity_ufuncs.py::TestComparisonUfuncs::test_onearg_test_ufuncs[isinf] PASSED [ 75%]
+astropy/units/tests/test_quantity_ufuncs.py::TestComparisonUfuncs::test_onearg_test_ufuncs[isnan] PASSED [ 75%]
+astropy/units/tests/test_quantity_ufuncs.py::TestComparisonUfuncs::test_onearg_test_ufuncs[signbit] PASSED [ 76%]
+astropy/units/tests/test_quantity_ufuncs.py::TestComparisonUfuncs::test_sign PASSED [ 76%]
+astropy/units/tests/test_quantity_ufuncs.py::TestInplaceUfuncs::test_one_argument_ufunc_inplace[1.0] PASSED [ 76%]
+astropy/units/tests/test_quantity_ufuncs.py::TestInplaceUfuncs::test_one_argument_ufunc_inplace[value1] PASSED [ 76%]
+astropy/units/tests/test_quantity_ufuncs.py::TestInplaceUfuncs::test_one_argument_ufunc_inplace_2[1.0] PASSED [ 77%]
+astropy/units/tests/test_quantity_ufuncs.py::TestInplaceUfuncs::test_one_argument_ufunc_inplace_2[value1] PASSED [ 77%]
+astropy/units/tests/test_quantity_ufuncs.py::TestInplaceUfuncs::test_one_argument_two_output_ufunc_inplace[1.0] PASSED [ 77%]
+astropy/units/tests/test_quantity_ufuncs.py::TestInplaceUfuncs::test_one_argument_two_output_ufunc_inplace[value1] PASSED [ 78%]
+astropy/units/tests/test_quantity_ufuncs.py::TestInplaceUfuncs::test_two_argument_ufunc_inplace_1[1.0] PASSED [ 78%]
+astropy/units/tests/test_quantity_ufuncs.py::TestInplaceUfuncs::test_two_argument_ufunc_inplace_1[value1] PASSED [ 78%]
+astropy/units/tests/test_quantity_ufuncs.py::TestInplaceUfuncs::test_two_argument_ufunc_inplace_2[1.0] PASSED [ 78%]
+astropy/units/tests/test_quantity_ufuncs.py::TestInplaceUfuncs::test_two_argument_ufunc_inplace_2[value1] PASSED [ 79%]
+astropy/units/tests/test_quantity_ufuncs.py::TestInplaceUfuncs::test_two_argument_ufunc_inplace_3 PASSED [ 79%]
+astropy/units/tests/test_quantity_ufuncs.py::TestInplaceUfuncs::test_two_argument_two_output_ufunc_inplace[1.0] PASSED [ 79%]
+astropy/units/tests/test_quantity_ufuncs.py::TestInplaceUfuncs::test_two_argument_two_output_ufunc_inplace[value1] PASSED [ 80%]
+astropy/units/tests/test_quantity_ufuncs.py::TestInplaceUfuncs::test_ufunc_inplace_non_contiguous_data PASSED [ 80%]
+astropy/units/tests/test_quantity_ufuncs.py::TestInplaceUfuncs::test_ufunc_inplace_non_standard_dtype PASSED [ 80%]
+astropy/units/tests/test_quantity_ufuncs.py::TestInplaceUfuncs::test_comparison_ufuncs_inplace[equal] PASSED [ 80%]
+astropy/units/tests/test_quantity_ufuncs.py::TestInplaceUfuncs::test_comparison_ufuncs_inplace[greater] PASSED [ 81%]
+astropy/units/tests/test_quantity_ufuncs.py::TestInplaceUfuncs::test_onearg_test_ufuncs_inplace[isfinite] PASSED [ 81%]
+astropy/units/tests/test_quantity_ufuncs.py::TestInplaceUfuncs::test_onearg_test_ufuncs_inplace[signbit] PASSED [ 81%]
+astropy/units/tests/test_quantity_ufuncs.py::TestInplaceUfuncs::test_sign_inplace PASSED [ 82%]
+astropy/units/tests/test_quantity_ufuncs.py::TestInplaceUfuncs::test_ndarray_inplace_op_with_quantity PASSED [ 82%]
+astropy/units/tests/test_quantity_ufuncs.py::TestClip::test_clip_simple PASSED [ 82%]
+astropy/units/tests/test_quantity_ufuncs.py::TestClip::test_clip_unitless_parts PASSED [ 82%]
+astropy/units/tests/test_quantity_ufuncs.py::TestClip::test_clip_dimensionless PASSED [ 83%]
+astropy/units/tests/test_quantity_ufuncs.py::TestClip::test_clip_ndarray PASSED [ 83%]
+astropy/units/tests/test_quantity_ufuncs.py::TestClip::test_clip_quantity_inplace PASSED [ 83%]
+astropy/units/tests/test_quantity_ufuncs.py::TestClip::test_clip_ndarray_dimensionless_output PASSED [ 84%]
+astropy/units/tests/test_quantity_ufuncs.py::TestClip::test_clip_errors PASSED [ 84%]
+astropy/units/tests/test_quantity_ufuncs.py::TestUfuncAt::test_one_argument_ufunc_at PASSED [ 84%]
+astropy/units/tests/test_quantity_ufuncs.py::TestUfuncAt::test_two_argument_ufunc_at PASSED [ 85%]
+astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReduceReduceatAccumulate::test_one_argument_ufunc_reduce_accumulate PASSED [ 85%]
+astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReduceReduceatAccumulate::test_two_argument_ufunc_reduce_accumulate PASSED [ 85%]
+astropy/units/tests/test_quantity_ufuncs.py::TestUfuncOuter::test_one_argument_ufunc_outer PASSED [ 85%]
+astropy/units/tests/test_quantity_ufuncs.py::TestUfuncOuter::test_two_argument_ufunc_outer PASSED [ 86%]
+astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestUnaryUfuncs::test_basic[duck_quantity0-negative] PASSED [ 86%]
+astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestUnaryUfuncs::test_basic[duck_quantity0-absolute] PASSED [ 86%]
+astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestUnaryUfuncs::test_basic[duck_quantity1-negative] PASSED [ 87%]
+astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestUnaryUfuncs::test_basic[duck_quantity1-absolute] PASSED [ 87%]
+astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestUnaryUfuncs::test_full[None-duck_quantity0-negative] PASSED [ 87%]
+astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestUnaryUfuncs::test_full[None-duck_quantity0-absolute] PASSED [ 87%]
+astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestUnaryUfuncs::test_full[None-duck_quantity1-negative] PASSED [ 88%]
+astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestUnaryUfuncs::test_full[None-duck_quantity1-absolute] PASSED [ 88%]
+astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestUnaryUfuncs::test_full[empty-duck_quantity0-negative] PASSED [ 88%]
+astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestUnaryUfuncs::test_full[empty-duck_quantity0-absolute] PASSED [ 89%]
+astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestUnaryUfuncs::test_full[empty-duck_quantity1-negative] PASSED [ 89%]
+astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestUnaryUfuncs::test_full[empty-duck_quantity1-absolute] PASSED [ 89%]
+astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestBinaryUfuncs::test_basic[duck_quantity0-quantity0-add] PASSED [ 89%]
+astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestBinaryUfuncs::test_basic[duck_quantity0-quantity0-multiply] PASSED [ 90%]
+astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestBinaryUfuncs::test_basic[duck_quantity0-quantity0-less] PASSED [ 90%]
+astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestBinaryUfuncs::test_basic[duck_quantity0-quantity1-add] PASSED [ 90%]
+astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestBinaryUfuncs::test_basic[duck_quantity0-quantity1-multiply] PASSED [ 91%]
+astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestBinaryUfuncs::test_basic[duck_quantity0-quantity1-less] PASSED [ 91%]
+astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestBinaryUfuncs::test_basic[duck_quantity1-quantity0-add] PASSED [ 91%]
+astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestBinaryUfuncs::test_basic[duck_quantity1-quantity0-multiply] PASSED [ 91%]
+astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestBinaryUfuncs::test_basic[duck_quantity1-quantity0-less] PASSED [ 92%]
+astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestBinaryUfuncs::test_basic[duck_quantity1-quantity1-add] PASSED [ 92%]
+astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestBinaryUfuncs::test_basic[duck_quantity1-quantity1-multiply] PASSED [ 92%]
+astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestBinaryUfuncs::test_basic[duck_quantity1-quantity1-less] PASSED [ 93%]
+astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestBinaryUfuncs::test_full[None-duck_quantity0-quantity0-add] FAILED [ 93%]
+astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestBinaryUfuncs::test_full[None-duck_quantity0-quantity0-multiply] PASSED [ 93%]
+astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestBinaryUfuncs::test_full[None-duck_quantity0-quantity0-less] FAILED [ 93%]
+astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestBinaryUfuncs::test_full[None-duck_quantity0-quantity1-add] FAILED [ 94%]
+astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestBinaryUfuncs::test_full[None-duck_quantity0-quantity1-multiply] PASSED [ 94%]
+astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestBinaryUfuncs::test_full[None-duck_quantity0-quantity1-less] FAILED [ 94%]
+astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestBinaryUfuncs::test_full[None-duck_quantity1-quantity0-add] FAILED [ 95%]
+astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestBinaryUfuncs::test_full[None-duck_quantity1-quantity0-multiply] PASSED [ 95%]
+astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestBinaryUfuncs::test_full[None-duck_quantity1-quantity0-less] FAILED [ 95%]
+astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestBinaryUfuncs::test_full[None-duck_quantity1-quantity1-add] FAILED [ 95%]
+astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestBinaryUfuncs::test_full[None-duck_quantity1-quantity1-multiply] PASSED [ 96%]
+astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestBinaryUfuncs::test_full[None-duck_quantity1-quantity1-less] FAILED [ 96%]
+astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestBinaryUfuncs::test_full[empty-duck_quantity0-quantity0-add] FAILED [ 96%]
+astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestBinaryUfuncs::test_full[empty-duck_quantity0-quantity0-multiply] FAILED [ 97%]
+astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestBinaryUfuncs::test_full[empty-duck_quantity0-quantity0-less] FAILED [ 97%]
+astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestBinaryUfuncs::test_full[empty-duck_quantity0-quantity1-add] FAILED [ 97%]
+astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestBinaryUfuncs::test_full[empty-duck_quantity0-quantity1-multiply] FAILED [ 97%]
+astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestBinaryUfuncs::test_full[empty-duck_quantity0-quantity1-less] FAILED [ 98%]
+astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestBinaryUfuncs::test_full[empty-duck_quantity1-quantity0-add] FAILED [ 98%]
+astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestBinaryUfuncs::test_full[empty-duck_quantity1-quantity0-multiply] FAILED [ 98%]
+astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestBinaryUfuncs::test_full[empty-duck_quantity1-quantity0-less] FAILED [ 99%]
+astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestBinaryUfuncs::test_full[empty-duck_quantity1-quantity1-add] FAILED [ 99%]
+astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestBinaryUfuncs::test_full[empty-duck_quantity1-quantity1-multiply] FAILED [ 99%]
+astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestBinaryUfuncs::test_full[empty-duck_quantity1-quantity1-less] FAILED [100%]
+
+=================================== FAILURES ===================================
+_ TestUfuncReturnsNotImplemented.TestBinaryUfuncs.test_full[None-duck_quantity0-quantity0-add] _
+astropy/units/tests/test_quantity_ufuncs.py:1409: in test_full
+    result = ufunc(quantity, duck_quantity, out=out)
+astropy/units/quantity.py:670: in __array_ufunc__
+    arrays.append(converter(input_) if converter else input_)
+astropy/units/core.py:1073: in <lambda>
+    return lambda val: scale * _condition_arg(val)
+astropy/units/core.py:2629: in _condition_arg
+    raise ValueError(
+E   ValueError: Value not scalar compatible or convertible to an int, float, or complex array
+_ TestUfuncReturnsNotImplemented.TestBinaryUfuncs.test_full[None-duck_quantity0-quantity0-less] _
+astropy/units/tests/test_quantity_ufuncs.py:1409: in test_full
+    result = ufunc(quantity, duck_quantity, out=out)
+astropy/units/quantity.py:670: in __array_ufunc__
+    arrays.append(converter(input_) if converter else input_)
+astropy/units/core.py:1073: in <lambda>
+    return lambda val: scale * _condition_arg(val)
+astropy/units/core.py:2629: in _condition_arg
+    raise ValueError(
+E   ValueError: Value not scalar compatible or convertible to an int, float, or complex array
+_ TestUfuncReturnsNotImplemented.TestBinaryUfuncs.test_full[None-duck_quantity0-quantity1-add] _
+astropy/units/tests/test_quantity_ufuncs.py:1409: in test_full
+    result = ufunc(quantity, duck_quantity, out=out)
+astropy/units/quantity.py:670: in __array_ufunc__
+    arrays.append(converter(input_) if converter else input_)
+astropy/units/core.py:1073: in <lambda>
+    return lambda val: scale * _condition_arg(val)
+astropy/units/core.py:2629: in _condition_arg
+    raise ValueError(
+E   ValueError: Value not scalar compatible or convertible to an int, float, or complex array
+_ TestUfuncReturnsNotImplemented.TestBinaryUfuncs.test_full[None-duck_quantity0-quantity1-less] _
+astropy/units/tests/test_quantity_ufuncs.py:1409: in test_full
+    result = ufunc(quantity, duck_quantity, out=out)
+astropy/units/quantity.py:670: in __array_ufunc__
+    arrays.append(converter(input_) if converter else input_)
+astropy/units/core.py:1073: in <lambda>
+    return lambda val: scale * _condition_arg(val)
+astropy/units/core.py:2629: in _condition_arg
+    raise ValueError(
+E   ValueError: Value not scalar compatible or convertible to an int, float, or complex array
+_ TestUfuncReturnsNotImplemented.TestBinaryUfuncs.test_full[None-duck_quantity1-quantity0-add] _
+astropy/units/tests/test_quantity_ufuncs.py:1409: in test_full
+    result = ufunc(quantity, duck_quantity, out=out)
+astropy/units/quantity.py:670: in __array_ufunc__
+    arrays.append(converter(input_) if converter else input_)
+astropy/units/core.py:1073: in <lambda>
+    return lambda val: scale * _condition_arg(val)
+astropy/units/core.py:2629: in _condition_arg
+    raise ValueError(
+E   ValueError: Value not scalar compatible or convertible to an int, float, or complex array
+_ TestUfuncReturnsNotImplemented.TestBinaryUfuncs.test_full[None-duck_quantity1-quantity0-less] _
+astropy/units/tests/test_quantity_ufuncs.py:1409: in test_full
+    result = ufunc(quantity, duck_quantity, out=out)
+astropy/units/quantity.py:670: in __array_ufunc__
+    arrays.append(converter(input_) if converter else input_)
+astropy/units/core.py:1073: in <lambda>
+    return lambda val: scale * _condition_arg(val)
+astropy/units/core.py:2629: in _condition_arg
+    raise ValueError(
+E   ValueError: Value not scalar compatible or convertible to an int, float, or complex array
+_ TestUfuncReturnsNotImplemented.TestBinaryUfuncs.test_full[None-duck_quantity1-quantity1-add] _
+astropy/units/tests/test_quantity_ufuncs.py:1409: in test_full
+    result = ufunc(quantity, duck_quantity, out=out)
+astropy/units/quantity.py:670: in __array_ufunc__
+    arrays.append(converter(input_) if converter else input_)
+astropy/units/core.py:1073: in <lambda>
+    return lambda val: scale * _condition_arg(val)
+astropy/units/core.py:2629: in _condition_arg
+    raise ValueError(
+E   ValueError: Value not scalar compatible or convertible to an int, float, or complex array
+_ TestUfuncReturnsNotImplemented.TestBinaryUfuncs.test_full[None-duck_quantity1-quantity1-less] _
+astropy/units/tests/test_quantity_ufuncs.py:1409: in test_full
+    result = ufunc(quantity, duck_quantity, out=out)
+astropy/units/quantity.py:670: in __array_ufunc__
+    arrays.append(converter(input_) if converter else input_)
+astropy/units/core.py:1073: in <lambda>
+    return lambda val: scale * _condition_arg(val)
+astropy/units/core.py:2629: in _condition_arg
+    raise ValueError(
+E   ValueError: Value not scalar compatible or convertible to an int, float, or complex array
+_ TestUfuncReturnsNotImplemented.TestBinaryUfuncs.test_full[empty-duck_quantity0-quantity0-add] _
+astropy/units/tests/test_quantity_ufuncs.py:1409: in test_full
+    result = ufunc(quantity, duck_quantity, out=out)
+astropy/units/quantity.py:652: in __array_ufunc__
+    out_array = check_output(out, unit, inputs, function=function)
+astropy/units/quantity_helper/converters.py:384: in check_output
+    raise UnitTypeError(
+E   astropy.units.core.UnitTypeError: Cannot store quantity with dimension resulting from add function in a non-Quantity instance.
+_ TestUfuncReturnsNotImplemented.TestBinaryUfuncs.test_full[empty-duck_quantity0-quantity0-multiply] _
+astropy/units/tests/test_quantity_ufuncs.py:1409: in test_full
+    result = ufunc(quantity, duck_quantity, out=out)
+astropy/units/quantity.py:652: in __array_ufunc__
+    out_array = check_output(out, unit, inputs, function=function)
+astropy/units/quantity_helper/converters.py:384: in check_output
+    raise UnitTypeError(
+E   astropy.units.core.UnitTypeError: Cannot store quantity with dimension resulting from multiply function in a non-Quantity instance.
+_ TestUfuncReturnsNotImplemented.TestBinaryUfuncs.test_full[empty-duck_quantity0-quantity0-less] _
+astropy/units/tests/test_quantity_ufuncs.py:1409: in test_full
+    result = ufunc(quantity, duck_quantity, out=out)
+astropy/units/quantity.py:670: in __array_ufunc__
+    arrays.append(converter(input_) if converter else input_)
+astropy/units/core.py:1073: in <lambda>
+    return lambda val: scale * _condition_arg(val)
+astropy/units/core.py:2629: in _condition_arg
+    raise ValueError(
+E   ValueError: Value not scalar compatible or convertible to an int, float, or complex array
+_ TestUfuncReturnsNotImplemented.TestBinaryUfuncs.test_full[empty-duck_quantity0-quantity1-add] _
+astropy/units/tests/test_quantity_ufuncs.py:1409: in test_full
+    result = ufunc(quantity, duck_quantity, out=out)
+astropy/units/quantity.py:652: in __array_ufunc__
+    out_array = check_output(out, unit, inputs, function=function)
+astropy/units/quantity_helper/converters.py:384: in check_output
+    raise UnitTypeError(
+E   astropy.units.core.UnitTypeError: Cannot store quantity with dimension resulting from add function in a non-Quantity instance.
+_ TestUfuncReturnsNotImplemented.TestBinaryUfuncs.test_full[empty-duck_quantity0-quantity1-multiply] _
+astropy/units/tests/test_quantity_ufuncs.py:1409: in test_full
+    result = ufunc(quantity, duck_quantity, out=out)
+astropy/units/quantity.py:652: in __array_ufunc__
+    out_array = check_output(out, unit, inputs, function=function)
+astropy/units/quantity_helper/converters.py:384: in check_output
+    raise UnitTypeError(
+E   astropy.units.core.UnitTypeError: Cannot store quantity with dimension resulting from multiply function in a non-Quantity instance.
+_ TestUfuncReturnsNotImplemented.TestBinaryUfuncs.test_full[empty-duck_quantity0-quantity1-less] _
+astropy/units/tests/test_quantity_ufuncs.py:1409: in test_full
+    result = ufunc(quantity, duck_quantity, out=out)
+astropy/units/quantity.py:670: in __array_ufunc__
+    arrays.append(converter(input_) if converter else input_)
+astropy/units/core.py:1073: in <lambda>
+    return lambda val: scale * _condition_arg(val)
+astropy/units/core.py:2629: in _condition_arg
+    raise ValueError(
+E   ValueError: Value not scalar compatible or convertible to an int, float, or complex array
+_ TestUfuncReturnsNotImplemented.TestBinaryUfuncs.test_full[empty-duck_quantity1-quantity0-add] _
+astropy/units/tests/test_quantity_ufuncs.py:1409: in test_full
+    result = ufunc(quantity, duck_quantity, out=out)
+astropy/units/quantity.py:652: in __array_ufunc__
+    out_array = check_output(out, unit, inputs, function=function)
+astropy/units/quantity_helper/converters.py:384: in check_output
+    raise UnitTypeError(
+E   astropy.units.core.UnitTypeError: Cannot store quantity with dimension resulting from add function in a non-Quantity instance.
+_ TestUfuncReturnsNotImplemented.TestBinaryUfuncs.test_full[empty-duck_quantity1-quantity0-multiply] _
+astropy/units/tests/test_quantity_ufuncs.py:1409: in test_full
+    result = ufunc(quantity, duck_quantity, out=out)
+astropy/units/quantity.py:652: in __array_ufunc__
+    out_array = check_output(out, unit, inputs, function=function)
+astropy/units/quantity_helper/converters.py:384: in check_output
+    raise UnitTypeError(
+E   astropy.units.core.UnitTypeError: Cannot store quantity with dimension resulting from multiply function in a non-Quantity instance.
+_ TestUfuncReturnsNotImplemented.TestBinaryUfuncs.test_full[empty-duck_quantity1-quantity0-less] _
+astropy/units/tests/test_quantity_ufuncs.py:1409: in test_full
+    result = ufunc(quantity, duck_quantity, out=out)
+astropy/units/quantity.py:670: in __array_ufunc__
+    arrays.append(converter(input_) if converter else input_)
+astropy/units/core.py:1073: in <lambda>
+    return lambda val: scale * _condition_arg(val)
+astropy/units/core.py:2629: in _condition_arg
+    raise ValueError(
+E   ValueError: Value not scalar compatible or convertible to an int, float, or complex array
+_ TestUfuncReturnsNotImplemented.TestBinaryUfuncs.test_full[empty-duck_quantity1-quantity1-add] _
+astropy/units/tests/test_quantity_ufuncs.py:1409: in test_full
+    result = ufunc(quantity, duck_quantity, out=out)
+astropy/units/quantity.py:652: in __array_ufunc__
+    out_array = check_output(out, unit, inputs, function=function)
+astropy/units/quantity_helper/converters.py:384: in check_output
+    raise UnitTypeError(
+E   astropy.units.core.UnitTypeError: Cannot store quantity with dimension resulting from add function in a non-Quantity instance.
+_ TestUfuncReturnsNotImplemented.TestBinaryUfuncs.test_full[empty-duck_quantity1-quantity1-multiply] _
+astropy/units/tests/test_quantity_ufuncs.py:1409: in test_full
+    result = ufunc(quantity, duck_quantity, out=out)
+astropy/units/quantity.py:652: in __array_ufunc__
+    out_array = check_output(out, unit, inputs, function=function)
+astropy/units/quantity_helper/converters.py:384: in check_output
+    raise UnitTypeError(
+E   astropy.units.core.UnitTypeError: Cannot store quantity with dimension resulting from multiply function in a non-Quantity instance.
+_ TestUfuncReturnsNotImplemented.TestBinaryUfuncs.test_full[empty-duck_quantity1-quantity1-less] _
+astropy/units/tests/test_quantity_ufuncs.py:1409: in test_full
+    result = ufunc(quantity, duck_quantity, out=out)
+astropy/units/quantity.py:670: in __array_ufunc__
+    arrays.append(converter(input_) if converter else input_)
+astropy/units/core.py:1073: in <lambda>
+    return lambda val: scale * _condition_arg(val)
+astropy/units/core.py:2629: in _condition_arg
+    raise ValueError(
+E   ValueError: Value not scalar compatible or convertible to an int, float, or complex array
+=========================== short test summary info ============================
+FAILED astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestBinaryUfuncs::test_full[None-duck_quantity0-quantity0-add]
+FAILED astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestBinaryUfuncs::test_full[None-duck_quantity0-quantity0-less]
+FAILED astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestBinaryUfuncs::test_full[None-duck_quantity0-quantity1-add]
+FAILED astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestBinaryUfuncs::test_full[None-duck_quantity0-quantity1-less]
+FAILED astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestBinaryUfuncs::test_full[None-duck_quantity1-quantity0-add]
+FAILED astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestBinaryUfuncs::test_full[None-duck_quantity1-quantity0-less]
+FAILED astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestBinaryUfuncs::test_full[None-duck_quantity1-quantity1-add]
+FAILED astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestBinaryUfuncs::test_full[None-duck_quantity1-quantity1-less]
+FAILED astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestBinaryUfuncs::test_full[empty-duck_quantity0-quantity0-add]
+FAILED astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestBinaryUfuncs::test_full[empty-duck_quantity0-quantity0-multiply]
+FAILED astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestBinaryUfuncs::test_full[empty-duck_quantity0-quantity0-less]
+FAILED astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestBinaryUfuncs::test_full[empty-duck_quantity0-quantity1-add]
+FAILED astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestBinaryUfuncs::test_full[empty-duck_quantity0-quantity1-multiply]
+FAILED astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestBinaryUfuncs::test_full[empty-duck_quantity0-quantity1-less]
+FAILED astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestBinaryUfuncs::test_full[empty-duck_quantity1-quantity0-add]
+FAILED astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestBinaryUfuncs::test_full[empty-duck_quantity1-quantity0-multiply]
+FAILED astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestBinaryUfuncs::test_full[empty-duck_quantity1-quantity0-less]
+FAILED astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestBinaryUfuncs::test_full[empty-duck_quantity1-quantity1-add]
+FAILED astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestBinaryUfuncs::test_full[empty-duck_quantity1-quantity1-multiply]
+FAILED astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestBinaryUfuncs::test_full[empty-duck_quantity1-quantity1-less]
+============= 20 failed, 322 passed, 4 skipped, 1 xfailed in 2.95s =============
+RESULT {"status": "evaluated", "pytest_exit": 1, "node_aliases": {}, "ftp": {"astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestBinaryUfuncs::test_full[None-duck_quantity0-quantity0-add]": "failed", "astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestBinaryUfuncs::test_full[None-duck_quantity0-quantity0-less]": "failed", "astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestBinaryUfuncs::test_full[None-duck_quantity0-quantity1-add]": "failed", "astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestBinaryUfuncs::test_full[None-duck_quantity0-quantity1-less]": "failed", "astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestBinaryUfuncs::test_full[None-duck_quantity1-quantity0-add]": "failed", "astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestBinaryUfuncs::test_full[None-duck_quantity1-quantity0-less]": "failed", "astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestBinaryUfuncs::test_full[None-duck_quantity1-quantity1-add]": "failed", "astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestBinaryUfuncs::test_full[None-duck_quantity1-quantity1-less]": "failed", "astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestBinaryUfuncs::test_full[empty-duck_quantity0-quantity0-add]": "failed", "astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestBinaryUfuncs::test_full[empty-duck_quantity0-quantity0-multiply]": "failed", "astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestBinaryUfuncs::test_full[empty-duck_quantity0-quantity0-less]": "failed", "astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestBinaryUfuncs::test_full[empty-duck_quantity0-quantity1-add]": "failed", "astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestBinaryUfuncs::test_full[empty-duck_quantity0-quantity1-multiply]": "failed", "astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestBinaryUfuncs::test_full[empty-duck_quantity0-quantity1-less]": "failed", "astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestBinaryUfuncs::test_full[empty-duck_quantity1-quantity0-add]": "failed", "astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestBinaryUfuncs::test_full[empty-duck_quantity1-quantity0-multiply]": "failed", "astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestBinaryUfuncs::test_full[empty-duck_quantity1-quantity0-less]": "failed", "astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestBinaryUfuncs::test_full[empty-duck_quantity1-quantity1-add]": "failed", "astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestBinaryUfuncs::test_full[empty-duck_quantity1-quantity1-multiply]": "failed", "astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestBinaryUfuncs::test_full[empty-duck_quantity1-quantity1-less]": "failed"}, "ptp": {"astropy/units/tests/test_quantity.py::TestQuantityCreation::test_1": "passed", "astropy/units/tests/test_quantity.py::TestQuantityCreation::test_2": "passed", "astropy/units/tests/test_quantity.py::TestQuantityCreation::test_3": "passed", "astropy/units/tests/test_quantity.py::TestQuantityCreation::test_nan_inf": "passed", "astropy/units/tests/test_quantity.py::TestQuantityCreation::test_unit_property": "passed", "astropy/units/tests/test_quantity.py::TestQuantityCreation::test_preserve_dtype": "passed", "astropy/units/tests/test_quantity.py::TestQuantityCreation::test_numpy_style_dtype_inspect": "passed", "astropy/units/tests/test_quantity.py::TestQuantityCreation::test_float_dtype_promotion": "passed", "astropy/units/tests/test_quantity.py::TestQuantityCreation::test_copy": "passed", "astropy/units/tests/test_quantity.py::TestQuantityCreation::test_subok": "passed", "astropy/units/tests/test_quantity.py::TestQuantityCreation::test_order": "passed", "astropy/units/tests/test_quantity.py::TestQuantityCreation::test_ndmin": "passed", "astropy/units/tests/test_quantity.py::TestQuantityCreation::test_non_quantity_with_unit": "passed", "astropy/units/tests/test_quantity.py::TestQuantityCreation::test_creation_via_view": "passed", "astropy/units/tests/test_quantity.py::TestQuantityCreation::test_rshift_warns": "passed", "astropy/units/tests/test_quantity.py::TestQuantityOperations::test_addition": "passed", "astropy/units/tests/test_quantity.py::TestQuantityOperations::test_subtraction": "passed", "astropy/units/tests/test_quantity.py::TestQuantityOperations::test_multiplication": "passed", "astropy/units/tests/test_quantity.py::TestQuantityOperations::test_division": "passed", "astropy/units/tests/test_quantity.py::TestQuantityOperations::test_commutativity": "passed", "astropy/units/tests/test_quantity.py::TestQuantityOperations::test_power": "passed", "astropy/units/tests/test_quantity.py::TestQuantityOperations::test_matrix_multiplication": "passed", "astropy/units/tests/test_quantity.py::TestQuantityOperations::test_unary": "passed", "astropy/units/tests/test_quantity.py::TestQuantityOperations::test_abs": "passed", "astropy/units/tests/test_quantity.py::TestQuantityOperations::test_incompatible_units": "passed", "astropy/units/tests/test_quantity.py::TestQuantityOperations::test_non_number_type": "passed", "astropy/units/tests/test_quantity.py::TestQuantityOperations::test_dimensionless_operations": "passed", "astropy/units/tests/test_quantity.py::TestQuantityOperations::test_complicated_operation": "passed", "astropy/units/tests/test_quantity.py::TestQuantityOperations::test_comparison": "passed", "astropy/units/tests/test_quantity.py::TestQuantityOperations::test_numeric_converters": "passed", "astropy/units/tests/test_quantity.py::TestQuantityOperations::test_array_converters": "passed", "astropy/units/tests/test_quantity.py::test_quantity_conversion": "passed", "astropy/units/tests/test_quantity.py::test_quantity_ilshift": "passed", "astropy/units/tests/test_quantity.py::test_regression_12964": "passed", "astropy/units/tests/test_quantity.py::test_quantity_value_views": "passed", "astropy/units/tests/test_quantity.py::test_quantity_conversion_with_equiv": "passed", "astropy/units/tests/test_quantity.py::test_quantity_conversion_equivalency_passed_on": "passed", "astropy/units/tests/test_quantity.py::test_self_equivalency": "passed", "astropy/units/tests/test_quantity.py::test_si": "passed", "astropy/units/tests/test_quantity.py::test_cgs": "passed", "astropy/units/tests/test_quantity.py::TestQuantityComparison::test_quantity_equality": "passed", "astropy/units/tests/test_quantity.py::TestQuantityComparison::test_quantity_equality_array": "passed", "astropy/units/tests/test_quantity.py::TestQuantityComparison::test_quantity_comparison": "passed", "astropy/units/tests/test_quantity.py::TestQuantityDisplay::test_dimensionless_quantity_repr": "passed", "astropy/units/tests/test_quantity.py::TestQuantityDisplay::test_dimensionless_quantity_str": "passed", "astropy/units/tests/test_quantity.py::TestQuantityDisplay::test_dimensionless_quantity_format": "passed", "astropy/units/tests/test_quantity.py::TestQuantityDisplay::test_scalar_quantity_str": "passed", "astropy/units/tests/test_quantity.py::TestQuantityDisplay::test_scalar_quantity_repr": "passed", "astropy/units/tests/test_quantity.py::TestQuantityDisplay::test_array_quantity_str": "passed", "astropy/units/tests/test_quantity.py::TestQuantityDisplay::test_array_quantity_repr": "passed", "astropy/units/tests/test_quantity.py::TestQuantityDisplay::test_scalar_quantity_format": "passed", "astropy/units/tests/test_quantity.py::TestQuantityDisplay::test_uninitialized_unit_format": "passed", "astropy/units/tests/test_quantity.py::TestQuantityDisplay::test_to_string": "passed", "astropy/units/tests/test_quantity.py::TestQuantityDisplay::test_repr_latex": "passed", "astropy/units/tests/test_quantity.py::test_decompose": "passed", "astropy/units/tests/test_quantity.py::test_decompose_regression": "passed", "astropy/units/tests/test_quantity.py::test_arrays": "passed", "astropy/units/tests/test_quantity.py::test_array_indexing_slicing": "passed", "astropy/units/tests/test_quantity.py::test_array_setslice": "passed", "astropy/units/tests/test_quantity.py::test_inverse_quantity": "passed", "astropy/units/tests/test_quantity.py::test_quantity_mutability": "passed", "astropy/units/tests/test_quantity.py::test_quantity_initialized_with_quantity": "passed", "astropy/units/tests/test_quantity.py::test_quantity_string_unit": "passed", "astropy/units/tests/test_quantity.py::test_quantity_invalid_unit_string": "passed", "astropy/units/tests/test_quantity.py::test_implicit_conversion": "passed", "astropy/units/tests/test_quantity.py::test_implicit_conversion_autocomplete": "passed", "astropy/units/tests/test_quantity.py::test_quantity_iterability": "passed", "astropy/units/tests/test_quantity.py::test_copy": "passed", "astropy/units/tests/test_quantity.py::test_deepcopy": "passed", "astropy/units/tests/test_quantity.py::test_equality_numpy_scalar": "passed", "astropy/units/tests/test_quantity.py::test_quantity_pickelability": "passed", "astropy/units/tests/test_quantity.py::test_quantity_initialisation_from_string": "passed", "astropy/units/tests/test_quantity.py::test_unsupported": "passed", "astropy/units/tests/test_quantity.py::test_unit_identity": "passed", "astropy/units/tests/test_quantity.py::test_quantity_to_view": "passed", "astropy/units/tests/test_quantity.py::test_quantity_tuple_power": "passed", "astropy/units/tests/test_quantity.py::test_quantity_fraction_power": "passed", "astropy/units/tests/test_quantity.py::test_quantity_from_table": "passed", "astropy/units/tests/test_quantity.py::test_assign_slice_with_quantity_like": "passed", "astropy/units/tests/test_quantity.py::test_insert": "passed", "astropy/units/tests/test_quantity.py::test_repr_array_of_quantity": "passed", "astropy/units/tests/test_quantity.py::TestSpecificTypeQuantity::test_creation": "passed", "astropy/units/tests/test_quantity.py::TestSpecificTypeQuantity::test_view": "passed", "astropy/units/tests/test_quantity.py::TestSpecificTypeQuantity::test_operation_precedence_and_fallback": "passed", "astropy/units/tests/test_quantity.py::test_unit_class_override": "passed", "astropy/units/tests/test_quantity.py::TestQuantityMimics::test_mimic_input[QuantityMimic]": "passed", "astropy/units/tests/test_quantity.py::TestQuantityMimics::test_mimic_input[QuantityMimic2]": "passed", "astropy/units/tests/test_quantity.py::TestQuantityMimics::test_mimic_setting[QuantityMimic]": "passed", "astropy/units/tests/test_quantity.py::TestQuantityMimics::test_mimic_setting[QuantityMimic2]": "passed", "astropy/units/tests/test_quantity.py::TestQuantityMimics::test_mimic_function_unit": "passed", "astropy/units/tests/test_quantity.py::test_masked_quantity_str_repr": "passed", "astropy/units/tests/test_quantity.py::TestQuantitySubclassAboveAndBelow::test_setup": "passed", "astropy/units/tests/test_quantity.py::TestQuantitySubclassAboveAndBelow::test_attr_propagation": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestUfuncHelpers::test_coverage": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestUfuncHelpers::test_scipy_registered": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestUfuncHelpers::test_removal_addition": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestQuantityTrigonometricFuncs::test_testcases[tc0]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestQuantityTrigonometricFuncs::test_testcases[tc1]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestQuantityTrigonometricFuncs::test_testcases[tc2]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestQuantityTrigonometricFuncs::test_testcases[tc3]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestQuantityTrigonometricFuncs::test_testcases[tc4]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestQuantityTrigonometricFuncs::test_testcases[tc5]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestQuantityTrigonometricFuncs::test_testcases[tc6]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestQuantityTrigonometricFuncs::test_testcases[tc7]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestQuantityTrigonometricFuncs::test_testcases[tc8]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestQuantityTrigonometricFuncs::test_testcases[tc9]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestQuantityTrigonometricFuncs::test_testcases[tc10]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestQuantityTrigonometricFuncs::test_testcases[tc11]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestQuantityTrigonometricFuncs::test_testcases[tc12]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestQuantityTrigonometricFuncs::test_testcases[tc13]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestQuantityTrigonometricFuncs::test_testcases[tc14]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestQuantityTrigonometricFuncs::test_testcases[tc15]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestQuantityTrigonometricFuncs::test_testcases[tc16]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestQuantityTrigonometricFuncs::test_testcases[tc17]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestQuantityTrigonometricFuncs::test_testcases[tc18]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestQuantityTrigonometricFuncs::test_testcases[tc19]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestQuantityTrigonometricFuncs::test_testcases[tc20]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestQuantityTrigonometricFuncs::test_testcases[tc21]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestQuantityTrigonometricFuncs::test_testexcs[te0]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestQuantityTrigonometricFuncs::test_testexcs[te1]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestQuantityTrigonometricFuncs::test_testexcs[te2]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestQuantityTrigonometricFuncs::test_testexcs[te3]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestQuantityTrigonometricFuncs::test_testexcs[te4]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestQuantityTrigonometricFuncs::test_testexcs[te5]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestQuantityTrigonometricFuncs::test_testexcs[te6]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestQuantityTrigonometricFuncs::test_testexcs[te7]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestQuantityTrigonometricFuncs::test_testexcs[te8]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestQuantityTrigonometricFuncs::test_testexcs[te9]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestQuantityTrigonometricFuncs::test_testexcs[te10]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestQuantityTrigonometricFuncs::test_testexcs[te11]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestQuantityTrigonometricFuncs::test_testwarns[tw0]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_multiply_scalar": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_multiply_array": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_matmul": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_divide_scalar[divide0]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_divide_scalar[divide1]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_divide_array[divide0]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_divide_array[divide1]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_floor_divide_remainder_and_divmod": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_sqrt_scalar": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_sqrt_array": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_square_scalar": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_square_array": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_reciprocal_scalar": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_reciprocal_array": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_heaviside_scalar": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_heaviside_array": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_cbrt_scalar[cbrt]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_cbrt_array[cbrt]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_power_scalar": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_power_array": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_float_power_array": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_power_array_array": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_power_array_array2": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_power_array_array3": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_power_invalid": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_copysign_scalar": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_copysign_array": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_ldexp_scalar": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_ldexp_array": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_ldexp_invalid": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_exp_scalar[exp]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_exp_scalar[expm1]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_exp_scalar[exp2]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_exp_scalar[log]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_exp_scalar[log2]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_exp_scalar[log10]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_exp_scalar[log1p]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_exp_array[exp]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_exp_array[expm1]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_exp_array[exp2]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_exp_array[log]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_exp_array[log2]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_exp_array[log10]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_exp_array[log1p]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_exp_invalid_units[exp]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_exp_invalid_units[expm1]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_exp_invalid_units[exp2]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_exp_invalid_units[log]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_exp_invalid_units[log2]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_exp_invalid_units[log10]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_exp_invalid_units[log1p]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_modf_scalar": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_modf_array": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_frexp_scalar": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_frexp_array": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_frexp_invalid_units": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_dimensionless_twoarg_array[logaddexp]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_dimensionless_twoarg_array[logaddexp2]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_dimensionless_twoarg_invalid_units[logaddexp]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestQuantityMathFuncs::test_dimensionless_twoarg_invalid_units[logaddexp2]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_scalar[absolute]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_scalar[fabs]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_scalar[conjugate0]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_scalar[conjugate1]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_scalar[negative]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_scalar[spacing]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_scalar[rint]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_scalar[floor]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_scalar[ceil]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_scalar[positive]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_array[absolute]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_array[conjugate]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_array[negative]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_array[rint]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_array[floor]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_array[ceil]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_twoarg_scalar[add]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_twoarg_scalar[subtract]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_twoarg_scalar[hypot]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_twoarg_scalar[maximum]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_twoarg_scalar[minimum]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_twoarg_scalar[nextafter]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_twoarg_scalar[remainder0]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_twoarg_scalar[remainder1]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_twoarg_scalar[fmod]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_twoarg_array[add]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_twoarg_array[subtract]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_twoarg_array[hypot]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_twoarg_array[maximum]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_twoarg_array[minimum]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_twoarg_array[nextafter]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_twoarg_array[remainder0]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_twoarg_array[remainder1]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_twoarg_array[fmod]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_twoarg_one_arbitrary[add-0.0]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_twoarg_one_arbitrary[subtract-0.0]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_twoarg_one_arbitrary[hypot-0.0]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_twoarg_one_arbitrary[maximum-0.0]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_twoarg_one_arbitrary[minimum-0.0]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_twoarg_one_arbitrary[nextafter-0.0]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_twoarg_one_arbitrary[remainder-inf0]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_twoarg_one_arbitrary[remainder-inf1]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_twoarg_one_arbitrary[fmod-inf]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_twoarg_invalid_units[add]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_twoarg_invalid_units[subtract]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_twoarg_invalid_units[hypot]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_twoarg_invalid_units[maximum]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_twoarg_invalid_units[minimum]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_twoarg_invalid_units[nextafter]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_twoarg_invalid_units[remainder0]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_twoarg_invalid_units[remainder1]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestInvariantUfuncs::test_invariant_twoarg_invalid_units[fmod]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestComparisonUfuncs::test_comparison_valid_units[greater]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestComparisonUfuncs::test_comparison_valid_units[greater_equal]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestComparisonUfuncs::test_comparison_valid_units[less]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestComparisonUfuncs::test_comparison_valid_units[less_equal]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestComparisonUfuncs::test_comparison_valid_units[not_equal]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestComparisonUfuncs::test_comparison_valid_units[equal]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestComparisonUfuncs::test_comparison_invalid_units[greater]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestComparisonUfuncs::test_comparison_invalid_units[greater_equal]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestComparisonUfuncs::test_comparison_invalid_units[less]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestComparisonUfuncs::test_comparison_invalid_units[less_equal]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestComparisonUfuncs::test_comparison_invalid_units[not_equal]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestComparisonUfuncs::test_comparison_invalid_units[equal]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestComparisonUfuncs::test_onearg_test_ufuncs[isfinite]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestComparisonUfuncs::test_onearg_test_ufuncs[isinf]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestComparisonUfuncs::test_onearg_test_ufuncs[isnan]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestComparisonUfuncs::test_onearg_test_ufuncs[signbit]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestComparisonUfuncs::test_sign": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestInplaceUfuncs::test_one_argument_ufunc_inplace[1.0]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestInplaceUfuncs::test_one_argument_ufunc_inplace[value1]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestInplaceUfuncs::test_one_argument_ufunc_inplace_2[1.0]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestInplaceUfuncs::test_one_argument_ufunc_inplace_2[value1]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestInplaceUfuncs::test_one_argument_two_output_ufunc_inplace[1.0]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestInplaceUfuncs::test_one_argument_two_output_ufunc_inplace[value1]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestInplaceUfuncs::test_two_argument_ufunc_inplace_1[1.0]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestInplaceUfuncs::test_two_argument_ufunc_inplace_1[value1]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestInplaceUfuncs::test_two_argument_ufunc_inplace_2[1.0]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestInplaceUfuncs::test_two_argument_ufunc_inplace_2[value1]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestInplaceUfuncs::test_two_argument_ufunc_inplace_3": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestInplaceUfuncs::test_two_argument_two_output_ufunc_inplace[1.0]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestInplaceUfuncs::test_two_argument_two_output_ufunc_inplace[value1]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestInplaceUfuncs::test_ufunc_inplace_non_contiguous_data": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestInplaceUfuncs::test_ufunc_inplace_non_standard_dtype": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestInplaceUfuncs::test_comparison_ufuncs_inplace[equal]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestInplaceUfuncs::test_comparison_ufuncs_inplace[greater]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestInplaceUfuncs::test_onearg_test_ufuncs_inplace[isfinite]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestInplaceUfuncs::test_onearg_test_ufuncs_inplace[signbit]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestInplaceUfuncs::test_sign_inplace": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestInplaceUfuncs::test_ndarray_inplace_op_with_quantity": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestClip::test_clip_simple": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestClip::test_clip_unitless_parts": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestClip::test_clip_dimensionless": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestClip::test_clip_ndarray": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestClip::test_clip_quantity_inplace": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestClip::test_clip_ndarray_dimensionless_output": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestClip::test_clip_errors": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestUfuncAt::test_one_argument_ufunc_at": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestUfuncAt::test_two_argument_ufunc_at": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReduceReduceatAccumulate::test_one_argument_ufunc_reduce_accumulate": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReduceReduceatAccumulate::test_two_argument_ufunc_reduce_accumulate": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestUfuncOuter::test_one_argument_ufunc_outer": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestUfuncOuter::test_two_argument_ufunc_outer": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestUnaryUfuncs::test_basic[duck_quantity0-negative]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestUnaryUfuncs::test_basic[duck_quantity0-absolute]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestUnaryUfuncs::test_basic[duck_quantity1-negative]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestUnaryUfuncs::test_basic[duck_quantity1-absolute]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestUnaryUfuncs::test_full[None-duck_quantity0-negative]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestUnaryUfuncs::test_full[None-duck_quantity0-absolute]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestUnaryUfuncs::test_full[None-duck_quantity1-negative]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestUnaryUfuncs::test_full[None-duck_quantity1-absolute]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestUnaryUfuncs::test_full[empty-duck_quantity0-negative]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestUnaryUfuncs::test_full[empty-duck_quantity0-absolute]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestUnaryUfuncs::test_full[empty-duck_quantity1-negative]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestUnaryUfuncs::test_full[empty-duck_quantity1-absolute]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestBinaryUfuncs::test_basic[duck_quantity0-quantity0-add]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestBinaryUfuncs::test_basic[duck_quantity0-quantity0-multiply]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestBinaryUfuncs::test_basic[duck_quantity0-quantity0-less]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestBinaryUfuncs::test_basic[duck_quantity0-quantity1-add]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestBinaryUfuncs::test_basic[duck_quantity0-quantity1-multiply]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestBinaryUfuncs::test_basic[duck_quantity0-quantity1-less]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestBinaryUfuncs::test_basic[duck_quantity1-quantity0-add]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestBinaryUfuncs::test_basic[duck_quantity1-quantity0-multiply]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestBinaryUfuncs::test_basic[duck_quantity1-quantity0-less]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestBinaryUfuncs::test_basic[duck_quantity1-quantity1-add]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestBinaryUfuncs::test_basic[duck_quantity1-quantity1-multiply]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestBinaryUfuncs::test_basic[duck_quantity1-quantity1-less]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestBinaryUfuncs::test_full[None-duck_quantity0-quantity0-multiply]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestBinaryUfuncs::test_full[None-duck_quantity0-quantity1-multiply]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestBinaryUfuncs::test_full[None-duck_quantity1-quantity0-multiply]": "passed", "astropy/units/tests/test_quantity_ufuncs.py::TestUfuncReturnsNotImplemented::TestBinaryUfuncs::test_full[None-duck_quantity1-quantity1-multiply]": "passed"}, "resolved": false}

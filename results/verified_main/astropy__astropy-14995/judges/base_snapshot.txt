@@ -1,0 +1,211 @@
+# astropy/_dev/scm_version.py
+# Try to use setuptools_scm to get the current version; this is only used
+# in development installations from the git repository.
+import os.path as pth
+
+try:
+    from setuptools_scm import get_version
+
+    version = get_version(root=pth.join("..", ".."), relative_to=__file__)
+except Exception:
+    raise ImportError("setuptools_scm broken or not installed")
+
+# astropy/constants/constant.py
+# Licensed under a 3-clause BSD style license - see LICENSE.rst
+
+import functools
+import types
+import warnings
+
+import numpy as np
+
+from astropy.units.core import Unit, UnitsError
+from astropy.units.quantity import Quantity
+from astropy.utils import lazyproperty
+from astropy.utils.exceptions import AstropyUserWarning
+
+__all__ = ["Constant", "EMConstant"]
+
+
+class ConstantMeta(type):
+    """Metaclass for `~astropy.constants.Constant`. The primary purpose of this
+    is to wrap the double-underscore methods of `~astropy.units.Quantity`
+    which is the superclass of `~astropy.constants.Constant`.
+
+    In particular this wraps the operator overloads such as `__add__` to
+    prevent their use with constants such as ``e`` from being used in
+    expressions without specifying a system.  The wrapper checks to see if the
+    constant is listed (by name) in ``Constant._has_incompatible_units``, a set
+    of those constants that are defined in different systems of units are
+    physically incompatible.  It also performs this check on each `Constant` if
+    it hasn't already been performed (the check is deferred until the
+    `Constant` is actually used in an expression to speed up import times,
+    among other reasons).
+    """
+
+    def __new__(mcls, name, bases, d):
+        def wrap(meth):
+            @functools.wraps(meth)
+            def wrapper(self, *args, **kwargs):
+                name_lower = self.name.lower()
+                instances = self._registry[name_lower]
+                if not self._checked_units:
+                    for inst in instances.values():
+                        try:
+                            self.unit.to(inst.unit)
+                        except UnitsError:
+                            self._has_incompatible_units.add(name_lower)
+                    self._checked_units = True
+
+                if not self.system and name_lower in self._has_incompatib
+# astropy/coordinates/erfa_astrom.py
+# Licensed under a 3-clause BSD style license - see LICENSE.rst
+"""
+This module contains a helper function to fill erfa.astrom struct and a
+ScienceState, which allows to speed up coordinate transformations at the
+expense of accuracy.
+"""
+import warnings
+
+import erfa
+import numpy as np
+
+import astropy.units as u
+from astropy.time import Time
+from astropy.utils.exceptions import AstropyWarning
+from astropy.utils.state import ScienceState
+
+from .builtin_frames.utils import (
+    get_cip,
+    get_jd12,
+    get_polar_motion,
+    pav2pv,
+    prepare_earth_position_vel,
+)
+from .matrix_utilities import rotation_matrix
+
+__all__ = []
+
+
+class ErfaAstrom:
+    """
+    The default provider for astrometry values.
+    A utility class to extract the necessary arguments for
+    erfa functions from frame attributes, call the corresponding
+    erfa functions and return the astrom object.
+    """
+
+    @staticmethod
+    def apco(frame_or_coord):
+        """
+        Wrapper for ``erfa.apco``, used in conversions AltAz <-> ICRS and CIRS <-> ICRS.
+
+        Parameters
+        ----------
+        frame_or_coord : ``astropy.coordinates.BaseCoordinateFrame`` or ``astropy.coordinates.SkyCoord``
+            Frame or coordinate instance in the corresponding frame
+            for which to calculate the calculate the astrom values.
+            For this function, an AltAz or CIRS frame is expected.
+        """
+        lon, lat, height = frame_or_coord.location.to_geodetic("WGS84")
+        obstime = frame_or_coord.obstime
+
+        jd1_tt, jd2_tt = get_jd12(obstime, "tt")
+        xp, yp = get_polar_motion(obstime)
+        sp = erfa.sp00(jd1_tt, jd2_tt)
+        x, y, s = get_cip(jd1_tt, jd2_tt)
+        era = erfa.era00(*get_jd12(obstime, "ut1"))
+        earth_pv, earth_heliocentric = prepare_earth_position_vel(obstime)
+
+        # refraction constants
+        if hasattr(frame_or_coord, "pressure"):
+        
+# astropy/coordinates/errors.py
+# Licensed under a 3-clause BSD style license - see LICENSE.rst
+
+"""This module defines custom errors and exceptions used in astropy.coordinates.
+"""
+
+from astropy.utils.exceptions import AstropyWarning
+
+__all__ = [
+    "RangeError",
+    "BoundsError",
+    "IllegalHourError",
+    "IllegalMinuteError",
+    "IllegalSecondError",
+    "ConvertError",
+    "IllegalHourWarning",
+    "IllegalMinuteWarning",
+    "IllegalSecondWarning",
+    "UnknownSiteException",
+]
+
+
+class RangeError(ValueError):
+    """
+    Raised when some part of an angle is out of its valid range.
+    """
+
+
+class BoundsError(RangeError):
+    """
+    Raised when an angle is outside of its user-specified bounds.
+    """
+
+
+class IllegalHourError(RangeError):
+    """
+    Raised when an hour value is not in the range [0,24).
+
+    Parameters
+    ----------
+    hour : int, float
+
+    Examples
+    --------
+    .. code-block:: python
+
+        if not 0 <= hr < 24:
+           raise IllegalHourError(hour)
+    """
+
+    def __init__(self, hour):
+        self.hour = hour
+
+    def __str__(self):
+        return (
+            f"An invalid value for 'hours' was found ('{self.hour}'); must be in the"
+            " range [0,24)."
+        )
+
+
+class IllegalHourWarning(AstropyWarning):
+    """
+    Raised when an hour value is 24.
+
+    Parameters
+    ----------
+    hour : int, float
+    """
+
+    def __init__(self, hour, alternativeactionstr=None):
+        self.hour = hour
+        self.alternativeactionstr = alternativeactionstr
+
+    def __str__(self):
+        message = (
+            f"'hour' was found  to be '{self.hour}', which is not in range (-24, 24)."
+        )
+        if self.alternativeactionstr is not None:
+            message += " " + self.alternativeactionstr
+        return message
+
+
+class IllegalMinuteError(RangeError):
+    """
+    Raised when an minute value is not in the range [0,60].
+
+    Parameters
+    ----------
+  

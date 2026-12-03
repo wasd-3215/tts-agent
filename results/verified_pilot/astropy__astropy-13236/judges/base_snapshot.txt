@@ -1,0 +1,252 @@
+# astropy/table/ndarray_mixin.py
+# Licensed under a 3-clause BSD style license - see LICENSE.rst
+
+import numpy as np
+
+from astropy.utils.data_info import ParentDtypeInfo
+
+
+class NdarrayMixinInfo(ParentDtypeInfo):
+    _represent_as_dict_primary_data = 'data'
+
+    def _represent_as_dict(self):
+        """Represent Column as a dict that can be serialized."""
+        col = self._parent
+        out = {'data': col.view(np.ndarray)}
+        return out
+
+    def _construct_from_dict(self, map):
+        """Construct Column from ``map``."""
+        data = map.pop('data')
+        out = self._parent_cls(data, **map)
+        return out
+
+
+class NdarrayMixin(np.ndarray):
+    """
+    Mixin column class to allow storage of arbitrary numpy
+    ndarrays within a Table.  This is a subclass of numpy.ndarray
+    and has the same initialization options as ``np.array()``.
+    """
+    info = NdarrayMixinInfo()
+
+    def __new__(cls, obj, *args, **kwargs):
+        self = np.array(obj, *args, **kwargs).view(cls)
+        if 'info' in getattr(obj, '__dict__', ()):
+            self.info = obj.info
+        return self
+
+    def __array_finalize__(self, obj):
+        if obj is None:
+            return
+
+        if callable(super().__array_finalize__):
+            super().__array_finalize__(obj)
+
+        # Self was created from template (e.g. obj[slice] or (obj * 2))
+        # or viewcast e.g. obj.view(Column).  In either case we want to
+        # init Column attributes for self from obj if possible.
+        if 'info' in getattr(obj, '__dict__', ()):
+            self.info = obj.info
+
+    def __reduce__(self):
+        # patch to pickle NdArrayMixin objects (ndarray subclasses), see
+        # http://www.mail-archive.com/numpy-discussion@scipy.org/msg02446.html
+
+        object_state = list(super().__reduce__())
+        object_state[2] = (object_state[2], self.__dict__)
+        return tuple(object_state)
+
+    def __setstate__(self, state):
+
+# astropy/table/column.py
+# Licensed under a 3-clause BSD style license - see LICENSE.rst
+
+import itertools
+import warnings
+import weakref
+
+from copy import deepcopy
+
+import numpy as np
+from numpy import ma
+
+from astropy.units import Unit, Quantity, StructuredUnit
+from astropy.utils.console import color_print
+from astropy.utils.metadata import MetaData
+from astropy.utils.data_info import BaseColumnInfo, dtype_info_name
+from astropy.utils.misc import dtype_bytes_or_chars
+from . import groups
+from . import pprint
+
+# These "shims" provide __getitem__ implementations for Column and MaskedColumn
+from ._column_mixins import _ColumnGetitemShim, _MaskedColumnGetitemShim
+
+# Create a generic TableFormatter object for use by bare columns with no
+# parent table.
+FORMATTER = pprint.TableFormatter()
+
+
+class StringTruncateWarning(UserWarning):
+    """
+    Warning class for when a string column is assigned a value
+    that gets truncated because the base (numpy) string length
+    is too short.
+
+    This does not inherit from AstropyWarning because we want to use
+    stacklevel=2 to show the user where the issue occurred in their code.
+    """
+    pass
+
+
+# Always emit this warning, not just the first instance
+warnings.simplefilter('always', StringTruncateWarning)
+
+
+def _auto_names(n_cols):
+    from . import conf
+    return [str(conf.auto_colname).format(i) for i in range(n_cols)]
+
+
+# list of one and two-dimensional comparison functions, which sometimes return
+# a Column class and sometimes a plain array. Used in __array_wrap__ to ensure
+# they only return plain (masked) arrays (see #1446 and #1685)
+_comparison_functions = set(
+    [np.greater, np.greater_equal, np.less, np.less_equal,
+     np.not_equal, np.equal,
+     np.isfinite, np.isinf, np.isnan, np.sign, np.signbit])
+
+
+def col_copy(col, copy_indices=True):
+    """
+    Mixin-safe version of Column.copy() (with copy_data=True).
+
+    Parameters
+    ---------
+# astropy/table/np_utils.py
+"""
+High-level operations for numpy structured arrays.
+
+Some code and inspiration taken from numpy.lib.recfunctions.join_by().
+Redistribution license restrictions apply.
+"""
+
+import collections
+from collections import OrderedDict, Counter
+from collections.abc import Sequence
+
+import numpy as np
+
+__all__ = ['TableMergeError']
+
+
+class TableMergeError(ValueError):
+    pass
+
+
+def get_col_name_map(arrays, common_names, uniq_col_name='{col_name}_{table_name}',
+                     table_names=None):
+    """
+    Find the column names mapping when merging the list of structured ndarrays
+    ``arrays``.  It is assumed that col names in ``common_names`` are to be
+    merged into a single column while the rest will be uniquely represented
+    in the output.  The args ``uniq_col_name`` and ``table_names`` specify
+    how to rename columns in case of conflicts.
+
+    Returns a dict mapping each output column name to the input(s).  This takes the form
+    {outname : (col_name_0, col_name_1, ...), ... }.  For key columns all of input names
+    will be present, while for the other non-key columns the value will be (col_name_0,
+    None, ..) or (None, col_name_1, ..) etc.
+    """
+
+    col_name_map = collections.defaultdict(lambda: [None] * len(arrays))
+    col_name_list = []
+
+    if table_names is None:
+        table_names = [str(ii + 1) for ii in range(len(arrays))]
+
+    for idx, array in enumerate(arrays):
+        table_name = table_names[idx]
+        for name in array.dtype.names:
+            out_name = name
+
+            if name in common_names:
+                # If name is in the list of common_names then insert into
+                # the column name list, but just once.
+                if name not in col_name_list:
+                    col_name_list.append(name)
+            else:
+                # If name is not one of the common column outputs, and it collides
+                # wi
+# astropy/table/sorted_array.py
+# Licensed under a 3-clause BSD style license - see LICENSE.rst
+import numpy as np
+
+
+def _searchsorted(array, val, side='left'):
+    '''
+    Call np.searchsorted or use a custom binary
+    search if necessary.
+    '''
+    if hasattr(array, 'searchsorted'):
+        return array.searchsorted(val, side=side)
+    # Python binary search
+    begin = 0
+    end = len(array)
+    while begin < end:
+        mid = (begin + end) // 2
+        if val > array[mid]:
+            begin = mid + 1
+        elif val < array[mid]:
+            end = mid
+        elif side == 'right':
+            begin = mid + 1
+        else:
+            end = mid
+    return begin
+
+
+class SortedArray:
+    '''
+    Implements a sorted array container using
+    a list of numpy arrays.
+
+    Parameters
+    ----------
+    data : Table
+        Sorted columns of the original table
+    row_index : Column object
+        Row numbers corresponding to data columns
+    unique : bool
+        Whether the values of the index must be unique.
+        Defaults to False.
+    '''
+
+    def __init__(self, data, row_index, unique=False):
+        self.data = data
+        self.row_index = row_index
+        self.num_cols = len(getattr(data, 'colnames', []))
+        self.unique = unique
+
+    @property
+    def cols(self):
+        return list(self.data.columns.values())
+
+    def add(self, key, row):
+        '''
+        Add a new entry to the sorted array.
+
+        Parameters
+        ----------
+        key : tuple
+            Column values at the given row
+        row : int
+            Row number
+        '''
+        pos = self.find_pos(key, row)  # first >= key
+
+        if self.unique and 0 <= pos < len(self.row_index) and \
+           all(self.data[pos][i] == key[i] for i in range(len(key))):
+            # already exists
+            raise ValueError(f'Cannot add duplicate value "{key}" in a unique index')
+        self.data.insert_row(pos, ke

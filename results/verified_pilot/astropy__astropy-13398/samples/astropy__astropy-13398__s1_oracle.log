@@ -1,0 +1,178 @@
+<frozen importlib._bootstrap>:228: RuntimeWarning: numpy.ndarray size changed, may indicate binary incompatibility. Expected 80 from C header, got 96 from PyObject
+Internet access disabled
+============================= test session starts ==============================
+platform linux -- Python 3.9.20, pytest-7.4.0, pluggy-1.3.0 -- /opt/miniconda3/envs/testbed/bin/python
+cachedir: .pytest_cache
+
+Running tests with Astropy version 5.2.dev287+g6500928dc.d20260813.
+Running tests in astropy/coordinates/tests/test_intermediate_transformations.py.
+
+Date: 2026-11-22T07:19:45
+
+Platform: Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35
+
+Executable: /opt/miniconda3/envs/testbed/bin/python
+
+Full Python Version: 
+3.9.20 (main, Oct  3 2024, 07:27:41) 
+[GCC 11.2.0]
+
+encodings: sys: utf-8, locale: UTF-8, filesystem: utf-8
+byteorder: little
+float info: dig: 15, mant_dig: 15
+
+Package versions: 
+Numpy: 1.25.2
+Scipy: not available
+Matplotlib: not available
+h5py: not available
+Pandas: not available
+PyERFA: 2.0.0.3
+Cython: not available
+Scikit-image: not available
+asdf: not available
+pyarrow: not available
+
+Using Astropy options: remote_data: none.
+
+hypothesis profile 'ci' -> database=None, deadline=None, print_blob=True, derandomize=True
+ARCH_ON_CI: undefined
+IS_CRON: undefined
+
+rootdir: /testbed
+configfile: setup.cfg
+plugins: arraydiff-0.5.0, astropy-header-0.2.2, openfiles-0.5.0, mock-3.11.1, remotedata-0.4.0, astropy-0.10.0, cov-4.1.0, xdist-3.3.1, doctestplus-1.0.0, filter-subpackage-0.1.2, hypothesis-6.46.7
+collecting ... collected 76 items
+
+astropy/coordinates/tests/test_intermediate_transformations.py::test_icrs_cirs FAILED [  1%]
+astropy/coordinates/tests/test_intermediate_transformations.py::test_icrs_gcrs[icoo0] PASSED [  2%]
+astropy/coordinates/tests/test_intermediate_transformations.py::test_icrs_gcrs[icoo1] PASSED [  3%]
+astropy/coordinates/tests/test_intermediate_transformations.py::test_icrs_gcrs_dist_diff[gframe0] PASSED [  5%]
+astropy/coordinates/tests/test_intermediate_transformations.py::test_icrs_gcrs_dist_diff[gframe1] PASSED [  6%]
+astropy/coordinates/tests/test_intermediate_transformations.py::test_cirs_to_altaz PASSED [  7%]
+astropy/coordinates/tests/test_intermediate_transformations.py::test_cirs_to_hadec PASSED [  9%]
+astropy/coordinates/tests/test_intermediate_transformations.py::test_itrs_topo_to_altaz_with_refraction FAILED [ 10%]
+astropy/coordinates/tests/test_intermediate_transformations.py::test_itrs_topo_to_hadec_with_refraction FAILED [ 11%]
+astropy/coordinates/tests/test_intermediate_transformations.py::test_gcrs_itrs PASSED [ 13%]
+astropy/coordinates/tests/test_intermediate_transformations.py::test_cirs_itrs PASSED [ 14%]
+astropy/coordinates/tests/test_intermediate_transformations.py::test_cirs_itrs_topo FAILED [ 15%]
+astropy/coordinates/tests/test_intermediate_transformations.py::test_gcrs_cirs PASSED [ 17%]
+astropy/coordinates/tests/test_intermediate_transformations.py::test_gcrs_altaz PASSED [ 18%]
+astropy/coordinates/tests/test_intermediate_transformations.py::test_gcrs_hadec PASSED [ 19%]
+astropy/coordinates/tests/test_intermediate_transformations.py::test_precessed_geocentric PASSED [ 21%]
+astropy/coordinates/tests/test_intermediate_transformations.py::test_precessed_geocentric_different_obstime PASSED [ 22%]
+astropy/coordinates/tests/test_intermediate_transformations.py::test_gcrs_altaz_sunish[testframe0] PASSED [ 23%]
+astropy/coordinates/tests/test_intermediate_transformations.py::test_gcrs_altaz_sunish[testframe1] PASSED [ 25%]
+astropy/coordinates/tests/test_intermediate_transformations.py::test_gcrs_altaz_sunish[testframe2] PASSED [ 26%]
+astropy/coordinates/tests/test_intermediate_transformations.py::test_gcrs_altaz_sunish[testframe3] PASSED [ 27%]
+astropy/coordinates/tests/test_intermediate_transformations.py::test_gcrs_altaz_sunish[testframe4] PASSED [ 28%]
+astropy/coordinates/tests/test_intermediate_transformations.py::test_gcrs_altaz_moonish[testframe0] PASSED [ 30%]
+astropy/coordinates/tests/test_intermediate_transformations.py::test_gcrs_altaz_moonish[testframe1] PASSED [ 31%]
+astropy/coordinates/tests/test_intermediate_transformations.py::test_gcrs_altaz_moonish[testframe2] PASSED [ 32%]
+astropy/coordinates/tests/test_intermediate_transformations.py::test_gcrs_altaz_moonish[testframe3] PASSED [ 34%]
+astropy/coordinates/tests/test_intermediate_transformations.py::test_gcrs_altaz_moonish[testframe4] PASSED [ 35%]
+astropy/coordinates/tests/test_intermediate_transformations.py::test_gcrs_altaz_bothroutes[testframe0] PASSED [ 36%]
+astropy/coordinates/tests/test_intermediate_transformations.py::test_gcrs_altaz_bothroutes[testframe1] PASSED [ 38%]
+astropy/coordinates/tests/test_intermediate_transformations.py::test_gcrs_altaz_bothroutes[testframe2] PASSED [ 39%]
+astropy/coordinates/tests/test_intermediate_transformations.py::test_gcrs_altaz_bothroutes[testframe3] PASSED [ 40%]
+astropy/coordinates/tests/test_intermediate_transformations.py::test_gcrs_altaz_bothroutes[testframe4] PASSED [ 42%]
+astropy/coordinates/tests/test_intermediate_transformations.py::test_cirs_altaz_moonish[testframe0] PASSED [ 43%]
+astropy/coordinates/tests/test_intermediate_transformations.py::test_cirs_altaz_moonish[testframe1] PASSED [ 44%]
+astropy/coordinates/tests/test_intermediate_transformations.py::test_cirs_altaz_moonish[testframe2] PASSED [ 46%]
+astropy/coordinates/tests/test_intermediate_transformations.py::test_cirs_altaz_moonish[testframe3] PASSED [ 47%]
+astropy/coordinates/tests/test_intermediate_transformations.py::test_cirs_altaz_moonish[testframe4] PASSED [ 48%]
+astropy/coordinates/tests/test_intermediate_transformations.py::test_cirs_altaz_nodist[testframe0] PASSED [ 50%]
+astropy/coordinates/tests/test_intermediate_transformations.py::test_cirs_altaz_nodist[testframe1] PASSED [ 51%]
+astropy/coordinates/tests/test_intermediate_transformations.py::test_cirs_altaz_nodist[testframe2] PASSED [ 52%]
+astropy/coordinates/tests/test_intermediate_transformations.py::test_cirs_altaz_nodist[testframe3] PASSED [ 53%]
+astropy/coordinates/tests/test_intermediate_transformations.py::test_cirs_altaz_nodist[testframe4] PASSED [ 55%]
+astropy/coordinates/tests/test_intermediate_transformations.py::test_cirs_icrs_moonish[testframe0] PASSED [ 56%]
+astropy/coordinates/tests/test_intermediate_transformations.py::test_cirs_icrs_moonish[testframe1] PASSED [ 57%]
+astropy/coordinates/tests/test_intermediate_transformations.py::test_cirs_icrs_moonish[testframe2] PASSED [ 59%]
+astropy/coordinates/tests/test_intermediate_transformations.py::test_cirs_icrs_moonish[testframe3] PASSED [ 60%]
+astropy/coordinates/tests/test_intermediate_transformations.py::test_cirs_icrs_moonish[testframe4] PASSED [ 61%]
+astropy/coordinates/tests/test_intermediate_transformations.py::test_gcrs_icrs_moonish[testframe0] PASSED [ 63%]
+astropy/coordinates/tests/test_intermediate_transformations.py::test_gcrs_icrs_moonish[testframe1] PASSED [ 64%]
+astropy/coordinates/tests/test_intermediate_transformations.py::test_gcrs_icrs_moonish[testframe2] PASSED [ 65%]
+astropy/coordinates/tests/test_intermediate_transformations.py::test_gcrs_icrs_moonish[testframe3] PASSED [ 67%]
+astropy/coordinates/tests/test_intermediate_transformations.py::test_gcrs_icrs_moonish[testframe4] PASSED [ 68%]
+astropy/coordinates/tests/test_intermediate_transformations.py::test_icrs_gcrscirs_sunish[testframe0] PASSED [ 69%]
+astropy/coordinates/tests/test_intermediate_transformations.py::test_icrs_gcrscirs_sunish[testframe1] PASSED [ 71%]
+astropy/coordinates/tests/test_intermediate_transformations.py::test_icrs_gcrscirs_sunish[testframe2] PASSED [ 72%]
+astropy/coordinates/tests/test_intermediate_transformations.py::test_icrs_gcrscirs_sunish[testframe3] PASSED [ 73%]
+astropy/coordinates/tests/test_intermediate_transformations.py::test_icrs_gcrscirs_sunish[testframe4] PASSED [ 75%]
+astropy/coordinates/tests/test_intermediate_transformations.py::test_icrs_altaz_moonish[testframe0] PASSED [ 76%]
+astropy/coordinates/tests/test_intermediate_transformations.py::test_icrs_altaz_moonish[testframe1] PASSED [ 77%]
+astropy/coordinates/tests/test_intermediate_transformations.py::test_icrs_altaz_moonish[testframe2] PASSED [ 78%]
+astropy/coordinates/tests/test_intermediate_transformations.py::test_icrs_altaz_moonish[testframe3] PASSED [ 80%]
+astropy/coordinates/tests/test_intermediate_transformations.py::test_icrs_altaz_moonish[testframe4] PASSED [ 81%]
+astropy/coordinates/tests/test_intermediate_transformations.py::test_gcrs_self_transform_closeby PASSED [ 82%]
+astropy/coordinates/tests/test_intermediate_transformations.py::test_teme_itrf PASSED [ 84%]
+astropy/coordinates/tests/test_intermediate_transformations.py::test_precessedgeocentric_loopback PASSED [ 85%]
+astropy/coordinates/tests/test_intermediate_transformations.py::test_teme_loopback PASSED [ 86%]
+astropy/coordinates/tests/test_intermediate_transformations.py::test_earth_orientation_table SKIPPED [ 88%]
+astropy/coordinates/tests/test_intermediate_transformations.py::test_ephemerides SKIPPED [ 89%]
+astropy/coordinates/tests/test_intermediate_transformations.py::test_tete_transforms PASSED [ 90%]
+astropy/coordinates/tests/test_intermediate_transformations.py::test_straight_overhead PASSED [ 92%]
+astropy/coordinates/tests/test_intermediate_transformations.py::test_itrs_straight_overhead FAILED [ 93%]
+astropy/coordinates/tests/test_intermediate_transformations.py::test_aa_hd_high_precision SKIPPED [ 94%]
+astropy/coordinates/tests/test_intermediate_transformations.py::test_aa_high_precision_nodata PASSED [ 96%]
+astropy/coordinates/tests/test_intermediate_transformations.py::TestGetLocationGCRS::test_get_gcrs_posvel PASSED [ 97%]
+astropy/coordinates/tests/test_intermediate_transformations.py::TestGetLocationGCRS::test_tete_quick PASSED [ 98%]
+astropy/coordinates/tests/test_intermediate_transformations.py::TestGetLocationGCRS::test_cirs_quick PASSED [100%]
+
+=================================== FAILURES ===================================
+________________________________ test_icrs_cirs ________________________________
+astropy/coordinates/tests/test_intermediate_transformations.py:49: in test_icrs_cirs
+    cirsnod = inod.transform_to(cframe1)  # uses the default time
+astropy/coordinates/baseframe.py:1202: in transform_to
+    return trans(self, new_frame)
+astropy/coordinates/transformations.py:1478: in __call__
+    curr_coord = t(curr_coord, curr_toframe)
+astropy/coordinates/transformations.py:1079: in __call__
+    return supcall(fromcoord, toframe)
+astropy/coordinates/builtin_frames/icrs_cirs_transforms.py:35: in icrs_to_cirs
+    astrom = erfa_astrom.get().apco(cirs_frame)
+astropy/coordinates/erfa_astrom.py:50: in apco
+    xp, yp = get_polar_motion(obstime)
+astropy/coordinates/builtin_frames/utils.py:47: in get_polar_motion
+    xp, yp, status = iers_table.pm_xy(time, return_status=True)
+astropy/utils/iers/iers.py:365: in pm_xy
+    return self._interpolate(jd1, jd2, ['PM_x', 'PM_y'],
+astropy/utils/iers/iers.py:392: in _interpolate
+    mjd, utc = self.mjd_utc(jd1, jd2)
+astropy/utils/iers/iers.py:271: in mjd_utc
+    mjd = np.floor(jd1 - MJD_ZERO + jd2)
+E   TypeError: unsupported operand type(s) for -: 'Time' and 'float'
+___________________ test_itrs_topo_to_altaz_with_refraction ____________________
+astropy/coordinates/tests/test_intermediate_transformations.py:207: in test_itrs_topo_to_altaz_with_refraction
+    itrs_frame = ITRS(location=loc)
+astropy/coordinates/baseframe.py:319: in __init__
+    raise TypeError(
+E   TypeError: Coordinate frame ITRS got unexpected keywords: ['location']
+___________________ test_itrs_topo_to_hadec_with_refraction ____________________
+astropy/coordinates/tests/test_intermediate_transformations.py:262: in test_itrs_topo_to_hadec_with_refraction
+    itrs_frame = ITRS(location=loc)
+astropy/coordinates/baseframe.py:319: in __init__
+    raise TypeError(
+E   TypeError: Coordinate frame ITRS got unexpected keywords: ['location']
+_____________________________ test_cirs_itrs_topo ______________________________
+astropy/coordinates/tests/test_intermediate_transformations.py:359: in test_cirs_itrs_topo
+    cirs2 = cirs.transform_to(ITRS(location=loc)).transform_to(cirs)
+astropy/coordinates/baseframe.py:319: in __init__
+    raise TypeError(
+E   TypeError: Coordinate frame ITRS got unexpected keywords: ['location']
+_________________________ test_itrs_straight_overhead __________________________
+astropy/coordinates/tests/test_intermediate_transformations.py:957: in test_itrs_straight_overhead
+    itrs_topo = ITRS(itrs_repr, obstime=t, location=home)
+astropy/coordinates/baseframe.py:319: in __init__
+    raise TypeError(
+E   TypeError: Coordinate frame ITRS got unexpected keywords: ['location']
+=========================== short test summary info ============================
+FAILED astropy/coordinates/tests/test_intermediate_transformations.py::test_icrs_cirs
+FAILED astropy/coordinates/tests/test_intermediate_transformations.py::test_itrs_topo_to_altaz_with_refraction
+FAILED astropy/coordinates/tests/test_intermediate_transformations.py::test_itrs_topo_to_hadec_with_refraction
+FAILED astropy/coordinates/tests/test_intermediate_transformations.py::test_cirs_itrs_topo
+FAILED astropy/coordinates/tests/test_intermediate_transformations.py::test_itrs_straight_overhead
+=================== 5 failed, 68 passed, 3 skipped in 2.01s ====================
+RESULT {"status": "evaluated", "pytest_exit": 1, "node_aliases": {}, "ftp": {"astropy/coordinates/tests/test_intermediate_transformations.py::test_itrs_topo_to_altaz_with_refraction": "failed", "astropy/coordinates/tests/test_intermediate_transformations.py::test_itrs_topo_to_hadec_with_refraction": "failed", "astropy/coordinates/tests/test_intermediate_transformations.py::test_cirs_itrs_topo": "failed", "astropy/coordinates/tests/test_intermediate_transformations.py::test_itrs_straight_overhead": "failed"}, "ptp": {"astropy/coordinates/tests/test_intermediate_transformations.py::test_icrs_gcrs[icoo0]": "passed", "astropy/coordinates/tests/test_intermediate_transformations.py::test_icrs_gcrs[icoo1]": "passed", "astropy/coordinates/tests/test_intermediate_transformations.py::test_icrs_gcrs_dist_diff[gframe0]": "passed", "astropy/coordinates/tests/test_intermediate_transformations.py::test_icrs_gcrs_dist_diff[gframe1]": "passed", "astropy/coordinates/tests/test_intermediate_transformations.py::test_cirs_to_altaz": "passed", "astropy/coordinates/tests/test_intermediate_transformations.py::test_cirs_to_hadec": "passed", "astropy/coordinates/tests/test_intermediate_transformations.py::test_gcrs_itrs": "passed", "astropy/coordinates/tests/test_intermediate_transformations.py::test_cirs_itrs": "passed", "astropy/coordinates/tests/test_intermediate_transformations.py::test_gcrs_cirs": "passed", "astropy/coordinates/tests/test_intermediate_transformations.py::test_gcrs_altaz": "passed", "astropy/coordinates/tests/test_intermediate_transformations.py::test_gcrs_hadec": "passed", "astropy/coordinates/tests/test_intermediate_transformations.py::test_precessed_geocentric": "passed", "astropy/coordinates/tests/test_intermediate_transformations.py::test_precessed_geocentric_different_obstime": "passed", "astropy/coordinates/tests/test_intermediate_transformations.py::test_gcrs_altaz_sunish[testframe0]": "passed", "astropy/coordinates/tests/test_intermediate_transformations.py::test_gcrs_altaz_sunish[testframe1]": "passed", "astropy/coordinates/tests/test_intermediate_transformations.py::test_gcrs_altaz_sunish[testframe2]": "passed", "astropy/coordinates/tests/test_intermediate_transformations.py::test_gcrs_altaz_sunish[testframe3]": "passed", "astropy/coordinates/tests/test_intermediate_transformations.py::test_gcrs_altaz_sunish[testframe4]": "passed", "astropy/coordinates/tests/test_intermediate_transformations.py::test_gcrs_altaz_moonish[testframe0]": "passed", "astropy/coordinates/tests/test_intermediate_transformations.py::test_gcrs_altaz_moonish[testframe1]": "passed", "astropy/coordinates/tests/test_intermediate_transformations.py::test_gcrs_altaz_moonish[testframe2]": "passed", "astropy/coordinates/tests/test_intermediate_transformations.py::test_gcrs_altaz_moonish[testframe3]": "passed", "astropy/coordinates/tests/test_intermediate_transformations.py::test_gcrs_altaz_moonish[testframe4]": "passed", "astropy/coordinates/tests/test_intermediate_transformations.py::test_gcrs_altaz_bothroutes[testframe0]": "passed", "astropy/coordinates/tests/test_intermediate_transformations.py::test_gcrs_altaz_bothroutes[testframe1]": "passed", "astropy/coordinates/tests/test_intermediate_transformations.py::test_gcrs_altaz_bothroutes[testframe2]": "passed", "astropy/coordinates/tests/test_intermediate_transformations.py::test_gcrs_altaz_bothroutes[testframe3]": "passed", "astropy/coordinates/tests/test_intermediate_transformations.py::test_gcrs_altaz_bothroutes[testframe4]": "passed", "astropy/coordinates/tests/test_intermediate_transformations.py::test_cirs_altaz_moonish[testframe0]": "passed", "astropy/coordinates/tests/test_intermediate_transformations.py::test_cirs_altaz_moonish[testframe1]": "passed", "astropy/coordinates/tests/test_intermediate_transformations.py::test_cirs_altaz_moonish[testframe2]": "passed", "astropy/coordinates/tests/test_intermediate_transformations.py::test_cirs_altaz_moonish[testframe3]": "passed", "astropy/coordinates/tests/test_intermediate_transformations.py::test_cirs_altaz_moonish[testframe4]": "passed", "astropy/coordinates/tests/test_intermediate_transformations.py::test_cirs_altaz_nodist[testframe0]": "passed", "astropy/coordinates/tests/test_intermediate_transformations.py::test_cirs_altaz_nodist[testframe1]": "passed", "astropy/coordinates/tests/test_intermediate_transformations.py::test_cirs_altaz_nodist[testframe2]": "passed", "astropy/coordinates/tests/test_intermediate_transformations.py::test_cirs_altaz_nodist[testframe3]": "passed", "astropy/coordinates/tests/test_intermediate_transformations.py::test_cirs_altaz_nodist[testframe4]": "passed", "astropy/coordinates/tests/test_intermediate_transformations.py::test_cirs_icrs_moonish[testframe0]": "passed", "astropy/coordinates/tests/test_intermediate_transformations.py::test_cirs_icrs_moonish[testframe1]": "passed", "astropy/coordinates/tests/test_intermediate_transformations.py::test_cirs_icrs_moonish[testframe2]": "passed", "astropy/coordinates/tests/test_intermediate_transformations.py::test_cirs_icrs_moonish[testframe3]": "passed", "astropy/coordinates/tests/test_intermediate_transformations.py::test_cirs_icrs_moonish[testframe4]": "passed", "astropy/coordinates/tests/test_intermediate_transformations.py::test_gcrs_icrs_moonish[testframe0]": "passed", "astropy/coordinates/tests/test_intermediate_transformations.py::test_gcrs_icrs_moonish[testframe1]": "passed", "astropy/coordinates/tests/test_intermediate_transformations.py::test_gcrs_icrs_moonish[testframe2]": "passed", "astropy/coordinates/tests/test_intermediate_transformations.py::test_gcrs_icrs_moonish[testframe3]": "passed", "astropy/coordinates/tests/test_intermediate_transformations.py::test_gcrs_icrs_moonish[testframe4]": "passed", "astropy/coordinates/tests/test_intermediate_transformations.py::test_icrs_gcrscirs_sunish[testframe0]": "passed", "astropy/coordinates/tests/test_intermediate_transformations.py::test_icrs_gcrscirs_sunish[testframe1]": "passed", "astropy/coordinates/tests/test_intermediate_transformations.py::test_icrs_gcrscirs_sunish[testframe2]": "passed", "astropy/coordinates/tests/test_intermediate_transformations.py::test_icrs_gcrscirs_sunish[testframe3]": "passed", "astropy/coordinates/tests/test_intermediate_transformations.py::test_icrs_gcrscirs_sunish[testframe4]": "passed", "astropy/coordinates/tests/test_intermediate_transformations.py::test_icrs_altaz_moonish[testframe0]": "passed", "astropy/coordinates/tests/test_intermediate_transformations.py::test_icrs_altaz_moonish[testframe1]": "passed", "astropy/coordinates/tests/test_intermediate_transformations.py::test_icrs_altaz_moonish[testframe2]": "passed", "astropy/coordinates/tests/test_intermediate_transformations.py::test_icrs_altaz_moonish[testframe3]": "passed", "astropy/coordinates/tests/test_intermediate_transformations.py::test_icrs_altaz_moonish[testframe4]": "passed", "astropy/coordinates/tests/test_intermediate_transformations.py::test_gcrs_self_transform_closeby": "passed", "astropy/coordinates/tests/test_intermediate_transformations.py::test_teme_itrf": "passed", "astropy/coordinates/tests/test_intermediate_transformations.py::test_precessedgeocentric_loopback": "passed", "astropy/coordinates/tests/test_intermediate_transformations.py::test_teme_loopback": "passed", "astropy/coordinates/tests/test_intermediate_transformations.py::test_tete_transforms": "passed", "astropy/coordinates/tests/test_intermediate_transformations.py::test_straight_overhead": "passed", "astropy/coordinates/tests/test_intermediate_transformations.py::test_aa_high_precision_nodata": "passed", "astropy/coordinates/tests/test_intermediate_transformations.py::TestGetLocationGCRS::test_get_gcrs_posvel": "passed", "astropy/coordinates/tests/test_intermediate_transformations.py::TestGetLocationGCRS::test_tete_quick": "passed", "astropy/coordinates/tests/test_intermediate_transformations.py::TestGetLocationGCRS::test_cirs_quick": "passed"}, "resolved": false}

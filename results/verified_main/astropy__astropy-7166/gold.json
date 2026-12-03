@@ -1,0 +1,23 @@
+{
+  "status": "evaluated",
+  "pytest_exit": 0,
+  "node_aliases": {},
+  "ftp": {
+    "astropy/utils/tests/test_misc.py::test_inherit_docstrings": "passed"
+  },
+  "ptp": {
+    "astropy/utils/tests/test_misc.py::test_isiterable": "passed",
+    "astropy/utils/tests/test_misc.py::test_signal_number_to_name_no_failure": "passed",
+    "astropy/utils/tests/test_misc.py::test_skip_hidden": "passed",
+    "astropy/utils/tests/test_misc.py::test_JsonCustomEncoder": "passed",
+    "astropy/utils/tests/test_misc.py::test_check_broadcast": "passed",
+    "astropy/utils/tests/test_misc.py::test_dtype_bytes_or_chars": "passed"
+  },
+  "resolved": true,
+  "instance_id": "astropy__astropy-7166",
+  "control": "gold",
+  "base_commit": "26d147868f8a891a6009a25cd6a8576d2e1bd747",
+  "image": "swebench/sweb.eval.x86_64.astropy_1776_astropy-7166:latest",
+  "container_exit": 0,
+  "image_id": "sha256:4b46c92697326df9440868e8990289755954dd739a1ff27a4ad1371da6a63ce2"
+}

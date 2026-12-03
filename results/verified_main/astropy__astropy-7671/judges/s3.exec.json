@@ -1,0 +1,7 @@
+{
+  "fingerprint": "a37913fc9a7683384648f588c6cb0211b96c50baa51a1fe18895c879cba8d964",
+  "model": "kimi-k3.1-pro",
+  "reply": "```python\nimport types\n\nimport pytest\n\nfrom astropy.utils import minversion\n\n\ndef make_module(version):\n    module = types.ModuleType(\"fake_package\")\n    module.__version__ = version\n    return module\n\n\ndef test_minversion_compares_release_with_dev_requirement():\n    module = make_module(\"1.14.3\")\n\n    assert minversion(module, \"1.14dev\") is True\n    assert minversion(module, \"1.14dev\", inclusive=False) is True\n\n\ndef test_minversion_rejects_older_release_for_dev_requirement():\n    module = make_module(\"1.13.9\")\n\n    assert minversion(module, \"1.14dev\") is False\n    assert minversion(module, \"1.14dev\", inclusive=False) is False\n\n\ndef test_minversion_handles_equal_dev_versions():\n    module = make_module(\"1.14dev\")\n\n    assert minversion(module, \"1.14dev\") is True\n    assert minversion(module, \"1.14dev\", inclusive=False) is False\n\n\n@pytest.mark.parametrize(\"inclusive, expected\", [(True, True), (False, False)])\ndef test_minversion_respects_inclusive_for_equal_releases(inclusive, expected):\n    module = make_module(\"1.14.3\")\n\n    assert minversion(module, \"1.14.3\", inclusive=inclusive) is expected\n```",
+  "input_tokens": 648,
+  "output_tokens": 1005
+}

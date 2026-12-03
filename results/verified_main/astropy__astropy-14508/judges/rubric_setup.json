@@ -1,0 +1,7 @@
+{
+  "fingerprint": "f099bbc317d1003d80ecdcdcd4ba281525b2d3cf9caa5b40c52195460dbebdcf",
+  "model": "kimi-k3.1-pro",
+  "reply": "- Constructing `fits.Card(\"HIERARCH ESO IFM CL RADIUS\", 0.009125, \"[m] radius arround actuator to avoid\")` produces a card containing `0.009125` and the complete, untruncated comment, without a comment-truncation warning.\n- Floating-point values use Python’s shortest round-trippable string representation when that representation fits within the 20-character FITS value field, rather than being unnecessarily expanded by `.16G` formatting.\n- Every formatted floating-point value still round-trips to the same numeric value when the card is parsed again.\n- Values whose shortest representation exceeds 20 characters continue to use a fallback format that fits the available field without raising an exception or producing an invalid card.\n- Existing FITS formatting conventions are preserved, including adding `.0` to whole-valued floats when necessary and using valid FITS exponent notation.\n- Formatting of non-floating-point values, complex values, strings, booleans, and undefined values remains unchanged.\n- Cards read from existing FITS files retain their original images when unmodified, and the new formatting does not alter unrelated card serialization or comment-padding behavior.",
+  "input_tokens": 2800,
+  "output_tokens": 546
+}

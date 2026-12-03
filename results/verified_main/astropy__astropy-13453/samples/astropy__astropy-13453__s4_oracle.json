@@ -1,0 +1,26 @@
+{
+  "status": "evaluated",
+  "pytest_exit": 1,
+  "node_aliases": {},
+  "ftp": {
+    "astropy/io/ascii/tests/test_html.py::test_write_table_formatted_columns": "failed"
+  },
+  "ptp": {
+    "astropy/io/ascii/tests/test_html.py::test_listwriter": "passed",
+    "astropy/io/ascii/tests/test_html.py::test_htmlinputter_no_bs4": "passed",
+    "astropy/io/ascii/tests/test_html.py::test_multicolumn_write": "passed",
+    "astropy/io/ascii/tests/test_html.py::test_write_no_multicols": "passed",
+    "astropy/io/ascii/tests/test_html.py::test_write_table_html_fill_values": "passed",
+    "astropy/io/ascii/tests/test_html.py::test_write_table_html_fill_values_optional_columns": "passed",
+    "astropy/io/ascii/tests/test_html.py::test_write_table_html_fill_values_masked": "passed",
+    "astropy/io/ascii/tests/test_html.py::test_multicolumn_table_html_fill_values": "passed",
+    "astropy/io/ascii/tests/test_html.py::test_multi_column_write_table_html_fill_values_masked": "passed"
+  },
+  "resolved": false,
+  "instance_id": "astropy__astropy-13453",
+  "control": "astropy__astropy-13453__s4_oracle",
+  "base_commit": "19cc80471739bcb67b7e8099246b391c355023ee",
+  "image": "swebench/sweb.eval.x86_64.astropy_1776_astropy-13453:latest",
+  "container_exit": 0,
+  "image_id": "sha256:466329fbdcabb164b2fd24ae50a32f456366e53d29bee24899a604d0cab272d3"
+}

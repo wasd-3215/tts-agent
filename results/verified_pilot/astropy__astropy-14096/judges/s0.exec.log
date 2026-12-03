@@ -1,0 +1,27 @@
+F.FF.                                                                    [100%]
+=================================== FAILURES ===================================
+____________________ test_subclass_attribute_error_message _____________________
+/tmp/tmpoga24w1q/test_generated.py:20: in test_subclass_attribute_error_message
+    assert 'random_attr' in str(excinfo.value)
+E   assert 'random_attr' in "'custom_coord' object has no attribute 'prop'"
+E    +  where "'custom_coord' object has no attribute 'prop'" = str(AttributeError("'custom_coord' object has no attribute 'prop'"))
+E    +    where AttributeError("'custom_coord' object has no attribute 'prop'") = <ExceptionInfo AttributeError("'custom_coord' object has no attribute 'prop'") tblen=2>.value
+_________________________ test_nested_attribute_access _________________________
+/tmp/tmpoga24w1q/test_generated.py:52: in test_nested_attribute_access
+    assert 'nonexistent' in str(excinfo.value)
+E   assert 'nonexistent' in "'custom_coord' object has no attribute 'nested_prop'"
+E    +  where "'custom_coord' object has no attribute 'nested_prop'" = str(AttributeError("'custom_coord' object has no attribute 'nested_prop'"))
+E    +    where AttributeError("'custom_coord' object has no attribute 'nested_prop'") = <ExceptionInfo AttributeError("'custom_coord' object has no attribute 'nested_prop'") tblen=2>.value
+________________ test_multiple_properties_with_different_errors ________________
+/tmp/tmpoga24w1q/test_generated.py:71: in test_multiple_properties_with_different_errors
+    assert 'attr1' in str(excinfo1.value)
+E   assert 'attr1' in "'custom_coord' object has no attribute 'prop1'"
+E    +  where "'custom_coord' object has no attribute 'prop1'" = str(AttributeError("'custom_coord' object has no attribute 'prop1'"))
+E    +    where AttributeError("'custom_coord' object has no attribute 'prop1'") = <ExceptionInfo AttributeError("'custom_coord' object has no attribute 'prop1'") tblen=2>.value
+--------------- generated xml file: /tmp/tmpoga24w1q/report.xml ----------------
+=========================== short test summary info ============================
+FAILED ../tmp/tmpoga24w1q/test_generated.py::test_subclass_attribute_error_message
+FAILED ../tmp/tmpoga24w1q/test_generated.py::test_nested_attribute_access - a...
+FAILED ../tmp/tmpoga24w1q/test_generated.py::test_multiple_properties_with_different_errors
+3 failed, 2 passed in 0.71s
+VERDICT {"score": 0.4, "passed": 2, "cases": 5, "exit": 1}

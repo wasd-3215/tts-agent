@@ -1,0 +1,52 @@
+diff --git a/astropy/utils/misc.py b/astropy/utils/misc.py
+index de3fb01d1..698280417 100644
+--- a/astropy/utils/misc.py
++++ b/astropy/utils/misc.py
+@@ -497,8 +497,8 @@ def did_you_mean(s, candidates, n=3, cutoff=0.8, fix=None):
+ class InheritDocstrings(type):
+     """
+     This metaclass makes methods of a class automatically have their
+-    docstrings filled in from the methods they override in the base
+-    class.
++    docstrings filled in from the methods (or properties) they override
++    in the base class.
+ 
+     If the class uses multiple inheritance, the docstring will be
+     chosen from the first class in the bases list, in the same way as
+@@ -528,7 +528,7 @@ class InheritDocstrings(type):
+                 not key.startswith('_'))
+ 
+         for key, val in dct.items():
+-            if (inspect.isfunction(val) and
++            if ((inspect.isfunction(val) or isinstance(val, property)) and
+                 is_public_member(key) and
+                 val.__doc__ is None):
+                 for base in cls.__mro__[1:]:
+diff --git a/astropy/utils/tests/test_misc.py b/astropy/utils/tests/test_misc.py
+index 4f632e8d1..c4569fcd3 100644
+--- a/astropy/utils/tests/test_misc.py
++++ b/astropy/utils/tests/test_misc.py
+@@ -80,13 +80,23 @@ def test_inherit_docstrings():
+             "FOO"
+             pass
+ 
++        @property
++        def foo(self):
++            "FOO"
++            pass
++
+     class Subclass(Base):
+         def __call__(self, *args):
+             pass
+ 
++        @property
++        def foo(self):
++            pass
++
+     if Base.__call__.__doc__ is not None:
+         # TODO: Maybe if __doc__ is None this test should be skipped instead?
+         assert Subclass.__call__.__doc__ == "FOO"
++        assert Subclass.foo.__doc__ == "FOO"
+ 
+ 
+ def test_set_locale():

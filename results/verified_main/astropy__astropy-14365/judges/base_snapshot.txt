@@ -1,0 +1,272 @@
+# astropy/io/ascii/qdp.py
+# Licensed under a 3-clause BSD style license - see LICENSE.rst
+"""
+This package contains functions for reading and writing QDP tables that are
+not meant to be used directly, but instead are available as readers/writers in
+`astropy.table`. See :ref:`astropy:table_io` for more details.
+"""
+import copy
+import re
+import warnings
+from collections.abc import Iterable
+
+import numpy as np
+
+from astropy.table import Table
+from astropy.utils.exceptions import AstropyUserWarning
+
+from . import basic, core
+
+
+def _line_type(line, delimiter=None):
+    """Interpret a QDP file line.
+
+    Parameters
+    ----------
+    line : str
+        a single line of the file
+
+    Returns
+    -------
+    type : str
+        Line type: "comment", "command", or "data"
+
+    Examples
+    --------
+    >>> _line_type("READ SERR 3")
+    'command'
+    >>> _line_type(" \\n    !some gibberish")
+    'comment'
+    >>> _line_type("   ")
+    'comment'
+    >>> _line_type(" 21345.45")
+    'data,1'
+    >>> _line_type(" 21345.45 1.53e-3 1e-3 .04 NO nan")
+    'data,6'
+    >>> _line_type(" 21345.45,1.53e-3,1e-3,.04,NO,nan", delimiter=',')
+    'data,6'
+    >>> _line_type(" 21345.45 ! a comment to disturb")
+    'data,1'
+    >>> _line_type("NO NO NO NO NO")
+    'new'
+    >>> _line_type("NO,NO,NO,NO,NO", delimiter=',')
+    'new'
+    >>> _line_type("N O N NOON OON O")
+    Traceback (most recent call last):
+        ...
+    ValueError: Unrecognized QDP line...
+    >>> _line_type(" some non-comment gibberish")
+    Traceback (most recent call last):
+        ...
+    ValueError: Unrecognized QDP line...
+    """
+    _decimal_re = r"[+-]?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?"
+    _command_re = r"READ [TS]ERR(\s+[0-9]+)+"
+
+    sep = delimiter
+    if delimiter is None:
+        sep = r"\s+"
+    _new_re = rf"NO({sep}NO)+"
+    _data_re = rf"({_decimal_re}|NO|[-+]?nan)({sep}({_decimal_re}|NO|[-+]?nan))*)"
+    _type_re = rf"^\s*((?P<command
+# astropy/cosmology/io/table.py
+# Licensed under a 3-clause BSD style license - see LICENSE.rst
+
+import numpy as np
+
+from astropy.cosmology.connect import convert_registry
+from astropy.cosmology.core import Cosmology
+from astropy.table import Column, QTable, Table
+
+from .mapping import to_mapping
+from .row import from_row
+from .utils import convert_parameter_to_column
+
+
+def from_table(table, index=None, *, move_to_meta=False, cosmology=None):
+    """Instantiate a `~astropy.cosmology.Cosmology` from a |QTable|.
+
+    Parameters
+    ----------
+    table : `~astropy.table.Table`
+        The object to parse into a |Cosmology|.
+    index : int, str, or None, optional
+        Needed to select the row in tables with multiple rows. ``index`` can be
+        an integer for the row number or, if the table is indexed by a column,
+        the value of that column. If the table is not indexed and ``index``
+        is a string, the "name" column is used as the indexing column.
+
+    move_to_meta : bool (optional, keyword-only)
+        Whether to move keyword arguments that are not in the Cosmology class'
+        signature to the Cosmology's metadata. This will only be applied if the
+        Cosmology does NOT have a keyword-only argument (e.g. ``**kwargs``).
+        Arguments moved to the metadata will be merged with existing metadata,
+        preferring specified metadata in the case of a merge conflict
+        (e.g. for ``Cosmology(meta={'key':10}, key=42)``, the ``Cosmology.meta``
+        will be ``{'key': 10}``).
+
+    cosmology : str, `~astropy.cosmology.Cosmology` class, or None (optional, keyword-only)
+        The cosmology class (or string name thereof) to use when constructing
+        the cosmology instance. The class also provides default parameter values,
+        filling in any non-mandatory arguments missing in 'table'.
+
+    Returns
+    -------
+    `~astropy.cosmology.Cosmology` subclass instance
+
+    Exa
+# astropy/io/ascii/basic.py
+# Licensed under a 3-clause BSD style license - see LICENSE.rst
+"""An extensible ASCII table reader and writer.
+
+basic.py:
+  Basic table read / write functionality for simple character
+  delimited files with various options for column header definition.
+
+:Copyright: Smithsonian Astrophysical Observatory (2011)
+:Author: Tom Aldcroft (aldcroft@head.cfa.harvard.edu)
+"""
+
+
+import re
+
+from . import core
+
+
+class BasicHeader(core.BaseHeader):
+    """
+    Basic table Header Reader.
+
+    Set a few defaults for common ascii table formats
+    (start at line 0, comments begin with ``#`` and possibly white space)
+    """
+
+    start_line = 0
+    comment = r"\s*#"
+    write_comment = "# "
+
+
+class BasicData(core.BaseData):
+    """
+    Basic table Data Reader.
+
+    Set a few defaults for common ascii table formats
+    (start at line 1, comments begin with ``#`` and possibly white space)
+    """
+
+    start_line = 1
+    comment = r"\s*#"
+    write_comment = "# "
+
+
+class Basic(core.BaseReader):
+    r"""Character-delimited table with a single header line at the top.
+
+    Lines beginning with a comment character (default='#') as the first
+    non-whitespace character are comments.
+
+    Example table::
+
+      # Column definition is the first uncommented line
+      # Default delimiter is the space character.
+      apples oranges pears
+
+      # Data starts after the header column definition, blank lines ignored
+      1 2 3
+      4 5 6
+    """
+
+    _format_name = "basic"
+    _description = "Basic table with custom delimiters"
+    _io_registry_format_aliases = ["ascii"]
+
+    header_class = BasicHeader
+    data_class = BasicData
+
+
+class NoHeaderHeader(BasicHeader):
+    """
+    Reader for table header without a header.
+
+    Set the start of header line number to `None`, which tells the basic
+    reader there is no header line.
+    """
+
+    start_line = None
+
+
+class NoHeaderData(BasicData):
+    ""
+# astropy/io/ascii/cds.py
+# Licensed under a 3-clause BSD style license - see LICENSE.rst
+"""An extensible ASCII table reader and writer.
+
+cds.py:
+  Classes to read CDS / Vizier table format
+
+:Copyright: Smithsonian Astrophysical Observatory (2011)
+:Author: Tom Aldcroft (aldcroft@head.cfa.harvard.edu)
+"""
+
+
+import fnmatch
+import itertools
+import os
+import re
+from contextlib import suppress
+
+from astropy.units import Unit
+
+from . import core, fixedwidth
+
+__doctest_skip__ = ["*"]
+
+
+class CdsHeader(core.BaseHeader):
+    _subfmt = "CDS"
+
+    col_type_map = {
+        "e": core.FloatType,
+        "f": core.FloatType,
+        "i": core.IntType,
+        "a": core.StrType,
+    }
+
+    "The ReadMe file to construct header from."
+    readme = None
+
+    def get_type_map_key(self, col):
+        match = re.match(r"\d*(\S)", col.raw_type.lower())
+        if not match:
+            raise ValueError(
+                f'Unrecognized {self._subfmt} format "{col.raw_type}" for column'
+                f'"{col.name}"'
+            )
+        return match.group(1)
+
+    def get_cols(self, lines):
+        """
+        Initialize the header Column objects from the table ``lines`` for a CDS/MRT
+        header.
+
+        Parameters
+        ----------
+        lines : list
+            List of table lines
+
+        """
+        # Read header block for the table ``self.data.table_name`` from the read
+        # me file ``self.readme``.
+        if self.readme and self.data.table_name:
+            in_header = False
+            readme_inputter = core.BaseInputter()
+            f = readme_inputter.get_lines(self.readme)
+            # Header info is not in data lines but in a separate file.
+            lines = []
+            comment_lines = 0
+            for line in f:
+                line = line.strip()
+                if in_header:
+                    lines.append(line)
+                    if line.startswith(("------", "=======")):
+     

@@ -1,0 +1,7 @@
+{
+  "fingerprint": "582e5eff709b61ee1464cb65c70374849e80f05f51d09d61a011d02bb0f8484b",
+  "model": "kimi-k3.1-pro",
+  "reply": "```python\nimport astropy.units as u\nimport pytest\n\n\ndef test_constructor_with_none_return_annotation():\n    class VoltageSource:\n        @u.quantity_input\n        def __init__(self, voltage: u.V) -> None:\n            self.voltage = voltage\n\n    source = VoltageSource(1.5 * u.V)\n    assert source.voltage == 1.5 * u.V\n\n\ndef test_constructor_with_none_return_annotation_still_validates_inputs():\n    class VoltageSource:\n        @u.quantity_input\n        def __init__(self, voltage: u.V) -> None:\n            self.voltage = voltage\n\n    with pytest.raises(u.UnitsError):\n        VoltageSource(1.5 * u.m)\n\n\ndef test_none_return_annotation_preserves_return_value():\n    @u.quantity_input\n    def identity(voltage: u.V) -> None:\n        return voltage\n\n    value = 2 * u.V\n    assert identity(value) is value\n\n\ndef test_quantity_return_annotation_still_converts_result():\n    @u.quantity_input\n    def length_in_cm(length: u.m) -> u.cm:\n        return length\n\n    result = length_in_cm(1.5 * u.m)\n    assert result.unit == u.cm\n    assert result.value == pytest.approx(150)\n\n\ndef test_missing_return_annotation_remains_supported():\n    class VoltageSource:\n        @u.quantity_input\n        def __init__(self, voltage: u.V):\n            self.voltage = voltage\n\n    source = VoltageSource(3 * u.V)\n    assert source.voltage == 3 * u.V\n```",
+  "input_tokens": 917,
+  "output_tokens": 564
+}

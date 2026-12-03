@@ -1,0 +1,31 @@
+{
+  "status": "evaluated",
+  "pytest_exit": 0,
+  "node_aliases": {},
+  "ftp": {
+    "astropy/modeling/tests/test_separable.py::test_separable[compound_model6-result6]": "passed",
+    "astropy/modeling/tests/test_separable.py::test_separable[compound_model9-result9]": "passed"
+  },
+  "ptp": {
+    "astropy/modeling/tests/test_separable.py::test_coord_matrix": "passed",
+    "astropy/modeling/tests/test_separable.py::test_cdot": "passed",
+    "astropy/modeling/tests/test_separable.py::test_cstack": "passed",
+    "astropy/modeling/tests/test_separable.py::test_arith_oper": "passed",
+    "astropy/modeling/tests/test_separable.py::test_separable[compound_model0-result0]": "passed",
+    "astropy/modeling/tests/test_separable.py::test_separable[compound_model1-result1]": "passed",
+    "astropy/modeling/tests/test_separable.py::test_separable[compound_model2-result2]": "passed",
+    "astropy/modeling/tests/test_separable.py::test_separable[compound_model3-result3]": "passed",
+    "astropy/modeling/tests/test_separable.py::test_separable[compound_model4-result4]": "passed",
+    "astropy/modeling/tests/test_separable.py::test_separable[compound_model5-result5]": "passed",
+    "astropy/modeling/tests/test_separable.py::test_separable[compound_model7-result7]": "passed",
+    "astropy/modeling/tests/test_separable.py::test_separable[compound_model8-result8]": "passed",
+    "astropy/modeling/tests/test_separable.py::test_custom_model_separable": "passed"
+  },
+  "resolved": true,
+  "instance_id": "astropy__astropy-12907",
+  "control": "astropy__astropy-12907__s3_oracle",
+  "base_commit": "d16bfe05a744909de4b27f5875fe0d4ed41ce607",
+  "image": "swebench/sweb.eval.x86_64.astropy_1776_astropy-12907:latest",
+  "container_exit": 0,
+  "image_id": "sha256:e082963099ed7d5a5f75a0be46e338be36faae33b2cba5289a9ddbd505997f1f"
+}

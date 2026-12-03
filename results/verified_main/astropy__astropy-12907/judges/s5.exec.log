@@ -1,0 +1,23 @@
+...F.                                                                    [100%]
+=================================== FAILURES ===================================
+___________ test_nested_right_model_preserves_nonseparable_submodel ____________
+/tmp/tmp1p4i90nn/test_generated.py:61: in test_nested_right_model_preserves_nonseparable_submodel
+    assert_array_equal(separability_matrix(model), expected)
+/opt/miniconda3/envs/testbed/lib/python3.9/contextlib.py:79: in inner
+    return func(*args, **kwds)
+E   AssertionError: 
+E   Arrays are not equal
+E   
+E   (shapes (4, 4), (5, 5) mismatch)
+E    x: array([[ True, False, False, False],
+E          [False,  True,  True, False],
+E          [False,  True,  True, False],
+E          [False, False, False,  True]])
+E    y: array([[ True, False, False, False, False],
+E          [False,  True,  True, False, False],
+E          [False,  True,  True, False, False],...
+--------------- generated xml file: /tmp/tmp1p4i90nn/report.xml ----------------
+=========================== short test summary info ============================
+FAILED ../tmp/tmp1p4i90nn/test_generated.py::test_nested_right_model_preserves_nonseparable_submodel
+1 failed, 4 passed in 0.89s
+VERDICT {"score": 0.8, "passed": 4, "cases": 5, "exit": 1}

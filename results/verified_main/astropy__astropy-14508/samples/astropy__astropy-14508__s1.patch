@@ -1,0 +1,42 @@
+diff --git a/astropy/io/fits/card.py b/astropy/io/fits/card.py
+index 118bfced8..5dd7009d5 100644
+--- a/astropy/io/fits/card.py
++++ b/astropy/io/fits/card.py
+@@ -1299,7 +1299,12 @@ def _format_value(value):
+ 
+ def _format_float(value):
+     """Format a floating number to make sure it gets the decimal point."""
+-    value_str = f"{value:.16G}"
++    # Python's string representation uses the shortest representation that
++    # round-trips back to the same value.  Use it when possible to avoid
++    # unnecessarily long values taking space away from the comment.
++    value_str = str(value).upper()
++    if len(value_str) > 20:
++        value_str = f"{value:.16G}"
+     if "." not in value_str and "E" not in value_str:
+         value_str += ".0"
+     elif "E" in value_str:
+diff --git a/astropy/io/fits/tests/test_header.py b/astropy/io/fits/tests/test_header.py
+index a8f4e1160..c921ad05b 100644
+--- a/astropy/io/fits/tests/test_header.py
++++ b/astropy/io/fits/tests/test_header.py
+@@ -137,6 +137,19 @@ class TestHeaderFunctions(FitsTestCase):
+         ):
+             assert str(c) == _pad("FLOATNUM= -4.6737463674763E+32")
+ 
++    def test_floating_point_value_card_uses_shortest_representation(self):
++        # Regression test for a float whose 16-digit representation is much
++        # longer than its shortest round-tripping representation.
++        c = fits.Card(
++            "HIERARCH ESO IFM CL RADIUS",
++            0.009125,
++            "[m] radius arround actuator to avoid",
++        )
++        assert str(c) == _pad(
++            "HIERARCH ESO IFM CL RADIUS = 0.009125 "
++            "/ [m] radius arround actuator to avoid"
++        )
++
+     def test_complex_value_card(self):
+         """Test Card constructor with complex value"""
+ 

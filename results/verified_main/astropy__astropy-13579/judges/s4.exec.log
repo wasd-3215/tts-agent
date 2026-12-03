@@ -1,0 +1,59 @@
+FFFF                                                                     [100%]
+=================================== FAILURES ===================================
+_____________ test_high_level_world_to_pixel_matches_unsliced_wcs ______________
+/tmp/tmpimzber0j/test_generated.py:43: in test_high_level_world_to_pixel_matches_unsliced_wcs
+    frame=wcs_to_celestial_frame(wcs),
+astropy/wcs/utils.py:219: in wcs_to_celestial_frame
+    raise ValueError("Could not determine celestial frame corresponding to "
+E   ValueError: Could not determine celestial frame corresponding to the specified WCS object
+_________ test_low_level_world_to_pixel_values_with_array_coordinates __________
+/tmp/tmpimzber0j/test_generated.py:65: in test_low_level_world_to_pixel_values_with_array_coordinates
+    np.testing.assert_allclose(actual, expected[:2], rtol=1e-10, atol=1e-8)
+/opt/miniconda3/envs/testbed/lib/python3.9/contextlib.py:79: in inner
+    return func(*args, **kwds)
+E   AssertionError: 
+E   Not equal to tolerance rtol=1e-10, atol=1e-08
+E   
+E   Mismatched elements: 2 / 4 (50%)
+E   Max absolute difference: 9.09090909e+09
+E   Max relative difference: 0.04761905
+E    x: array([[1.818182e+11, 1.818182e+11],
+E          [1.200000e+01, 1.200000e+01]])
+E    y: array([[1.909091e+11, 1.909091e+11],
+E          [1.200000e+01, 1.200000e+01]])
+________________ test_world_to_pixel_roundtrip_at_nonzero_slice ________________
+/tmp/tmpimzber0j/test_generated.py:77: in test_world_to_pixel_roundtrip_at_nonzero_slice
+    np.testing.assert_allclose(actual, expected_pixel, rtol=1e-10, atol=1e-8)
+/opt/miniconda3/envs/testbed/lib/python3.9/contextlib.py:79: in inner
+    return func(*args, **kwds)
+E   AssertionError: 
+E   Not equal to tolerance rtol=1e-10, atol=1e-08
+E   
+E   Mismatched elements: 1 / 2 (50%)
+E   Max absolute difference: 1.81818182e+11
+E   Max relative difference: 3.67309458e+09
+E    x: array([1.818182e+11, 1.200000e+01])
+E    y: array([49.5, 12. ])
+_____________ test_sliced_pixel_world_roundtrip_with_coupled_axes ______________
+/tmp/tmpimzber0j/test_generated.py:89: in test_sliced_pixel_world_roundtrip_with_coupled_axes
+    np.testing.assert_allclose(actual, expected_pixel, rtol=1e-10, atol=1e-8)
+/opt/miniconda3/envs/testbed/lib/python3.9/contextlib.py:79: in inner
+    return func(*args, **kwds)
+E   AssertionError: 
+E   Not equal to tolerance rtol=1e-10, atol=1e-08
+E   
+E   Mismatched elements: 2 / 4 (50%)
+E   Max absolute difference: 1.81818182e+11
+E   Max relative difference: 4.54545454e+09
+E    x: array([[1.818182e+11, 1.818182e+11],
+E          [1.200000e+01, 5.000000e+00]])
+E    y: array([[49.5, 40. ],
+E          [12. ,  5. ]])
+--------------- generated xml file: /tmp/tmpimzber0j/report.xml ----------------
+=========================== short test summary info ============================
+FAILED ../tmp/tmpimzber0j/test_generated.py::test_high_level_world_to_pixel_matches_unsliced_wcs
+FAILED ../tmp/tmpimzber0j/test_generated.py::test_low_level_world_to_pixel_values_with_array_coordinates
+FAILED ../tmp/tmpimzber0j/test_generated.py::test_world_to_pixel_roundtrip_at_nonzero_slice
+FAILED ../tmp/tmpimzber0j/test_generated.py::test_sliced_pixel_world_roundtrip_with_coupled_axes
+4 failed in 0.77s
+VERDICT {"score": 0.0, "passed": 0, "cases": 4, "exit": 1}

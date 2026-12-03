@@ -1,0 +1,32 @@
+FFFF                                                                     [100%]
+=================================== FAILURES ===================================
+___________________ test_html_write_applies_callable_formats ___________________
+/tmp/tmpfxty9crp/test_generated.py:26: in test_html_write_applies_callable_formats
+    assert html_cells(output) == ["1.24e-24", "2", "3.23e-15", "4"]
+E   AssertionError: assert ['1.238752348...432e-15', '4'] == ['1.24e-24', ....23e-15', '4']
+E     At index 0 diff: '1.23875234858e-24' != '1.24e-24'
+E     Use -v to get more diff
+__________ test_html_write_applies_format_strings_to_multiple_columns __________
+/tmp/tmpfxty9crp/test_generated.py:37: in test_html_write_applies_format_strings_to_multiple_columns
+    assert html_cells(output) == ["1.23", "1.2e+03", "78.90", "2.5e-02"]
+E   AssertionError: assert ['1.23456', '...8.9', '0.025'] == ['1.23', '1.2...0', '2.5e-02']
+E     At index 0 diff: '1.23456' != '1.23'
+E     Use -v to get more diff
+________ test_html_formats_do_not_modify_table_values_or_column_format _________
+/tmp/tmpfxty9crp/test_generated.py:47: in test_html_formats_do_not_modify_table_values_or_column_format
+    assert html_cells(output) == ["1.2", "7.9"]
+E   AssertionError: assert ['1.23456', '7.89123'] == ['1.2', '7.9']
+E     At index 0 diff: '1.23456' != '1.2'
+E     Use -v to get more diff
+____________ test_html_write_escapes_values_returned_by_formatters _____________
+/tmp/tmpfxty9crp/test_generated.py:57: in test_html_write_escapes_values_returned_by_formatters
+    assert "&lt;first&gt;&amp;" in output
+E   assert '&lt;first&gt;&amp;' in '<html>\n <head>\n  <meta charset="utf-8"/>\n  <meta content="text/html;charset=UTF-8" http-equiv="Content-type"/>\n <...>\n    <td>1</td>\n   </tr>\n   <tr>\n    <td>second</td>\n    <td>2</td>\n   </tr>\n  </table>\n </body>\n</html>\n\n'
+--------------- generated xml file: /tmp/tmpfxty9crp/report.xml ----------------
+=========================== short test summary info ============================
+FAILED ../tmp/tmpfxty9crp/test_generated.py::test_html_write_applies_callable_formats
+FAILED ../tmp/tmpfxty9crp/test_generated.py::test_html_write_applies_format_strings_to_multiple_columns
+FAILED ../tmp/tmpfxty9crp/test_generated.py::test_html_formats_do_not_modify_table_values_or_column_format
+FAILED ../tmp/tmpfxty9crp/test_generated.py::test_html_write_escapes_values_returned_by_formatters
+4 failed in 0.61s
+VERDICT {"score": 0.0, "passed": 0, "cases": 4, "exit": 1}

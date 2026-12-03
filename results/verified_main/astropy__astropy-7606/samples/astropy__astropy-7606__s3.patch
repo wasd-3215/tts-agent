@@ -1,0 +1,29 @@
+diff --git a/astropy/units/core.py b/astropy/units/core.py
+index e9bd986d3..0ee8cf869 100644
+--- a/astropy/units/core.py
++++ b/astropy/units/core.py
+@@ -1710,7 +1710,10 @@ class UnrecognizedUnit(IrreducibleUnit):
+         _unrecognized_operator
+ 
+     def __eq__(self, other):
+-        other = Unit(other, parse_strict='silent')
++        try:
++            other = Unit(other, parse_strict='silent')
++        except (ValueError, UnitsError, TypeError):
++            return False
+         return isinstance(other, UnrecognizedUnit) and self.name == other.name
+ 
+     def __ne__(self, other):
+diff --git a/astropy/units/tests/test_units.py b/astropy/units/tests/test_units.py
+index 000c12d22..13472044e 100644
+--- a/astropy/units/tests/test_units.py
++++ b/astropy/units/tests/test_units.py
+@@ -197,6 +197,8 @@ def test_unknown_unit3():
+     with pytest.raises(TypeError):
+         unit5 = u.Unit(None)
+ 
++    assert unit != None
++
+ 
+ @raises(TypeError)
+ def test_invalid_scale():

@@ -1,0 +1,44 @@
+diff --git a/astropy/coordinates/sky_coordinate.py b/astropy/coordinates/sky_coordinate.py
+index ab475f7d0..bd2dfef70 100644
+--- a/astropy/coordinates/sky_coordinate.py
++++ b/astropy/coordinates/sky_coordinate.py
+@@ -894,10 +894,11 @@ class SkyCoord(ShapedLikeNDArray):
+             if frame_cls is not None and self.frame.is_transformable_to(frame_cls):
+                 return self.transform_to(attr)
+ 
+-        # Fail
+-        raise AttributeError(
+-            f"'{self.__class__.__name__}' object has no attribute '{attr}'"
+-        )
++        # Fail by calling __getattribute__. This ensures that if attr is a
++        # property on a subclass, any AttributeError raised inside that
++        # property is propagated instead of being replaced by an error for
++        # the property itself.
++        return self.__getattribute__(attr)
+ 
+     def __setattr__(self, attr, val):
+         # This is to make anything available through __getattr__ immutable
+diff --git a/astropy/coordinates/tests/test_sky_coord.py b/astropy/coordinates/tests/test_sky_coord.py
+index 4dcfba0d4..0d05a9747 100644
+--- a/astropy/coordinates/tests/test_sky_coord.py
++++ b/astropy/coordinates/tests/test_sky_coord.py
+@@ -724,6 +724,19 @@ def test_frame_attr_getattr():
+     assert sc.obstime == Time("J1999")
+ 
+ 
++def test_subclass_property_attribute_error():
++    """Errors raised inside properties should retain their original message."""
++
++    class CustomSkyCoord(SkyCoord):
++        @property
++        def prop(self):
++            return self.random_attr
++
++    sc = CustomSkyCoord("00h42m30s", "+41d12m00s", frame="icrs")
++    with pytest.raises(AttributeError, match="random_attr"):
++        sc.prop
++
++
+ def test_to_string():
+     """
+     Basic testing of converting SkyCoord to strings.  This just tests

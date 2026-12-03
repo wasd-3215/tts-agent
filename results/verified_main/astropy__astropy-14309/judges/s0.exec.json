@@ -1,0 +1,7 @@
+{
+  "fingerprint": "0c1956f534f0b86a5496db89742ac769dc5888172a933940942aee02dcaf88e6",
+  "model": "kimi-k3.1-pro",
+  "reply": "```python\nfrom astropy.io.fits import HDUList\nfrom astropy.io.registry import identify_format\nfrom astropy.io.votable.tree import VOTableFile\nfrom astropy.table import Table\n\n\ndef test_identify_write_ecsv_without_args():\n    assert identify_format(\"write\", Table, \"bububu.ecsv\", None, [], {}) == [\n        \"ascii.ecsv\"\n    ]\n\n\ndef test_identify_write_unknown_extension_without_args():\n    assert identify_format(\"write\", Table, \"table.unknown\", None, [], {}) == []\n\n\ndef test_identify_read_without_path_fileobj_or_args():\n    assert identify_format(\"read\", Table, None, None, [], {}) == []\n\n\ndef test_identify_fits_write_still_recognizes_extension_and_hdu_list():\n    assert identify_format(\"write\", Table, \"table.fits\", None, [], {}) == [\"fits\"]\n    assert identify_format(\"write\", Table, None, None, [HDUList()], {}) == [\"fits\"]\n\n\ndef test_identify_votable_write_still_recognizes_votable_object():\n    assert identify_format(\n        \"write\", Table, None, None, [VOTableFile()], {}\n    ) == [\"votable\"]\n```",
+  "input_tokens": 2292,
+  "output_tokens": 1102
+}

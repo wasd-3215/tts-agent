@@ -1,0 +1,41 @@
+FFFFF                                                                    [100%]
+=================================== FAILURES ===================================
+__________________ test_sliced_wcs_world_to_pixel_consistency __________________
+/tmp/tmp_e8fxrt4/test_generated.py:43: in test_sliced_wcs_world_to_pixel_consistency
+    frame=astropy.wcs.utils.wcs_to_celestial_frame(fits_wcs))
+astropy/wcs/utils.py:219: in wcs_to_celestial_frame
+    raise ValueError("Could not determine celestial frame corresponding to "
+E   ValueError: Could not determine celestial frame corresponding to the specified WCS object
+__________________ test_sliced_wcs_pixel_to_world_consistency __________________
+/tmp/tmp_e8fxrt4/test_generated.py:94: in test_sliced_wcs_pixel_to_world_consistency
+    frame=astropy.wcs.utils.wcs_to_celestial_frame(fits_wcs))
+astropy/wcs/utils.py:219: in wcs_to_celestial_frame
+    raise ValueError("Could not determine celestial frame corresponding to "
+E   ValueError: Could not determine celestial frame corresponding to the specified WCS object
+_______________________ test_sliced_wcs_multiple_slices ________________________
+/tmp/tmp_e8fxrt4/test_generated.py:148: in test_sliced_wcs_multiple_slices
+    frame=astropy.wcs.utils.wcs_to_celestial_frame(fits_wcs))
+astropy/wcs/utils.py:219: in wcs_to_celestial_frame
+    raise ValueError("Could not determine celestial frame corresponding to "
+E   ValueError: Could not determine celestial frame corresponding to the specified WCS object
+_____________________ test_sliced_wcs_edge_case_zero_pixel _____________________
+/tmp/tmp_e8fxrt4/test_generated.py:198: in test_sliced_wcs_edge_case_zero_pixel
+    frame=astropy.wcs.utils.wcs_to_celestial_frame(fits_wcs))
+astropy/wcs/utils.py:219: in wcs_to_celestial_frame
+    raise ValueError("Could not determine celestial frame corresponding to "
+E   ValueError: Could not determine celestial frame corresponding to the specified WCS object
+____________________ test_sliced_wcs_different_wavelengths _____________________
+/tmp/tmp_e8fxrt4/test_generated.py:248: in test_sliced_wcs_different_wavelengths
+    frame=astropy.wcs.utils.wcs_to_celestial_frame(fits_wcs))
+astropy/wcs/utils.py:219: in wcs_to_celestial_frame
+    raise ValueError("Could not determine celestial frame corresponding to "
+E   ValueError: Could not determine celestial frame corresponding to the specified WCS object
+--------------- generated xml file: /tmp/tmp_e8fxrt4/report.xml ----------------
+=========================== short test summary info ============================
+FAILED ../tmp/tmp_e8fxrt4/test_generated.py::test_sliced_wcs_world_to_pixel_consistency
+FAILED ../tmp/tmp_e8fxrt4/test_generated.py::test_sliced_wcs_pixel_to_world_consistency
+FAILED ../tmp/tmp_e8fxrt4/test_generated.py::test_sliced_wcs_multiple_slices
+FAILED ../tmp/tmp_e8fxrt4/test_generated.py::test_sliced_wcs_edge_case_zero_pixel
+FAILED ../tmp/tmp_e8fxrt4/test_generated.py::test_sliced_wcs_different_wavelengths
+5 failed in 0.78s
+VERDICT {"score": 0.0, "passed": 0, "cases": 5, "exit": 1}

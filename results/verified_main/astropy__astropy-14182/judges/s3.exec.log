@@ -1,0 +1,82 @@
+.FFFF                                                                    [100%]
+=================================== FAILURES ===================================
+_________________ test_rst_supports_name_and_unit_header_rows __________________
+/tmp/tmpwzan5xkw/test_generated.py:32: in test_rst_supports_name_and_unit_header_rows
+    assert write_rst(make_table(), header_rows=["name", "unit"]) == [
+/tmp/tmpwzan5xkw/test_generated.py:10: in write_rst
+    table.write(output, format="ascii.rst", **kwargs)
+astropy/table/connect.py:130: in __call__
+    self.registry.write(instance, *args, **kwargs)
+astropy/io/registry/core.py:385: in write
+    return writer(data, *args, **kwargs)
+astropy/io/ascii/connect.py:28: in io_write
+    return write(table, filename, **kwargs)
+astropy/io/ascii/ui.py:975: in write
+    writer = get_writer(Writer=Writer, fast_writer=fast_writer, **kwargs)
+astropy/io/ascii/ui.py:901: in get_writer
+    writer = core._get_writer(Writer, fast_writer, **kwargs)
+astropy/io/ascii/core.py:1815: in _get_writer
+    writer = Writer(**writer_kwargs)
+E   TypeError: __init__() got an unexpected keyword argument 'header_rows'
+_______________ test_rst_supports_selecting_a_single_header_row ________________
+/tmp/tmpwzan5xkw/test_generated.py:44: in test_rst_supports_selecting_a_single_header_row
+    assert write_rst(make_table(), header_rows=["unit"]) == [
+/tmp/tmpwzan5xkw/test_generated.py:10: in write_rst
+    table.write(output, format="ascii.rst", **kwargs)
+astropy/table/connect.py:130: in __call__
+    self.registry.write(instance, *args, **kwargs)
+astropy/io/registry/core.py:385: in write
+    return writer(data, *args, **kwargs)
+astropy/io/ascii/connect.py:28: in io_write
+    return write(table, filename, **kwargs)
+astropy/io/ascii/ui.py:975: in write
+    writer = get_writer(Writer=Writer, fast_writer=fast_writer, **kwargs)
+astropy/io/ascii/ui.py:901: in get_writer
+    writer = core._get_writer(Writer, fast_writer, **kwargs)
+astropy/io/ascii/core.py:1815: in _get_writer
+    writer = Writer(**writer_kwargs)
+E   TypeError: __init__() got an unexpected keyword argument 'header_rows'
+__________________ test_rst_header_rows_work_for_empty_tables __________________
+/tmp/tmpwzan5xkw/test_generated.py:60: in test_rst_header_rows_work_for_empty_tables
+    lines = write_rst(table, header_rows=["name", "unit"])
+/tmp/tmpwzan5xkw/test_generated.py:10: in write_rst
+    table.write(output, format="ascii.rst", **kwargs)
+astropy/table/connect.py:130: in __call__
+    self.registry.write(instance, *args, **kwargs)
+astropy/io/registry/core.py:385: in write
+    return writer(data, *args, **kwargs)
+astropy/io/ascii/connect.py:28: in io_write
+    return write(table, filename, **kwargs)
+astropy/io/ascii/ui.py:975: in write
+    writer = get_writer(Writer=Writer, fast_writer=fast_writer, **kwargs)
+astropy/io/ascii/ui.py:901: in get_writer
+    writer = core._get_writer(Writer, fast_writer, **kwargs)
+astropy/io/ascii/core.py:1815: in _get_writer
+    writer = Writer(**writer_kwargs)
+E   TypeError: __init__() got an unexpected keyword argument 'header_rows'
+__________________ test_rst_rejects_unknown_header_row_names ___________________
+/tmp/tmpwzan5xkw/test_generated.py:73: in test_rst_rejects_unknown_header_row_names
+    write_rst(make_table(), header_rows=["name", "not_a_column_attribute"])
+/tmp/tmpwzan5xkw/test_generated.py:10: in write_rst
+    table.write(output, format="ascii.rst", **kwargs)
+astropy/table/connect.py:130: in __call__
+    self.registry.write(instance, *args, **kwargs)
+astropy/io/registry/core.py:385: in write
+    return writer(data, *args, **kwargs)
+astropy/io/ascii/connect.py:28: in io_write
+    return write(table, filename, **kwargs)
+astropy/io/ascii/ui.py:975: in write
+    writer = get_writer(Writer=Writer, fast_writer=fast_writer, **kwargs)
+astropy/io/ascii/ui.py:901: in get_writer
+    writer = core._get_writer(Writer, fast_writer, **kwargs)
+astropy/io/ascii/core.py:1815: in _get_writer
+    writer = Writer(**writer_kwargs)
+E   TypeError: __init__() got an unexpected keyword argument 'header_rows'
+--------------- generated xml file: /tmp/tmpwzan5xkw/report.xml ----------------
+=========================== short test summary info ============================
+FAILED ../tmp/tmpwzan5xkw/test_generated.py::test_rst_supports_name_and_unit_header_rows
+FAILED ../tmp/tmpwzan5xkw/test_generated.py::test_rst_supports_selecting_a_single_header_row
+FAILED ../tmp/tmpwzan5xkw/test_generated.py::test_rst_header_rows_work_for_empty_tables
+FAILED ../tmp/tmpwzan5xkw/test_generated.py::test_rst_rejects_unknown_header_row_names
+4 failed, 1 passed in 0.80s
+VERDICT {"score": 0.2, "passed": 1, "cases": 5, "exit": 1}

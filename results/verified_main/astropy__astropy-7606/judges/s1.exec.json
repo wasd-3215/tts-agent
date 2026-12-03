@@ -1,0 +1,7 @@
+{
+  "fingerprint": "a66d54107aaa0366dda79313afa8edc5623220da19fb500f784ffe28a8081203",
+  "model": "kimi-k3.1-pro",
+  "reply": "```python\nimport pytest\n\nimport astropy.units as u\n\n\ndef test_unrecognized_unit_comparison_with_none():\n    unit = u.Unit(\"asdf\", parse_strict=\"silent\")\n\n    assert (unit == None) is False  # noqa: E711\n    assert (unit != None) is True  # noqa: E711\n    assert (None == unit) is False  # noqa: E711\n    assert (None != unit) is True  # noqa: E711\n\n\n@pytest.mark.parametrize(\"other\", [object(), [\"m\"], {\"unit\": \"m\"}])\ndef test_unrecognized_unit_comparison_with_invalid_units(other):\n    unit = u.Unit(\"asdf\", parse_strict=\"silent\")\n\n    assert (unit == other) is False\n    assert (unit != other) is True\n\n\ndef test_unrecognized_unit_equality_semantics_are_preserved():\n    unit = u.Unit(\"asdf\", parse_strict=\"silent\")\n    same = u.Unit(\"asdf\", parse_strict=\"silent\")\n    different = u.Unit(\"qwerty\", parse_strict=\"silent\")\n\n    assert (unit == same) is True\n    assert (unit != same) is False\n    assert (unit == different) is False\n    assert (unit != different) is True\n\n\ndef test_unrecognized_unit_comparison_with_valid_units_and_scalars():\n    unit = u.Unit(\"asdf\", parse_strict=\"silent\")\n\n    assert (unit == u.m) is False\n    assert (unit != u.m) is True\n    assert (unit == u.dimensionless_unscaled) is False\n    assert (unit == 1) is False\n    assert (unit != 1) is True\n```",
+  "input_tokens": 736,
+  "output_tokens": 865
+}

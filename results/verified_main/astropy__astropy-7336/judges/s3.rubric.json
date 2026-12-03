@@ -1,0 +1,7 @@
+{
+  "fingerprint": "334caf98c6beb2d2003a1878e07020e0c2fce0a854d294ee65b0df017487a90c",
+  "model": "kimi-k3.1-pro",
+  "reply": "- YES A constructor decorated with `@quantity_input` and annotated `-> None` can be instantiated successfully when its arguments have compatible units.\n- YES When the return annotation is `None`, the decorator returns the wrapped function’s result without attempting return-value unit conversion or calling `.to`.\n- YES Argument validation remains enforced for `-> None` functions: incompatible units and non-quantity values for unit-annotated parameters raise the same errors as before.\n- YES Functions with unit return annotations still have their returned quantities converted to the annotated unit.\n- YES Functions without a return annotation retain their existing behavior, with no return-value conversion added.\n- YES A `None` result from a function with a non-`None` unit return annotation is not silently accepted; the existing conversion failure still occurs.\n- YES The fix applies to constructors and other callable functions alike, without changing handling of positional arguments, keyword arguments, or equivalencies.",
+  "input_tokens": 1125,
+  "output_tokens": 250
+}

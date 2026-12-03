@@ -1,0 +1,20 @@
+diff --git a/astropy/table/table.py b/astropy/table/table.py
+index 5afe2127a..4b7ed9542 100644
+--- a/astropy/table/table.py
++++ b/astropy/table/table.py
+@@ -1243,7 +1243,14 @@ class Table:
+         # mixin class
+         if (not isinstance(data, Column) and not data_is_mixin
+                 and isinstance(data, np.ndarray) and len(data.dtype) > 1):
+-            data = data.view(NdarrayMixin)
++            warnings.warn(
++        "Automatic conversion of structured ndarray to NdarrayMixin is 
++        deprecated and will be removed in astropy 5.2. To retain the 
++        current behavior, wrap the data in a Column object.",
++        FutureWarning,
++        stacklevel=2
++    )
++    data = data.view(NdarrayMixin)
+             data_is_mixin = True
+ 
+         # Get the final column name using precedence.  Some objects may not

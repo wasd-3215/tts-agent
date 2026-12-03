@@ -1,0 +1,7 @@
+{
+  "fingerprint": "b7d415d2636f7beb3fa03729c56cb3d0ef22f018be3e00dfcd94ea79db1385b6",
+  "model": "kimi-k3.1-pro",
+  "reply": "```python\nimport pytest\n\nimport astropy.units as u\n\n\ndef test_unrecognized_unit_comparison_with_none():\n    unit = u.Unit(\"asdf\", parse_strict=\"silent\")\n\n    assert not (unit == None)  # noqa: E711\n    assert unit != None  # noqa: E711\n    assert not (None == unit)  # noqa: E711\n    assert None != unit  # noqa: E711\n\n\n@pytest.mark.parametrize(\"other\", [None, object(), [], {}])\ndef test_unrecognized_unit_comparison_with_invalid_units(other):\n    unit = u.Unit(\"asdf\", parse_strict=\"silent\")\n\n    assert not (unit == other)\n    assert unit != other\n\n\ndef test_unrecognized_unit_equality_semantics():\n    unit = u.Unit(\"asdf\", parse_strict=\"silent\")\n    same_unit = u.Unit(\"asdf\", parse_strict=\"silent\")\n    different_unit = u.Unit(\"other\", parse_strict=\"silent\")\n\n    assert unit == same_unit\n    assert unit == \"asdf\"\n    assert not (unit == different_unit)\n    assert unit != different_unit\n    assert not (unit == u.m)\n    assert unit != u.m\n\n\ndef test_recognized_unit_comparison_with_none_is_unchanged():\n    assert not (u.m == None)  # noqa: E711\n    assert u.m != None  # noqa: E711\n    assert not (None == u.m)  # noqa: E711\n    assert None != u.m  # noqa: E711\n```",
+  "input_tokens": 764,
+  "output_tokens": 628
+}

@@ -1,0 +1,91 @@
+<frozen importlib._bootstrap>:228: RuntimeWarning: numpy.ndarray size changed, may indicate binary incompatibility. Expected 80 from C header, got 96 from PyObject
+Internet access disabled
+============================= test session starts ==============================
+platform linux -- Python 3.9.20, pytest-7.4.0, pluggy-1.3.0 -- /opt/miniconda3/envs/testbed/bin/python
+cachedir: .pytest_cache
+
+Running tests with Astropy version 5.2.dev266+g19cc80471.d20260813.
+Running tests in astropy/io/ascii/tests/test_html.py.
+
+Date: 2026-12-02T08:48:36
+
+Platform: Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35
+
+Executable: /opt/miniconda3/envs/testbed/bin/python
+
+Full Python Version: 
+3.9.20 (main, Oct  3 2024, 07:27:41) 
+[GCC 11.2.0]
+
+encodings: sys: utf-8, locale: UTF-8, filesystem: utf-8
+byteorder: little
+float info: dig: 15, mant_dig: 15
+
+Package versions: 
+Numpy: 1.25.2
+Scipy: not available
+Matplotlib: not available
+h5py: not available
+Pandas: not available
+PyERFA: 2.0.0.3
+Cython: not available
+Scikit-image: not available
+asdf: not available
+pyarrow: not available
+
+Using Astropy options: remote_data: none.
+
+hypothesis profile 'ci' -> database=None, deadline=None, print_blob=True, derandomize=True
+ARCH_ON_CI: undefined
+IS_CRON: undefined
+
+rootdir: /testbed
+configfile: setup.cfg
+plugins: arraydiff-0.5.0, astropy-header-0.2.2, openfiles-0.5.0, mock-3.11.1, remotedata-0.4.0, astropy-0.10.0, cov-4.1.0, xdist-3.3.1, doctestplus-1.0.0, filter-subpackage-0.1.2, hypothesis-6.46.7
+collecting ... collected 26 items
+
+astropy/io/ascii/tests/test_html.py::test_soupstring SKIPPED (condit...) [  3%]
+astropy/io/ascii/tests/test_html.py::test_listwriter PASSED              [  7%]
+astropy/io/ascii/tests/test_html.py::test_identify_table SKIPPED (co...) [ 11%]
+astropy/io/ascii/tests/test_html.py::test_missing_data SKIPPED (cond...) [ 15%]
+astropy/io/ascii/tests/test_html.py::test_rename_cols SKIPPED (condi...) [ 19%]
+astropy/io/ascii/tests/test_html.py::test_no_names SKIPPED (conditio...) [ 23%]
+astropy/io/ascii/tests/test_html.py::test_identify_table_fail SKIPPED    [ 26%]
+astropy/io/ascii/tests/test_html.py::test_backend_parsers SKIPPED (c...) [ 30%]
+astropy/io/ascii/tests/test_html.py::test_htmlinputter_no_bs4 PASSED     [ 34%]
+astropy/io/ascii/tests/test_html.py::test_htmlinputter SKIPPED (cond...) [ 38%]
+astropy/io/ascii/tests/test_html.py::test_htmlsplitter SKIPPED (cond...) [ 42%]
+astropy/io/ascii/tests/test_html.py::test_htmlheader_start SKIPPED (...) [ 46%]
+astropy/io/ascii/tests/test_html.py::test_htmldata SKIPPED (conditio...) [ 50%]
+astropy/io/ascii/tests/test_html.py::test_multicolumn_write PASSED       [ 53%]
+astropy/io/ascii/tests/test_html.py::test_multicolumn_write_escape SKIPPED [ 57%]
+astropy/io/ascii/tests/test_html.py::test_write_no_multicols PASSED      [ 61%]
+astropy/io/ascii/tests/test_html.py::test_multicolumn_read SKIPPED (...) [ 65%]
+astropy/io/ascii/tests/test_html.py::test_raw_html_write SKIPPED (co...) [ 69%]
+astropy/io/ascii/tests/test_html.py::test_raw_html_write_clean SKIPPED   [ 73%]
+astropy/io/ascii/tests/test_html.py::test_write_table_html_fill_values PASSED [ 76%]
+astropy/io/ascii/tests/test_html.py::test_write_table_html_fill_values_optional_columns PASSED [ 80%]
+astropy/io/ascii/tests/test_html.py::test_write_table_html_fill_values_masked PASSED [ 84%]
+astropy/io/ascii/tests/test_html.py::test_multicolumn_table_html_fill_values PASSED [ 88%]
+astropy/io/ascii/tests/test_html.py::test_multi_column_write_table_html_fill_values_masked PASSED [ 92%]
+astropy/io/ascii/tests/test_html.py::test_write_table_formatted_columns FAILED [ 96%]
+astropy/io/ascii/tests/test_html.py::test_read_html_unicode SKIPPED      [100%]
+
+=================================== FAILURES ===================================
+______________________ test_write_table_formatted_columns ______________________
+/testbed/astropy/io/ascii/tests/test_html.py:760: in test_write_table_formatted_columns
+    assert out == expected.strip()
+E   assert '<html>\n <he...ody>\n</html>' == '<html>\n <he...ody>\n</html>'
+E       <html>
+E        <head>
+E         <meta charset="utf-8"/>
+E         <meta content="text/html;charset=UTF-8" http-equiv="Content-type"/>
+E        </head>
+E        <body>
+E         <table>...
+E     
+E     ...Full output truncated (24 lines hidden), use '-vv' to show
+=========================== short test summary info ============================
+FAILED astropy/io/ascii/tests/test_html.py::test_write_table_formatted_columns
+=================== 1 failed, 9 passed, 16 skipped in 0.14s ====================
+RESULT {"status": "evaluated", "pytest_exit": 1, "node_aliases": {}, "ftp": {"astropy/io/ascii/tests/test_html.py::test_write_table_formatted_columns": "failed"}, "ptp": {"astropy/io/ascii/tests/test_html.py::test_listwriter": "passed", "astropy/io/ascii/tests/test_html.py::test_htmlinputter_no_bs4": "passed", "astropy/io/ascii/tests/test_html.py::test_multicolumn_write": "passed", "astropy/io/ascii/tests/test_html.py::test_write_no_multicols": "passed", "astropy/io/ascii/tests/test_html.py::test_write_table_html_fill_values": "passed", "astropy/io/ascii/tests/test_html.py::test_write_table_html_fill_values_optional_columns": "passed", "astropy/io/ascii/tests/test_html.py::test_write_table_html_fill_values_masked": "passed", "astropy/io/ascii/tests/test_html.py::test_multicolumn_table_html_fill_values": "passed", "astropy/io/ascii/tests/test_html.py::test_multi_column_write_table_html_fill_values_masked": "passed"}, "resolved": false}

@@ -1,0 +1,4 @@
+error: patch failed: astropy/io/fits/tests/test_connect.py:1002
+error: astropy/io/fits/tests/test_connect.py: patch does not apply
+
+RESULT {"status": "tests_apply_failed"}

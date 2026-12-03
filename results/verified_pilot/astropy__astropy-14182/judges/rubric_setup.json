@@ -1,0 +1,7 @@
+{
+  "fingerprint": "4b784b7560c06e9518b05c5a14b334d251dd448c73b69f344fafd77fc7aa7bf8",
+  "model": "qwen3-coder-flash-2025-07-28",
+  "reply": "Based on the issue and repository files, here are 5 concrete, independently verifiable requirements that a correct fix must satisfy:\n\n- RST writer accepts and properly handles a `header_rows` keyword argument without raising TypeError\n- RST writer produces valid reStructuredText output when `header_rows` is provided\n- RST writer maintains backward compatibility when `header_rows` is not specified\n- RST writer correctly formats header rows with column names and units in the output\n- RST writer follows the same pattern as other ascii formats (like fixed_width) for handling header_rows parameter",
+  "input_tokens": 2379,
+  "output_tokens": 117
+}

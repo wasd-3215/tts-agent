@@ -1,0 +1,46 @@
+diff --git a/astropy/io/fits/card.py b/astropy/io/fits/card.py
+index 118bfced8..4d3cce9e8 100644
+--- a/astropy/io/fits/card.py
++++ b/astropy/io/fits/card.py
+@@ -1299,7 +1299,12 @@ def _format_value(value):
+ 
+ def _format_float(value):
+     """Format a floating number to make sure it gets the decimal point."""
+-    value_str = f"{value:.16G}"
++    # First try to use Python's shortest round-trip representation.  Only fall
++    # back to fixed precision if that representation is too long for a FITS
++    # value field.
++    value_str = str(value).upper()
++    if len(value_str) > 20:
++        value_str = f"{value:.16G}"
+     if "." not in value_str and "E" not in value_str:
+         value_str += ".0"
+     elif "E" in value_str:
+diff --git a/astropy/io/fits/tests/test_header.py b/astropy/io/fits/tests/test_header.py
+index a8f4e1160..fa2d3ee15 100644
+--- a/astropy/io/fits/tests/test_header.py
++++ b/astropy/io/fits/tests/test_header.py
+@@ -137,6 +137,16 @@ class TestHeaderFunctions(FitsTestCase):
+         ):
+             assert str(c) == _pad("FLOATNUM= -4.6737463674763E+32")
+ 
++    def test_float_value_uses_shortest_representation(self):
++        """Test that a float does not use more space than necessary."""
++        keyword = "HIERARCH ESO IFM CL RADIUS"
++        value = 0.009125
++        comment = "[m] radius arround actuator to avoid"
++
++        card = fits.Card(keyword, value, comment)
++
++        assert str(card) == _pad(f"{keyword} = 0.009125 / {comment}")
++
+     def test_complex_value_card(self):
+         """Test Card constructor with complex value"""
+ 
+diff --git a/docs/changes/io.fits/14670.bugfix.rst b/docs/changes/io.fits/14670.bugfix.rst
+new file mode 100644
+index 000000000..98406e457
+--- /dev/null
++++ b/docs/changes/io.fits/14670.bugfix.rst
+@@ -0,0 +1 @@
++``io.fits.Card`` now uses the shortest string representation of floating point values that fits in a card, avoiding unnecessary comment truncation.

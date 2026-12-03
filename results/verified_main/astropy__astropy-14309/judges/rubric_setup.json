@@ -1,0 +1,7 @@
+{
+  "fingerprint": "b9ba57d78ff11fce7940da92952a223ac66c0e1ef17a4444d4489fb10540dc6f",
+  "model": "kimi-k3.1-pro",
+  "reply": "- `is_fits` returns `False` without raising `IndexError` when `fileobj` is `None`, the path has no FITS extension, and `args` is empty.\n- `identify_format(\"write\", Table, \"bububu.ecsv\", None, [], {})` completes without an exception and does not include `\"fits\"` in the identified formats.\n- Paths ending in `.fits`, `.fits.gz`, `.fit`, `.fit.gz`, `.fts`, or `.fts.gz` are still identified as FITS, including case-insensitive variants.\n- File-object identification still compares the first 30 bytes with `FITS_SIGNATURE` and restores the original file position.\n- When an argument is supplied, `is_fits` still returns `True` for `HDUList`, `TableHDU`, `BinTableHDU`, and `GroupsHDU` instances and `False` for other objects.\n- Regression tests cover both direct `is_fits` calls with empty `args` and the reported `identify_format` reproduction.",
+  "input_tokens": 3489,
+  "output_tokens": 493
+}

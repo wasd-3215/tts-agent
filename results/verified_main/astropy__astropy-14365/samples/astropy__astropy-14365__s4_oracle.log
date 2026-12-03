@@ -1,0 +1,78 @@
+<frozen importlib._bootstrap>:228: RuntimeWarning: numpy.ndarray size changed, may indicate binary incompatibility. Expected 80 from C header, got 96 from PyObject
+Internet access disabled
+============================= test session starts ==============================
+platform linux -- Python 3.9.20, pytest-7.4.0, pluggy-1.3.0 -- /opt/miniconda3/envs/testbed/bin/python
+cachedir: .pytest_cache
+
+Running tests with Astropy version 5.3.dev882+g7269fa3e3.d20260815.
+Running tests in astropy/io/ascii/tests/test_qdp.py.
+
+Date: 2026-12-02T12:04:38
+
+Platform: Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35
+
+Executable: /opt/miniconda3/envs/testbed/bin/python
+
+Full Python Version: 
+3.9.20 (main, Oct  3 2024, 07:27:41) 
+[GCC 11.2.0]
+
+encodings: sys: utf-8, locale: UTF-8, filesystem: utf-8
+byteorder: little
+float info: dig: 15, mant_dig: 15
+
+Package versions: 
+Numpy: 1.25.2
+Scipy: not available
+Matplotlib: not available
+h5py: not available
+Pandas: not available
+PyERFA: 2.0.0.3
+Cython: not available
+Scikit-image: not available
+asdf: not available
+pyarrow: not available
+
+Using Astropy options: remote_data: none.
+
+hypothesis profile 'ci' -> database=None, deadline=None, print_blob=True, derandomize=True
+CI: undefined
+ARCH_ON_CI: undefined
+IS_CRON: undefined
+
+rootdir: /testbed
+configfile: setup.cfg
+plugins: arraydiff-0.5.0, astropy-header-0.2.2, openfiles-0.5.0, mock-3.11.1, remotedata-0.4.0, astropy-0.10.0, hypothesis-6.82.6, cov-4.1.0, xdist-3.3.1, doctestplus-1.0.0, filter-subpackage-0.1.2
+collecting ... collected 11 items
+
+astropy/io/ascii/tests/test_qdp.py::test_get_tables_from_qdp_file PASSED [  9%]
+astropy/io/ascii/tests/test_qdp.py::test_roundtrip[False] PASSED         [ 18%]
+astropy/io/ascii/tests/test_qdp.py::test_roundtrip[True] FAILED          [ 27%]
+astropy/io/ascii/tests/test_qdp.py::test_read_case_insensitive_commands[read serr 1 2] PASSED [ 36%]
+astropy/io/ascii/tests/test_qdp.py::test_read_case_insensitive_commands[ReAd SeRr 1 2] PASSED [ 45%]
+astropy/io/ascii/tests/test_qdp.py::test_read_example PASSED             [ 54%]
+astropy/io/ascii/tests/test_qdp.py::test_roundtrip_example PASSED        [ 63%]
+astropy/io/ascii/tests/test_qdp.py::test_roundtrip_example_comma PASSED  [ 72%]
+astropy/io/ascii/tests/test_qdp.py::test_read_write_simple PASSED        [ 81%]
+astropy/io/ascii/tests/test_qdp.py::test_read_write_simple_specify_name PASSED [ 90%]
+astropy/io/ascii/tests/test_qdp.py::test_get_lines_from_qdp PASSED       [100%]
+
+=================================== FAILURES ===================================
+_____________________________ test_roundtrip[True] _____________________________
+astropy/io/ascii/tests/test_qdp.py:93: in test_roundtrip
+    table = _read_table_qdp(path, names=["MJD", "Rate"], table_id=0)
+astropy/io/ascii/qdp.py:418: in _read_table_qdp
+    tables = _get_tables_from_qdp_file(
+astropy/io/ascii/qdp.py:259: in _get_tables_from_qdp_file
+    contents, ncol = _get_type_from_list_of_lines(lines, delimiter=delimiter)
+astropy/io/ascii/qdp.py:122: in _get_type_from_list_of_lines
+    types = [_line_type(line, delimiter=delimiter) for line in lines]
+astropy/io/ascii/qdp.py:122: in <listcomp>
+    types = [_line_type(line, delimiter=delimiter) for line in lines]
+astropy/io/ascii/qdp.py:78: in _line_type
+    raise ValueError(f"Unrecognized QDP line: {line}")
+E   ValueError: Unrecognized QDP line: 53000.123456 2.37847222222222e-05    -2.37847222222222e-05   no       0.212439
+=========================== short test summary info ============================
+FAILED astropy/io/ascii/tests/test_qdp.py::test_roundtrip[True] - ValueError:...
+========================= 1 failed, 10 passed in 0.14s =========================
+RESULT {"status": "evaluated", "pytest_exit": 1, "node_aliases": {}, "ftp": {"astropy/io/ascii/tests/test_qdp.py::test_roundtrip[True]": "failed"}, "ptp": {"astropy/io/ascii/tests/test_qdp.py::test_get_tables_from_qdp_file": "passed", "astropy/io/ascii/tests/test_qdp.py::test_roundtrip[False]": "passed", "astropy/io/ascii/tests/test_qdp.py::test_read_example": "passed", "astropy/io/ascii/tests/test_qdp.py::test_roundtrip_example": "passed", "astropy/io/ascii/tests/test_qdp.py::test_roundtrip_example_comma": "passed", "astropy/io/ascii/tests/test_qdp.py::test_read_write_simple": "passed", "astropy/io/ascii/tests/test_qdp.py::test_read_write_simple_specify_name": "passed", "astropy/io/ascii/tests/test_qdp.py::test_get_lines_from_qdp": "passed"}, "resolved": false}

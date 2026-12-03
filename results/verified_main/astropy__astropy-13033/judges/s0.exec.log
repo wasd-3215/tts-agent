@@ -1,0 +1,26 @@
+FFFF.                                                                    [100%]
+=================================== FAILURES ===================================
+________ test_remove_additional_required_column_reports_missing_column _________
+/tmp/tmpqh2i6723/test_generated.py:32: in test_remove_additional_required_column_reports_missing_column
+    assert "required columns" in message
+E   assert 'required columns' in "FluxTimeSeries object is invalid - expected 'time' as the first columns but found 'time'"
+______ test_remove_multiple_required_columns_reports_all_missing_columns _______
+/tmp/tmpqh2i6723/test_generated.py:45: in test_remove_multiple_required_columns_reports_all_missing_columns
+    assert "required columns" in message
+E   assert 'required columns' in "MultiColumnTimeSeries object is invalid - expected 'time' as the first columns but found 'time'"
+_______________ test_remove_time_column_reports_time_as_missing ________________
+/tmp/tmpqh2i6723/test_generated.py:58: in test_remove_time_column_reports_time_as_missing
+    assert "required columns" in message
+E   assert 'required columns' in "FluxTimeSeries object is invalid - expected 'time' as the first columns but found 'flux'"
+______________ test_rename_required_column_reports_missing_column ______________
+/tmp/tmpqh2i6723/test_generated.py:70: in test_rename_required_column_reports_missing_column
+    assert "required columns" in message
+E   assert 'required columns' in "FluxTimeSeries object is invalid - expected 'time' as the first columns but found 'time'"
+--------------- generated xml file: /tmp/tmpqh2i6723/report.xml ----------------
+=========================== short test summary info ============================
+FAILED ../tmp/tmpqh2i6723/test_generated.py::test_remove_additional_required_column_reports_missing_column
+FAILED ../tmp/tmpqh2i6723/test_generated.py::test_remove_multiple_required_columns_reports_all_missing_columns
+FAILED ../tmp/tmpqh2i6723/test_generated.py::test_remove_time_column_reports_time_as_missing
+FAILED ../tmp/tmpqh2i6723/test_generated.py::test_rename_required_column_reports_missing_column
+4 failed, 1 passed in 0.82s
+VERDICT {"score": 0.2, "passed": 1, "cases": 5, "exit": 1}

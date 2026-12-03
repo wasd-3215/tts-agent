@@ -1,0 +1,192 @@
+# astropy/coordinates/spectral_coordinate.py
+import warnings
+from textwrap import indent
+
+import astropy.units as u
+import numpy as np
+from astropy.constants import c
+from astropy.coordinates import (ICRS,
+                                 CartesianDifferential,
+                                 CartesianRepresentation, SkyCoord)
+from astropy.coordinates.spectral_quantity import SpectralQuantity
+from astropy.coordinates.baseframe import (BaseCoordinateFrame,
+                                           frame_transform_graph)
+from astropy.utils.exceptions import AstropyUserWarning
+
+__all__ = ['SpectralCoord']
+
+
+class NoVelocityWarning(AstropyUserWarning):
+    pass
+
+
+class NoDistanceWarning(AstropyUserWarning):
+    pass
+
+
+KMS = u.km / u.s
+ZERO_VELOCITIES = CartesianDifferential([0, 0, 0] * KMS)
+
+# Default distance to use for target when none is provided
+DEFAULT_DISTANCE = 1e6 * u.kpc
+
+# We don't want to run doctests in the docstrings we inherit from Quantity
+__doctest_skip__ = ['SpectralCoord.*']
+
+
+def _apply_relativistic_doppler_shift(scoord, velocity):
+    """
+    Given a `SpectralQuantity` and a velocity, return a new `SpectralQuantity`
+    that is Doppler shifted by this amount.
+
+    Note that the Doppler shift applied is the full relativistic one, so
+    `SpectralQuantity` currently expressed in velocity and not using the
+    relativistic convention will temporarily be converted to use the
+    relativistic convention while the shift is applied.
+
+    Positive velocities are assumed to redshift the spectral quantity,
+    while negative velocities blueshift the spectral quantity.
+    """
+
+    # NOTE: we deliberately don't keep sub-classes of SpectralQuantity intact
+    # since we can't guarantee that their metadata would be correct/consistent.
+    squantity = scoord.view(SpectralQuantity)
+
+    beta = velocity / c
+    doppler_factor = np.sqrt((1 + beta) / (1 - beta))
+
+    if squantity.unit.is_equivalent(u.m):  # wave
+# astropy/wcs/wcsapi/sliced_low_level_wcs.py
+import warnings
+
+from .wrappers.sliced_wcs import SlicedLowLevelWCS, sanitize_slices
+from astropy.utils.exceptions import AstropyDeprecationWarning
+
+warnings.warn(
+    "SlicedLowLevelWCS has been moved to"
+    " astropy.wcs.wcsapi.wrappers.sliced_wcs.SlicedLowLevelWCS, or can be"
+    " imported from astropy.wcs.wcsapi.",
+    AstropyDeprecationWarning)
+
+# astropy/wcs/wcsapi/utils.py
+# Licensed under a 3-clause BSD style license - see LICENSE.rst
+
+import importlib
+import numpy as np
+
+__all__ = ['deserialize_class', 'wcs_info_str']
+
+
+def deserialize_class(tpl, construct=True):
+    """
+    Deserialize classes recursively.
+    """
+
+    if not isinstance(tpl, tuple) or len(tpl) != 3:
+        raise ValueError("Expected a tuple of three values")
+
+    module, klass = tpl[0].rsplit('.', 1)
+    module = importlib.import_module(module)
+    klass = getattr(module, klass)
+
+    args = tuple(deserialize_class(arg) if isinstance(arg, tuple) else arg for arg in tpl[1])
+
+    kwargs = dict((key, deserialize_class(val)) if isinstance(val, tuple) else (key, val) for (key, val) in tpl[2].items())
+
+    if construct:
+        return klass(*args, **kwargs)
+    else:
+        return klass, args, kwargs
+
+
+def wcs_info_str(wcs):
+
+    # Overall header
+
+    s = f'{wcs.__class__.__name__} Transformation\n\n'
+    s += ('This transformation has {} pixel and {} world dimensions\n\n'
+            .format(wcs.pixel_n_dim, wcs.world_n_dim))
+    s += f'Array shape (Numpy order): {wcs.array_shape}\n\n'
+
+    # Pixel dimensions table
+
+    array_shape = wcs.array_shape or (0,)
+    pixel_shape = wcs.pixel_shape or (None,) * wcs.pixel_n_dim
+
+    # Find largest between header size and value length
+    pixel_dim_width = max(9, len(str(wcs.pixel_n_dim)))
+    pixel_nam_width = max(9, max(len(x) for x in wcs.pixel_axis_names))
+    pixel_siz_width = max(9, len(str(max(array_shape))))
+
+    s += (('{0:' + str(pixel_dim_width) + 's}').format('Pixel Dim') + '  ' +
+            ('{0:' + str(pixel_nam_width) + 's}').format('Axis Name') + '  ' +
+            ('{0:' + str(pixel_siz_width) + 's}').format('Data size') + '  ' +
+            'Bounds\n')
+
+    for ipix in range(wcs.pixel_n_dim):
+        s += (('{0:' + str(pixel_dim_width) + 'g}').format(ipix) + '  ' +
+                ('{0:' + str(pixel_nam_width) +
+# astropy/wcs/wcsapi/wrappers/sliced_wcs.py
+import numbers
+from collections import defaultdict
+
+import numpy as np
+
+from astropy.utils import isiterable
+from astropy.utils.decorators import lazyproperty
+
+from ..low_level_api import BaseLowLevelWCS
+from .base import BaseWCSWrapper
+
+__all__ = ['sanitize_slices', 'SlicedLowLevelWCS']
+
+
+def sanitize_slices(slices, ndim):
+    """
+    Given a slice as input sanitise it to an easier to parse format.format
+
+    This function returns a list ``ndim`` long containing slice objects (or ints).
+    """
+
+    if not isinstance(slices, (tuple, list)):  # We just have a single int
+        slices = (slices,)
+
+    if len(slices) > ndim:
+        raise ValueError(
+            f"The dimensionality of the specified slice {slices} can not be greater "
+            f"than the dimensionality ({ndim}) of the wcs.")
+
+    if any(isiterable(s) for s in slices):
+        raise IndexError("This slice is invalid, only integer or range slices are supported.")
+
+    slices = list(slices)
+
+    if Ellipsis in slices:
+        if slices.count(Ellipsis) > 1:
+            raise IndexError("an index can only have a single ellipsis ('...')")
+
+        # Replace the Ellipsis with the correct number of slice(None)s
+        e_ind = slices.index(Ellipsis)
+        slices.remove(Ellipsis)
+        n_e = ndim - len(slices)
+        for i in range(n_e):
+            ind = e_ind + i
+            slices.insert(ind, slice(None))
+
+    for i in range(ndim):
+        if i < len(slices):
+            slc = slices[i]
+            if isinstance(slc, slice):
+                if slc.step and slc.step != 1:
+                    raise IndexError("Slicing WCS with a step is not supported.")
+            elif not isinstance(slc, numbers.Integral):
+                raise IndexError("Only integer or range slices are accepted.")
+        else:
+            slices.append(slice(None))
+
+    return slices
+
+
+def combine_slices(slice1, slice2):
+    """
+

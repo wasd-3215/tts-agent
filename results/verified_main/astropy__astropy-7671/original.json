@@ -1,0 +1,20 @@
+{
+  "status": "evaluated",
+  "pytest_exit": 1,
+  "node_aliases": {},
+  "ftp": {
+    "astropy/utils/tests/test_introspection.py::test_minversion": "failed"
+  },
+  "ptp": {
+    "astropy/utils/tests/test_introspection.py::test_pkg_finder": "passed",
+    "astropy/utils/tests/test_introspection.py::test_find_current_mod": "passed",
+    "astropy/utils/tests/test_introspection.py::test_find_mod_objs": "passed"
+  },
+  "resolved": false,
+  "instance_id": "astropy__astropy-7671",
+  "control": "original",
+  "base_commit": "a7141cd90019b62688d507ae056298507678c058",
+  "image": "swebench/sweb.eval.x86_64.astropy_1776_astropy-7671:latest",
+  "container_exit": 0,
+  "image_id": "sha256:ea67d17c5e1832979ba972feb18531110a4ae0bb86e8cbaf951d34aae99598e3"
+}

@@ -1,0 +1,33 @@
+FFF..F                                                                   [100%]
+=================================== FAILURES ===================================
+________ test_structured_ndarray_becomes_column_without_future_warning _________
+/tmp/tmp6glcpcqz/test_generated.py:32: in test_structured_ndarray_becomes_column_without_future_warning
+    assert isinstance(column, Column)
+E   AssertionError: assert False
+E    +  where False = isinstance(NdarrayMixin([(1, 2.5), (3, 4.5)], dtype=[('x', '<i4'), ('y', '<f8')]), Column)
+_______ test_structured_ndarray_edge_cases_in_mapping_constructor[empty] _______
+/tmp/tmp6glcpcqz/test_generated.py:60: in test_structured_ndarray_edge_cases_in_mapping_constructor
+    assert isinstance(column, Column)
+E   AssertionError: assert False
+E    +  where False = isinstance(NdarrayMixin([], dtype=[('x', '<i4'), ('y', '<f8')]), Column)
+_ test_structured_ndarray_edge_cases_in_mapping_constructor[multidimensional] __
+/tmp/tmp6glcpcqz/test_generated.py:60: in test_structured_ndarray_edge_cases_in_mapping_constructor
+    assert isinstance(column, Column)
+E   AssertionError: assert False
+E    +  where False = isinstance(NdarrayMixin([[(1, 2.5), (3, 4.5)],\n              [(5, 6.5), (7, 8.5)]], dtype=[('x', '<i4'), ('y', '<f8')]), Column)
+_________ test_plain_ndarray_and_existing_column_behavior_is_unchanged _________
+/tmp/tmp6glcpcqz/test_generated.py:81: in test_plain_ndarray_and_existing_column_behavior_is_unchanged
+    table["structured"] = existing
+astropy/table/table.py:1911: in __setitem__
+    self.add_column(value, name=item, copy=True)
+astropy/table/table.py:2200: in add_column
+    raise ValueError('Inconsistent data column lengths')
+E   ValueError: Inconsistent data column lengths
+--------------- generated xml file: /tmp/tmp6glcpcqz/report.xml ----------------
+=========================== short test summary info ============================
+FAILED ../tmp/tmp6glcpcqz/test_generated.py::test_structured_ndarray_becomes_column_without_future_warning
+FAILED ../tmp/tmp6glcpcqz/test_generated.py::test_structured_ndarray_edge_cases_in_mapping_constructor[empty]
+FAILED ../tmp/tmp6glcpcqz/test_generated.py::test_structured_ndarray_edge_cases_in_mapping_constructor[multidimensional]
+FAILED ../tmp/tmp6glcpcqz/test_generated.py::test_plain_ndarray_and_existing_column_behavior_is_unchanged
+4 failed, 2 passed in 0.67s
+VERDICT {"score": 0.3333333333333333, "passed": 2, "cases": 6, "exit": 1}
